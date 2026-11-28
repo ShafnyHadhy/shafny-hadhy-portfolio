@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projects, categories } from '../data/projects';
 import { Reveal, Section, Arrow, GitHubIcon } from './ui';
@@ -29,7 +29,12 @@ const Row = ({ project, index, onOpen, onLoad = false }) => (
     <Reveal as="li" delay={Math.min(index * 0.04, 0.4)} onLoad={onLoad} className="border-t border-line bg-transparent last:border-b">
         <button
             type="button"
-            onClick={() => onOpen(project)}
+            onClick={(e) => {
+                // Safari does not focus buttons on click; the dialog returns focus to whatever had it.
+                e.currentTarget.focus();
+                onOpen(project);
+            }}
+            aria-haspopup="dialog"
             className="group -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left transition-colors duration-150 hover:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
         >
             <span className="flex min-w-0 gap-4">
@@ -105,34 +110,57 @@ const Details = ({ text }) => (
     </div>
 );
 
+// Native modal <dialog> makes the page behind it inert, but still lets Tab leave for the browser
+// toolbar, so wrap focus at both ends.
+const wrapTab = (e) => {
+    if (e.key !== 'Tab') return;
+    const items = [...e.currentTarget.querySelectorAll('a[href], button:not([disabled])')].filter(
+        (el) => el.getClientRects().length // skips the copies hidden at this breakpoint
+    );
+    const first = items[0];
+    const last = items[items.length - 1];
+    const edge = e.shiftKey ? first : last;
+    if (document.activeElement === edge || !items.includes(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+    }
+};
+
 const ProjectDialog = ({ project, onClose }) => {
+    const dialogRef = useRef(null);
     const closeRef = useRef(null);
 
-    useEffect(() => {
-        const prev = document.activeElement;
+    useLayoutEffect(() => {
+        const dialog = dialogRef.current;
+        const trigger = document.activeElement;
+        const overflow = document.body.style.overflow;
+        dialog.showModal();
         closeRef.current?.focus();
         document.body.style.overflow = 'hidden';
-        const onKey = (e) => e.key === 'Escape' && onClose();
-        window.addEventListener('keydown', onKey);
         return () => {
-            document.body.style.overflow = '';
-            window.removeEventListener('keydown', onKey);
-            prev?.focus?.();
+            document.body.style.overflow = overflow;
+            dialog.close(); // first: the trigger cannot take focus while the modal is open
+            trigger?.focus?.();
         };
-    }, [onClose]);
+    }, []);
+
+    const hasActions = hasLink(project.live) || hasLink(project.github);
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-sm md:items-center md:p-6"
-            onClick={onClose}
+        // The dialog element is the full-screen backdrop; the panel inside it holds the content.
+        <dialog
+            ref={dialogRef}
+            aria-labelledby="project-title"
+            onCancel={(e) => {
+                e.preventDefault(); // Escape: let React unmount it
+                onClose();
+            }}
+            onClose={(e) => !e.currentTarget.open && onClose()}
+            onKeyDown={wrapTab}
+            onClick={(e) => e.target === e.currentTarget && onClose()}
+            className="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/80 text-body backdrop-blur-sm backdrop:bg-transparent open:flex md:items-center md:p-6"
         >
-            <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="project-title"
-                onClick={(e) => e.stopPropagation()}
-                className="max-h-[92svh] w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl overflow-y-auto rounded-t-lg border border-line bg-surface md:rounded-lg"
-            >
+            <div className="max-h-[92svh] w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl overflow-y-auto overscroll-contain rounded-t-lg border border-line bg-surface md:rounded-lg">
                 {/* Modal Header */}
                 <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface px-6 py-4 md:px-8 lg:px-10">
                     <p className="label label-dash">{project.category}</p>
@@ -182,18 +210,20 @@ const ProjectDialog = ({ project, onClose }) => {
                             </div>
 
                             {/* Desktop Actions: Displayed at bottom of left column */}
-                            <div className="hidden lg:flex flex-col gap-3 border-t border-line pt-6 mt-8">
-                                {hasLink(project.live) && (
-                                    <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
-                                        Open live demo <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
-                                    </a>
-                                )}
-                                {hasLink(project.github) && (
-                                    <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline min-h-[44px]">
-                                        <GitHubIcon /> View source
-                                    </a>
-                                )}
-                            </div>
+                            {hasActions && (
+                                <div className="hidden lg:flex flex-col gap-3 border-t border-line pt-6 mt-8">
+                                    {hasLink(project.live) && (
+                                        <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
+                                            Open live demo <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+                                        </a>
+                                    )}
+                                    {hasLink(project.github) && (
+                                        <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline min-h-[44px]">
+                                            <GitHubIcon /> View source
+                                        </a>
+                                    )}
+                                </div>
+                            )}
                         </div>
 
                         {/* Right Column on Desktop / Content on Mobile */}
@@ -226,23 +256,25 @@ const ProjectDialog = ({ project, onClose }) => {
                             </div>
 
                             {/* Mobile Actions: Kept in vertical reading order */}
-                            <div className="lg:hidden flex flex-col gap-3 border-t border-line pt-6 sm:flex-row">
-                                {hasLink(project.live) && (
-                                    <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
-                                        Open live demo <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
-                                    </a>
-                                )}
-                                {hasLink(project.github) && (
-                                    <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline min-h-[44px]">
-                                        <GitHubIcon /> View source
-                                    </a>
-                                )}
-                            </div>
+                            {hasActions && (
+                                <div className="lg:hidden flex flex-col gap-3 border-t border-line pt-6 sm:flex-row">
+                                    {hasLink(project.live) && (
+                                        <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
+                                            Open live demo <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+                                        </a>
+                                    )}
+                                    {hasLink(project.github) && (
+                                        <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline min-h-[44px]">
+                                            <GitHubIcon /> View source
+                                        </a>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
     );
 };
 

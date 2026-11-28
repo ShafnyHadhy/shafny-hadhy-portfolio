@@ -100,7 +100,7 @@ export const projects = [
         solution: "Built a React and TypeScript dashboard backed by Laravel and MySQL, using n8n workflows to categorize transactions and trigger alerts.",
         tech: ["React", "TypeScript", "Laravel", "MySQL", "Tailwind CSS", "n8n"],
         live: "",
-        github: "https://github.com/riyajkm/f-tracker",
+        github: "",
         details: `**What was built:**
 - Implemented responsive income and expense views in React, TypeScript, and Tailwind CSS with chart-based spending breakdowns.
 - Built REST endpoints and relational models in Laravel (Eloquent ORM) and MySQL.
