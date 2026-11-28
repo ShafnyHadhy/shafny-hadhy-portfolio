@@ -73,12 +73,12 @@ const Hero = () => (
                 <Reveal onLoad delay={AFTER + 0.06} duration={0.52} distance={12} className="flex">
                     <a href="#work" className="btn-primary group min-h-[48px] w-full sm:min-h-[44px] sm:w-auto">
                         View work
-                        <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+                        <Arrow className="transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
                     </a>
                 </Reveal>
                 <Reveal onLoad delay={AFTER + 0.12} duration={0.52} distance={12} className="flex">
-                    <a href="https://github.com/ShafnyHadhy" target="_blank" rel="noreferrer" className="btn-outline min-h-[48px] w-full border-[#3F3F46] hover:border-[#52525B] sm:min-h-[44px] sm:w-auto">
-                        <GitHubIcon />
+                    <a href="https://github.com/ShafnyHadhy" target="_blank" rel="noreferrer" className="btn-outline group min-h-[48px] w-full border-[#3F3F46] hover:border-[#52525B] sm:min-h-[44px] sm:w-auto">
+                        <GitHubIcon className="transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110" />
                         GitHub
                     </a>
                 </Reveal>

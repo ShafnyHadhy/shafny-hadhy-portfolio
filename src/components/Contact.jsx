@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Reveal, Section, Arrow } from './ui';
+import { Check, Copy, FileText, Mail } from 'lucide-react';
+import { SiGithub, SiLinkedin } from 'react-icons/si';
+import { Reveal, Section, ExternalArrow } from './ui';
 
 const emailAddress = 'shafnyhadhy@gmail.com';
 
@@ -11,22 +13,18 @@ const roles = [
 ];
 
 const channels = [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shafnyhadhy' },
-    { label: 'GitHub', href: 'https://github.com/ShafnyHadhy' },
-    { label: 'Resume (PDF)', href: '/resume.pdf' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shafnyhadhy', icon: <SiLinkedin size={18} aria-hidden="true" /> },
+    { label: 'GitHub', href: 'https://github.com/ShafnyHadhy', icon: <SiGithub size={18} aria-hidden="true" /> },
+    { label: 'Resume (PDF)', href: '/resume.pdf', icon: <FileText size={18} /> },
 ];
 
-const CopyIcon = ({ done }) =>
-    done ? (
-        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    ) : (
-        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4">
-            <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
-            <path d="M10.5 5.5v-2A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9A1.5 1.5 0 0 0 3.5 10.5h2" />
-        </svg>
-    );
+// Copy and Check share one spot, so the confirmation cross-fades in place.
+const CopyIcon = ({ done }) => (
+    <span className="relative h-[18px] w-[18px] transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110">
+        <Copy size={18} className={`absolute inset-0 transition-[opacity,transform] duration-200 ${done ? 'scale-50 opacity-0' : ''}`} />
+        <Check size={18} className={`absolute inset-0 text-lime transition-[opacity,transform] duration-200 ${done ? '' : 'scale-50 opacity-0'}`} />
+    </span>
+);
 
 const Contact = () => {
     const [copied, setCopied] = useState(false);
@@ -63,22 +61,23 @@ const Contact = () => {
             <Reveal className="mt-14">
                 <a
                     href={`mailto:${emailAddress}`}
-                    className="inline-block break-all py-2 font-heading text-[clamp(1.75rem,4.2vw,3.25rem)] font-semibold leading-[1.05] tracking-head text-ink underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-lime"
+                    className="group inline-flex max-w-full flex-col items-start gap-3 py-2 font-heading text-[clamp(1.75rem,4.2vw,3.25rem)] font-semibold leading-[1.05] tracking-head text-ink sm:flex-row sm:items-center sm:gap-4"
                 >
-                    {emailAddress}
+                    <Mail size={24} className="shrink-0 text-faint transition-colors duration-150 group-hover:text-lime group-focus-visible:text-lime" />
+                    <span className="min-w-0 break-all underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-150 group-hover:decoration-lime">
+                        {emailAddress}
+                    </span>
                 </a>
                 <div className="mt-6">
-                    <button type="button" onClick={copy} className="btn-outline min-h-[44px] w-full sm:w-auto">
-                        <span className={copied ? 'text-lime' : ''}>
-                            <CopyIcon done={copied} />
-                        </span>
+                    <button type="button" onClick={copy} className="btn-outline group min-h-[44px] w-full sm:w-auto">
+                        <CopyIcon done={copied} />
                         <span aria-live="polite">{copied ? 'Copied' : 'Copy email address'}</span>
                     </button>
                 </div>
             </Reveal>
 
             <ul className="mt-14 max-w-[36rem]">
-                {channels.map(({ label, href }, i) => (
+                {channels.map(({ label, href, icon }, i) => (
                     <Reveal as="li" key={label} delay={i * 0.06} className="border-t border-line last:border-b">
                         <a
                             href={href}
@@ -86,8 +85,11 @@ const Contact = () => {
                             rel="noreferrer"
                             className="group -mx-4 flex min-h-[56px] items-center justify-between rounded-md px-4 text-[16px] text-body transition-colors duration-150 hover:bg-hover hover:text-white"
                         >
-                            {label}
-                            <Arrow className="text-faint transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-lime" />
+                            <span className="flex items-center gap-3">
+                                <span className="shrink-0 text-faint transition-colors duration-150 group-hover:text-lime group-focus-visible:text-lime">{icon}</span>
+                                {label}
+                            </span>
+                            <ExternalArrow className="text-faint group-hover:text-lime group-focus-visible:text-lime" />
                         </a>
                     </Reveal>
                 ))}

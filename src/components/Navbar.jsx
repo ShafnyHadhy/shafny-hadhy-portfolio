@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -135,9 +136,14 @@ const Navbar = () => {
                             onClick={() => setOpen(!open)}
                             aria-expanded={open}
                             aria-controls="mobile-menu"
-                            className="-mr-3 flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-[14px] font-medium text-white"
+                            aria-label={open ? 'Close menu' : 'Open menu'}
+                            className="-mr-2.5 flex h-11 w-11 items-center justify-center text-white"
                         >
-                            {open ? 'Close' : 'Menu'}
+                            {/* Both icons share one spot and turn into each other. */}
+                            <span className="relative h-6 w-6">
+                                <Menu size={24} className={`absolute inset-0 transition-[opacity,transform] duration-200 ${open ? 'rotate-90 scale-75 opacity-0' : ''}`} />
+                                <X size={24} className={`absolute inset-0 transition-[opacity,transform] duration-200 ${open ? '' : '-rotate-90 scale-75 opacity-0'}`} />
+                            </span>
                         </button>
                     </div>
                 </nav>

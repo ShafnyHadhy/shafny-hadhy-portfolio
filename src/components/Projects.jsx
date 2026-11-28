@@ -1,7 +1,8 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { projects, categories } from '../data/projects';
-import { Reveal, Section, Arrow, GitHubIcon } from './ui';
+import { Reveal, Section, Arrow, ExternalArrow, GitHubIcon } from './ui';
 
 const hasLink = (url) => url && url !== '#';
 
@@ -58,7 +59,7 @@ const Row = ({ project, index, onOpen, onLoad = false }) => (
                         <span className="pill text-faint">+{project.tech.length - 3}</span>
                     )}
                 </span>
-                <Arrow className="shrink-0 text-faint transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-lime" />
+                <Arrow className="shrink-0 text-faint transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-lime group-focus-visible:translate-x-1 group-focus-visible:text-lime" />
             </span>
         </button>
     </Reveal>
@@ -214,12 +215,12 @@ const ProjectDialog = ({ project, onClose }) => {
                                 <div className="hidden lg:flex flex-col gap-3 border-t border-line pt-6 mt-8">
                                     {hasLink(project.live) && (
                                         <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
-                                            Open live demo <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+                                            Open live demo <ExternalArrow />
                                         </a>
                                     )}
                                     {hasLink(project.github) && (
-                                        <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline min-h-[44px]">
-                                            <GitHubIcon /> View source
+                                        <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline group min-h-[44px]">
+                                            <GitHubIcon className="transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110" /> View source
                                         </a>
                                     )}
                                 </div>
@@ -260,12 +261,12 @@ const ProjectDialog = ({ project, onClose }) => {
                                 <div className="lg:hidden flex flex-col gap-3 border-t border-line pt-6 sm:flex-row">
                                     {hasLink(project.live) && (
                                         <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
-                                            Open live demo <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+                                            Open live demo <ExternalArrow />
                                         </a>
                                     )}
                                     {hasLink(project.github) && (
-                                        <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline min-h-[44px]">
-                                            <GitHubIcon /> View source
+                                        <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline group min-h-[44px]">
+                                            <GitHubIcon className="transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110" /> View source
                                         </a>
                                     )}
                                 </div>
@@ -294,7 +295,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                         to="/#work"
                         className="group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body transition-colors duration-150 hover:text-white mb-6"
                     >
-                        <span className="transition-transform duration-150 group-hover:-translate-x-1">←</span>
+                        <ArrowLeft className="transition-transform duration-150 group-hover:-translate-x-1 group-focus-visible:-translate-x-1" />
                         Back to home
                     </Link>
 
@@ -358,7 +359,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                 <Reveal>
                     <Link to="/projects" className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink hover:text-lime">
                         All projects
-                        <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+                        <Arrow className="transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
                     </Link>
                 </Reveal>
             )}

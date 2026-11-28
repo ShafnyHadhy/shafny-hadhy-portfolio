@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { Reveal, Section } from './ui';
 
 /**
@@ -107,6 +108,8 @@ const Experience = () => (
                 const next = items[i + 1];
                 // The promotion path (intern -> associate) is the lit rung of the ladder.
                 const lit = it.state === 'current' && next?.state === 'past';
+                const study = it.state === 'study';
+                const Kind = study ? GraduationCap : Briefcase;
                 return (
                     <li key={it.role} className="relative pb-16 pl-10 last:pb-0 md:pl-12">
                         <Node state={it.state} />
@@ -116,8 +119,15 @@ const Experience = () => (
                             {/* Meta: when and where. */}
                             <div>
                                 <p className={`label ${it.state === 'current' ? 'text-ink' : ''}`}>{it.when}</p>
-                                <p className="mt-3 text-[15px] font-medium text-ink/80">{it.company}</p>
-                                <p className="text-[14px] text-body">{it.where}</p>
+                                <p className="mt-3 flex items-start gap-2 text-[15px] font-medium text-ink/80">
+                                    <Kind className="mt-1 shrink-0 text-faint" />
+                                    {it.company}
+                                </p>
+                                {/* The degree's second line is a grade, not a place: indent it, no pin. */}
+                                <p className={`flex items-start gap-2 text-[14px] text-body ${study ? 'pl-6' : ''}`}>
+                                    {!study && <MapPin className="mt-1 shrink-0 text-faint" />}
+                                    {it.where}
+                                </p>
                             </div>
 
                             {/* The story: role, one-line summary, proof, stack. */}
