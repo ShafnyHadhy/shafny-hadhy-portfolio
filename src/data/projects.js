@@ -134,8 +134,9 @@ export const projects = [
         eyebrow: "Team project",
         problem: "Tracking plantation inventory, customer orders, and expenses on paper logs makes reconciling sales and stock levels slow and error-prone.",
         solution: "Led a team project building a MERN-based plantation management web application, where I implemented user authentication, the B2B/B2C marketplace, and the finance module.",
-        tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+        tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Supabase Storage"],
         live: "https://cocosmart.vercel.app/",
+        liveLabel: "Open frontend", // the backend is paused, so this is not a working demo
         github: "https://github.com/ShafnyHadhy/cocosmart-frontend",
         details: `**My contribution (Team Lead):**
 - Coordinated system architecture, database schema alignment, and GitHub pull request integration across team modules.

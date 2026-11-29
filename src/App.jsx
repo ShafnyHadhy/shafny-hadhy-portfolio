@@ -9,7 +9,9 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CursorGlow from './components/CursorGlow';
-import { ROUTE_META } from './seo';
+import CaseStudy from './components/CaseStudy';
+import { caseStudies } from './data/caseStudies';
+import { metaFor } from './seo';
 
 const Home = () => {
   const { hash } = useLocation();
@@ -51,9 +53,7 @@ const setMetaContent = (selector, value) => {
 const useRouteMeta = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    // Match exactly as the router does: any other path renders (and is canonically) the home page.
-    const route = pathname.replace(/\/+$/, '').toLowerCase();
-    const meta = route === '/projects' ? ROUTE_META.projects : ROUTE_META.home;
+    const meta = metaFor(pathname);
     document.title = meta.title;
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.url);
     setMetaContent('meta[property="og:url"]', meta.url);
@@ -96,6 +96,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<AllProjects />} />
+          {caseStudies.map((study) => (
+            <Route key={study.slug} path={`/projects/${study.slug}`} element={<CaseStudy study={study} />} />
+          ))}
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

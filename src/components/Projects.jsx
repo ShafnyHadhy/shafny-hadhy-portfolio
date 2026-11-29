@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { projects, categories } from '../data/projects';
+import { caseStudyFor } from '../data/caseStudies';
 import { Reveal, Section, Arrow, ExternalArrow, GitHubIcon } from './ui';
 import { dialogMotion, staggerDelay } from '../motion';
 import ProjectPreview from './ProjectPreview';
@@ -51,7 +52,9 @@ const Row = ({ project, index, onOpen }) => (
                         {project.title}
                     </span>
                     <span className="mt-2 block text-[16px] leading-[1.65] text-body">{project.does}</span>
-                    <span className="mt-1 block text-[14px] leading-[1.65] text-faint">Solved: {project.solved}</span>
+                    {project.solved && (
+                        <span className="mt-1 block text-[14px] leading-[1.65] text-faint">Solved: {project.solved}</span>
+                    )}
                 </span>
             </span>
             <span className="flex items-center justify-between gap-6 pl-10 md:justify-end md:pl-0">
@@ -163,7 +166,17 @@ const ProjectDialog = ({ project, onClose }) => {
         document.body.style.overflow = 'hidden';
     }, [isPresent]);
 
-    const hasActions = hasLink(project.live) || hasLink(project.github);
+    const study = caseStudyFor(project.id);
+    const hasActions = Boolean(study) || hasLink(project.live) || hasLink(project.github);
+    const caseStudyLink = study && (
+        <Link
+            to={`/projects/${study.slug}`}
+            className="btn-outline group min-h-[44px] border-lime/60 hover:border-lime focus-visible:border-lime"
+        >
+            Read case study
+            <Arrow className="transition-transform duration-150 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1" />
+        </Link>
+    );
 
     return (
         // The dialog element is the full-screen backdrop; the panel inside it holds the content.
@@ -239,9 +252,10 @@ const ProjectDialog = ({ project, onClose }) => {
                             {/* Desktop Actions: Displayed at bottom of left column */}
                             {hasActions && (
                                 <div className="hidden lg:flex flex-col gap-3 border-t border-line pt-6 mt-8">
+                                    {caseStudyLink}
                                     {hasLink(project.live) && (
                                         <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
-                                            Open live demo <ExternalArrow />
+                                            {project.liveLabel ?? 'Open live demo'} <ExternalArrow />
                                         </a>
                                     )}
                                     {hasLink(project.github) && (
@@ -255,10 +269,12 @@ const ProjectDialog = ({ project, onClose }) => {
 
                         {/* Right Column on Desktop / Content on Mobile */}
                         <div className="lg:col-span-7 space-y-8 border-t border-line pt-8 mt-8 lg:mt-0 lg:border-t-0 lg:pt-0 lg:border-l lg:border-line lg:pl-10">
-                            <div>
-                                <h4 className="label label-dash mb-2">Problem</h4>
-                                <p className="text-[16px] leading-[1.65] text-ink">{project.problem}</p>
-                            </div>
+                            {project.problem && (
+                                <div>
+                                    <h4 className="label label-dash mb-2">Problem</h4>
+                                    <p className="text-[16px] leading-[1.65] text-ink">{project.problem}</p>
+                                </div>
+                            )}
 
                             <div>
                                 <h4 className="label label-dash mb-2">Solution</h4>
@@ -285,9 +301,10 @@ const ProjectDialog = ({ project, onClose }) => {
                             {/* Mobile Actions: Kept in vertical reading order */}
                             {hasActions && (
                                 <div className="lg:hidden flex flex-col gap-3 border-t border-line pt-6 sm:flex-row">
+                                    {caseStudyLink}
                                     {hasLink(project.live) && (
                                         <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group min-h-[44px]">
-                                            Open live demo <ExternalArrow />
+                                            {project.liveLabel ?? 'Open live demo'} <ExternalArrow />
                                         </a>
                                     )}
                                     {hasLink(project.github) && (

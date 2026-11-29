@@ -1,6 +1,10 @@
 {
     "rewrites": [
         {
+            "source": "/projects/cocosmart",
+            "destination": "/projects/cocosmart.html"
+        },
+        {
             "source": "/projects",
             "destination": "/projects.html"
         },
