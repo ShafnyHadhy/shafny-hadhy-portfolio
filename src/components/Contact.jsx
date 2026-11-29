@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Copy, FileText, Mail } from 'lucide-react';
 import { SiGithub, SiLinkedin } from 'react-icons/si';
 import { Reveal, Section, ExternalArrow } from './ui';
+import { staggerDelay } from '../motion';
 
 const emailAddress = 'shafnyhadhy@gmail.com';
 
@@ -61,7 +62,7 @@ const Contact = () => {
             <Reveal className="mt-14">
                 <a
                     href={`mailto:${emailAddress}`}
-                    className="group inline-flex max-w-full flex-col items-start gap-3 py-2 font-heading text-[clamp(1.75rem,4.2vw,3.25rem)] font-semibold leading-[1.05] tracking-head text-ink sm:flex-row sm:items-center sm:gap-4"
+                    className="press-wide group inline-flex max-w-full flex-col items-start gap-3 py-2 font-heading text-[clamp(1.75rem,4.2vw,3.25rem)] font-semibold leading-[1.05] tracking-head text-ink sm:flex-row sm:items-center sm:gap-4"
                 >
                     <Mail size={24} className="shrink-0 text-faint transition-colors duration-150 group-hover:text-lime group-focus-visible:text-lime" />
                     <span className="min-w-0 break-all underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-150 group-hover:decoration-lime">
@@ -78,12 +79,12 @@ const Contact = () => {
 
             <ul className="mt-14 max-w-[36rem]">
                 {channels.map(({ label, href, icon }, i) => (
-                    <Reveal as="li" key={label} delay={i * 0.06} className="border-t border-line last:border-b">
+                    <Reveal as="li" key={label} delay={staggerDelay(i)} className="border-t border-line last:border-b">
                         <a
                             href={href}
                             target="_blank"
                             rel="noreferrer"
-                            className="group -mx-4 flex min-h-[56px] items-center justify-between rounded-md px-4 text-[16px] text-body transition-colors duration-150 hover:bg-hover hover:text-white"
+                            className="press-wide group -mx-4 flex min-h-[56px] items-center justify-between rounded-md px-4 text-[16px] text-body hover:bg-hover hover:text-white"
                         >
                             <span className="flex items-center gap-3">
                                 <span className="shrink-0 text-faint transition-colors duration-150 group-hover:text-lime group-focus-visible:text-lime">{icon}</span>

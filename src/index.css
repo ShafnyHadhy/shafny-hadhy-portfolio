@@ -69,7 +69,8 @@
 
   /* Step up 1px on hover: mouse/trackpad only, never on touch. */
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover {
+    .btn:hover,
+    .lift:hover {
       transform: translateY(-1px);
       transition-duration: 150ms;
     }
@@ -86,6 +87,49 @@
     .btn:active {
       transform: none;
     }
+  }
+
+  /* Tap feedback for everything that is not a .btn. Both set the element's transition, so colour
+     changes on hover share the same timing. .press shrinks (small controls); .press-wide only dims
+     (links and rows, where scaling would look like a jump). */
+  .press,
+  .press-wide {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .press:active {
+    transform: scale(.96);
+    opacity: .8;
+    transition-duration: 90ms;
+  }
+
+  .press-wide:active {
+    opacity: .75;
+    transition-duration: 90ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press:active,
+    .lift:hover {
+      transform: none;
+    }
+  }
+
+  /* Ambient cursor glow: behind all content, moved by transform only (see CursorGlow.jsx). */
+  .cursor-glow {
+    position: fixed;
+    left: -280px;
+    top: -280px;
+    z-index: -1;
+    width: 560px;
+    height: 560px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(closest-side, rgb(217 242 79 / 0.06), rgb(217 242 79 / 0));
+    transition: opacity 300ms ease;
+    will-change: transform;
   }
 
   .btn-primary {
@@ -163,5 +207,25 @@
 
   .pill {
     @apply inline-flex items-center rounded-full border border-line bg-hover px-2.5 py-0.5 text-[12px] leading-5 text-body;
+  }
+}
+
+/* Revealed content must never stay hidden: show it at once when it (or something inside it) has
+   focus, when printing, and when reduced motion is on, including if switched on mid-visit. */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .cursor-glow {
+    display: none;
   }
 }

@@ -8,6 +8,7 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CursorGlow from './components/CursorGlow';
 
 const Home = () => {
   const { hash } = useLocation();
@@ -97,6 +98,7 @@ function App() {
   useSmoothHashLinks();
   return (
     <div className="flex min-h-screen flex-col">
+      <CursorGlow />
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-grow outline-none">
         <Routes>

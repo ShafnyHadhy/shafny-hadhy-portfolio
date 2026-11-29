@@ -4,6 +4,7 @@ import {
     SiNextdotjs, SiNodedotjs, SiOpenjdk, SiPostgresql, SiPostman, SiReact, SiTailwindcss, SiTypescript, SiVercel,
 } from 'react-icons/si';
 import { Reveal, Section } from './ui';
+import { staggerDelay } from '../motion';
 
 const toolkit = [
     { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
@@ -41,9 +42,9 @@ const logos = {
 
 const Skills = () => (
     <Section id="toolkit" label="Toolkit">
-        <Reveal className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {toolkit.map(({ group, items }) => (
-                <div key={group}>
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {toolkit.map(({ group, items }, i) => (
+                <Reveal key={group} delay={staggerDelay(i)}>
                     <h3 className="text-[20px]">{group}</h3>
                     <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 text-[16px] leading-6">
                         {items.map((item) => {
@@ -56,9 +57,9 @@ const Skills = () => (
                             );
                         })}
                     </ul>
-                </div>
+                </Reveal>
             ))}
-        </Reveal>
+        </div>
     </Section>
 );
 

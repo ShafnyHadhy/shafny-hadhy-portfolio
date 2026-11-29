@@ -2,8 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-
-const EASE = [0.22, 1, 0.36, 1];
+import { DURATION, EASE, canObserve } from '../motion';
 
 const links = [
     { href: 'about', label: 'About' },
@@ -50,7 +49,7 @@ const Navbar = () => {
     useEffect(() => {
         if (onProjectsPage) return undefined;
         const sections = links.map((l) => document.getElementById(l.href)).filter(Boolean);
-        if (!sections.length) return;
+        if (!sections.length || !canObserve) return;
         const io = new IntersectionObserver(
             (entries) => {
                 const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
@@ -100,7 +99,7 @@ const Navbar = () => {
                     Skip to content
                 </a>
                 <nav aria-label="Primary" className="wrap flex h-16 items-center justify-between">
-                    <SectionLink section="top" away={onProjectsPage} onClick={() => setOpen(false)} className="-my-2 flex min-h-[44px] shrink-0 items-center whitespace-nowrap font-heading text-[19px] font-bold tracking-[-0.02em] text-white">
+                    <SectionLink section="top" away={onProjectsPage} onClick={() => setOpen(false)} className="press-wide -my-2 flex min-h-[44px] shrink-0 items-center whitespace-nowrap font-heading text-[19px] font-bold tracking-[-0.02em] text-white">
                         Shafny Hadhy<span className="text-lime">.</span>
                     </SectionLink>
 
@@ -114,7 +113,7 @@ const Navbar = () => {
                                             section={href}
                                             away={onProjectsPage}
                                             aria-current={on ? 'true' : undefined}
-                                            className={`group relative flex h-16 items-center text-[14px] transition-colors duration-150 hover:text-white ${on ? 'text-white' : 'text-body'}`}
+                                            className={`press-wide group relative flex h-16 items-center text-[14px] hover:text-white ${on ? 'text-white' : 'text-body'}`}
                                         >
                                             {/* Hover line: draws in from the left, leaves to the right. Hidden on the active link. */}
                                             <span className={`nav-draw relative ${on ? 'nav-draw--off' : ''}`}>{label}</span>
@@ -137,7 +136,7 @@ const Navbar = () => {
                             aria-expanded={open}
                             aria-controls="mobile-menu"
                             aria-label={open ? 'Close menu' : 'Open menu'}
-                            className="-mr-2.5 flex h-11 w-11 items-center justify-center text-white"
+                            className="press -mr-2.5 flex h-11 w-11 items-center justify-center text-white"
                         >
                             {/* Both icons share one spot and turn into each other. */}
                             <span className="relative h-6 w-6">
@@ -159,14 +158,14 @@ const Navbar = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: reduce ? 0 : 0.2, ease: EASE }}
+                        transition={{ duration: reduce ? 0 : DURATION.menu, ease: EASE }}
                         className="fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto overscroll-contain bg-bg md:hidden"
                     >
                         <motion.ul
                             initial={{ y: reduce ? 0 : -8 }}
                             animate={{ y: 0 }}
                             exit={{ y: reduce ? 0 : -8 }}
-                            transition={{ duration: reduce ? 0 : 0.2, ease: EASE }}
+                            transition={{ duration: reduce ? 0 : DURATION.menu, ease: EASE }}
                             className="wrap flex flex-col py-4"
                         >
                             {links.map(({ href, label }) => (
@@ -174,7 +173,7 @@ const Navbar = () => {
                                     <SectionLink
                                         section={href}
                                         away={onProjectsPage}
-                                        className="flex min-h-[56px] items-center font-heading text-[28px] font-semibold tracking-head text-ink"
+                                        className="press-wide flex min-h-[56px] items-center font-heading text-[28px] font-semibold tracking-head text-ink"
                                     >
                                         {label}
                                     </SectionLink>

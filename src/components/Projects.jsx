@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { projects, categories } from '../data/projects';
 import { Reveal, Section, Arrow, ExternalArrow, GitHubIcon } from './ui';
+import { staggerDelay } from '../motion';
 
 const hasLink = (url) => url && url !== '#';
 
@@ -16,7 +17,7 @@ const Filters = ({ active, onChange }) => (
                     type="button"
                     aria-pressed={on}
                     onClick={() => onChange(c)}
-                    className={`inline-flex min-h-[44px] items-center gap-2 px-3 text-[13px] ${on ? 'text-white' : 'text-body hover:text-white'}`}
+                    className={`press lift inline-flex min-h-[44px] items-center gap-2 px-3 text-[13px] ${on ? 'text-white' : 'text-body hover:text-white'}`}
                 >
                     <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-lime ${on ? 'opacity-100' : 'opacity-0'}`} />
                     {c}
@@ -26,8 +27,8 @@ const Filters = ({ active, onChange }) => (
     </div>
 );
 
-const Row = ({ project, index, onOpen, onLoad = false }) => (
-    <Reveal as="li" delay={Math.min(index * 0.04, 0.4)} onLoad={onLoad} className="border-t border-line bg-transparent last:border-b">
+const Row = ({ project, index, onOpen }) => (
+    <Reveal as="li" delay={staggerDelay(index)} className="border-t border-line bg-transparent last:border-b">
         <button
             type="button"
             onClick={(e) => {
@@ -36,7 +37,7 @@ const Row = ({ project, index, onOpen, onLoad = false }) => (
                 onOpen(project);
             }}
             aria-haspopup="dialog"
-            className="group -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left transition-colors duration-150 hover:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
+            className="press-wide group -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left hover:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
         >
             <span className="flex min-w-0 gap-4">
                 <span aria-hidden="true" className="w-6 shrink-0 pt-[7px] font-sans text-[12px] font-medium tabular-nums text-lime">
@@ -169,7 +170,7 @@ const ProjectDialog = ({ project, onClose }) => {
                         ref={closeRef}
                         type="button"
                         onClick={onClose}
-                        className="-mr-2 min-h-[44px] px-3 text-[13px] text-body transition-colors hover:text-white"
+                        className="press -mr-2 min-h-[44px] px-3 text-[13px] text-body hover:text-white"
                     >
                         Close
                     </button>
@@ -293,7 +294,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                 <div className="wrap">
                     <Link
                         to="/#work"
-                        className="group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body transition-colors duration-150 hover:text-white mb-6"
+                        className="press-wide group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body hover:text-white mb-6"
                     >
                         <ArrowLeft className="transition-transform duration-150 group-hover:-translate-x-1 group-focus-visible:-translate-x-1" />
                         Back to home
@@ -326,7 +327,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                             <h2 className="sr-only">Project list</h2>
                             <ul className="border-t border-line">
                                 {list.map((p, i) => (
-                                    <Row key={`${filter}-${p.id}`} project={p} index={i} onOpen={setOpen} onLoad={true} />
+                                    <Row key={`${filter}-${p.id}`} project={p} index={i} onOpen={setOpen} />
                                 ))}
                             </ul>
 
@@ -357,7 +358,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
             </ul>
             {showViewMore && list.length > shown.length && (
                 <Reveal>
-                    <Link to="/projects" className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink hover:text-lime">
+                    <Link to="/projects" className="press-wide group mt-8 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink hover:text-lime">
                         All projects
                         <Arrow className="transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
                     </Link>

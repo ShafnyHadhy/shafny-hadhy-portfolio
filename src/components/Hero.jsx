@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Reveal, Arrow, GitHubIcon } from './ui';
-
-const EASE = [0.22, 1, 0.36, 1];
+import { DURATION, EASE } from '../motion';
 
 /**
  * A word (or phrase) that rises out of its own clipped mask, once, on load.
@@ -18,10 +17,11 @@ const Mask = ({ children, delay, className = '' }) => {
                 <span className="inline-block">{children}</span>
             ) : (
                 <motion.span
+                    data-reveal=""
                     className="inline-block will-change-transform"
                     initial={{ y: '110%' }}
                     animate={{ y: '0%' }}
-                    transition={{ duration: 0.7, ease: EASE, delay }}
+                    transition={{ duration: DURATION.mask, ease: EASE, delay }}
                 >
                     {children}
                 </motion.span>

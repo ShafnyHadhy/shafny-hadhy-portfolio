@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { Reveal, Section } from './ui';
+import { DURATION, EASE, canObserve, staggerDelay } from '../motion';
 
 /**
  * A connected, laddered timeline. One rail runs through every entry; the current role is a lit
@@ -51,8 +52,6 @@ const items = [
     },
 ];
 
-const EASE = [0.22, 1, 0.36, 1];
-
 /** The node on the rail: lit (current role) or unlit. A dark ring masks the rail behind it. */
 const Node = ({ state }) => (
     <span aria-hidden="true" className="absolute left-0 top-[3px] z-10 flex h-[17px] w-[17px] items-center justify-center rounded-full bg-bg">
@@ -76,7 +75,7 @@ const Segment = ({ lit, delay }) => {
     // Outer span has the real height so in-view detection works; only the inner line scales.
     const box = 'absolute left-[8px] top-[20px] -bottom-[3px] w-px';
     const line = `block h-full w-full origin-top ${lit ? 'bg-lime/70' : 'bg-[#2A2A2E]'}`;
-    if (reduce) {
+    if (reduce || !canObserve) {
         return (
             <span aria-hidden="true" className={box}>
                 <span className={line} />
@@ -92,10 +91,11 @@ const DrawnSegment = ({ box, line, delay }) => {
     return (
         <span ref={ref} aria-hidden="true" className={box}>
             <motion.span
+                data-reveal=""
                 className={line}
                 initial={{ scaleY: 0 }}
                 animate={{ scaleY: inView ? 1 : 0 }}
-                transition={{ duration: 0.9, ease: EASE, delay }}
+                transition={{ duration: DURATION.draw, ease: EASE, delay }}
             />
         </span>
     );
@@ -115,7 +115,7 @@ const Experience = () => (
                         <Node state={it.state} />
                         {next && <Segment lit={lit} delay={0.15} />}
 
-                        <Reveal delay={i * 0.06} className="grid gap-4 md:grid-cols-[200px_1fr] md:gap-10">
+                        <Reveal delay={staggerDelay(i)} className="grid gap-4 md:grid-cols-[200px_1fr] md:gap-10">
                             {/* Meta: when and where. */}
                             <div>
                                 <p className={`label ${it.state === 'current' ? 'text-ink' : ''}`}>{it.when}</p>
