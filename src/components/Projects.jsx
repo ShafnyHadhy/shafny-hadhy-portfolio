@@ -1,17 +1,22 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
-import { projects, categories } from '../data/projects';
+import { projects, categories, featuredIds } from '../data/projects';
 import { caseStudyFor } from '../data/caseStudies';
 import { Reveal, Section, Arrow, ExternalArrow, GitHubIcon } from './ui';
 import { dialogMotion, staggerDelay } from '../motion';
 import ProjectPreview from './ProjectPreview';
+import { useRememberedFilter } from '../listMemory';
 
 const hasLink = (url) => url && url !== '#';
 
+// Featured projects first, in their order; everything else follows as listed (the sort is stable).
+const rank = (p) => (featuredIds.includes(p.id) ? featuredIds.indexOf(p.id) : featuredIds.length);
+const featuredFirst = (list) => [...list].sort((a, b) => rank(a) - rank(b));
+
 const Filters = ({ active, onChange }) => (
-    <div role="group" aria-label="Filter projects" className="-mx-3 flex flex-wrap gap-x-1 gap-y-0">
+    <div role="group" aria-label="Filter projects" className="-mx-2.5 flex flex-wrap gap-x-0 gap-y-0 sm:-mx-3 sm:gap-x-1">
         {categories.map((c) => {
             const on = c === active;
             return (
@@ -20,9 +25,9 @@ const Filters = ({ active, onChange }) => (
                     type="button"
                     aria-pressed={on}
                     onClick={() => onChange(c)}
-                    className={`press lift group inline-flex min-h-[44px] items-center gap-2 px-3 text-[13px] ${on ? 'text-white' : 'text-body hover:text-white focus-visible:text-white'}`}
+                    className={`press lift group relative inline-flex min-h-[44px] min-w-[44px] items-center px-2.5 text-[13px] sm:gap-2 sm:px-3 ${on ? 'text-white' : 'text-body hover:text-white focus-visible:text-white'}`}
                 >
-                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-lime transition-opacity duration-150 ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-40 group-focus-visible:opacity-40'}`} />
+                    <span aria-hidden="true" className={`absolute left-px h-1.5 w-1.5 rounded-full bg-lime transition-opacity duration-150 sm:static ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-40 group-focus-visible:opacity-40'}`} />
                     {c}
                 </button>
             );
@@ -30,47 +35,65 @@ const Filters = ({ active, onChange }) => (
     </div>
 );
 
-const Row = ({ project, index, onOpen }) => (
-    <Reveal as="li" delay={staggerDelay(index)} className="border-t border-line bg-transparent last:border-b">
-        <button
-            type="button"
-            onClick={(e) => {
-                // Safari does not focus buttons on click; the dialog returns focus to whatever had it.
-                e.currentTarget.focus();
-                onOpen(project);
-            }}
-            aria-haspopup="dialog"
-            data-preview-id={project.id}
-            className="press-wide row-accent group relative -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left hover:bg-hover focus-visible:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
-        >
-            <span className="flex min-w-0 gap-4">
-                <span aria-hidden="true" className="w-6 shrink-0 pt-[7px] font-sans text-[12px] font-medium tabular-nums text-lime">
-                    {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="min-w-0">
-                    <span className="block font-heading text-[22px] font-semibold leading-[1.05] tracking-head text-ink transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 md:text-[26px]">
-                        {project.title}
+const Row = ({ project, index, onOpen }) => {
+    const study = caseStudyFor(project.id);
+    const { pathname } = useLocation();
+
+    return (
+        <Reveal as="li" delay={staggerDelay(index)} className="border-t border-line bg-transparent last:border-b">
+            <button
+                type="button"
+                onClick={(e) => {
+                    // Safari does not focus buttons on click; the dialog returns focus to whatever had it.
+                    e.currentTarget.focus();
+                    onOpen(project);
+                }}
+                aria-haspopup="dialog"
+                data-preview-id={project.id}
+                className="press-wide row-accent group relative -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left hover:bg-hover focus-visible:bg-hover lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10"
+            >
+                <span className="flex min-w-0 gap-4">
+                    <span aria-hidden="true" className="w-6 shrink-0 pt-[7px] font-sans text-[12px] font-medium tabular-nums text-lime">
+                        {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="mt-2 block text-[16px] leading-[1.65] text-body">{project.does}</span>
-                    {project.solved && (
-                        <span className="mt-1 block text-[14px] leading-[1.65] text-faint">Solved: {project.solved}</span>
-                    )}
+                    <span className="min-w-0">
+                        <span className="block font-heading text-[22px] font-semibold leading-[1.05] tracking-head text-ink transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 md:text-[26px]">
+                            {project.title}
+                        </span>
+                        {/* Involvement or status, only where a visitor could otherwise assume wrongly. */}
+                        {project.context && (
+                            <span className="mt-2 block text-[13px] font-medium leading-[1.5] text-ink">{project.context}</span>
+                        )}
+                        <span className="mt-2 block text-[16px] leading-[1.65] text-body">{project.does}</span>
+                    </span>
                 </span>
-            </span>
-            <span className="flex items-center justify-between gap-6 pl-10 md:justify-end md:pl-0">
-                <span className="flex flex-wrap gap-1.5 md:flex-nowrap md:justify-end">
-                    {project.tech.slice(0, 3).map((t) => (
-                        <span key={t} className="pill">{t}</span>
-                    ))}
-                    {project.tech.length > 3 && (
-                        <span className="pill text-faint">+{project.tech.length - 3}</span>
-                    )}
+                <span className="flex items-center justify-between gap-6 pl-10 lg:justify-end lg:pl-0">
+                    <span className="flex flex-wrap gap-1.5 lg:flex-nowrap lg:justify-end">
+                        {project.tech.slice(0, 3).map((t) => (
+                            <span key={t} className="pill">{t}</span>
+                        ))}
+                        {project.tech.length > 3 && (
+                            <span className="pill text-faint">+{project.tech.length - 3}</span>
+                        )}
+                    </span>
+                    <Arrow className="shrink-0 text-faint transition-[transform,color] duration-150 motion-safe:group-hover:translate-x-1 group-hover:text-lime motion-safe:group-focus-visible:translate-x-1 group-focus-visible:text-lime" />
                 </span>
-                <Arrow className="shrink-0 text-faint transition-[transform,color] duration-150 motion-safe:group-hover:translate-x-1 group-hover:text-lime motion-safe:group-focus-visible:translate-x-1 group-focus-visible:text-lime" />
-            </span>
-        </button>
-    </Reveal>
-);
+            </button>
+            {/* Outside the button: its own link, straight to the case study. */}
+            {study && (
+                <Link
+                    to={`/projects/${study.slug}`}
+                    state={{ from: pathname }}
+                    aria-label={`Read case study: ${project.title}`}
+                    className="press-wide group -mt-4 mb-3 ml-10 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-ink underline decoration-lime/60 underline-offset-[6px] hover:text-lime hover:decoration-lime focus-visible:text-lime focus-visible:decoration-lime"
+                >
+                    Read case study
+                    <Arrow className="text-lime transition-transform duration-150 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1" />
+                </Link>
+            )}
+        </Reveal>
+    );
+};
 
 const renderInline = (text) =>
     text.split(/\*\*(.*?)\*\*/g).map((part, j) =>
@@ -167,10 +190,12 @@ const ProjectDialog = ({ project, onClose }) => {
     }, [isPresent]);
 
     const study = caseStudyFor(project.id);
+    const { pathname } = useLocation();
     const hasActions = Boolean(study) || hasLink(project.live) || hasLink(project.github);
     const caseStudyLink = study && (
         <Link
             to={`/projects/${study.slug}`}
+            state={{ from: pathname }}
             className="btn-outline group min-h-[44px] border-lime/60 hover:border-lime focus-visible:border-lime"
         >
             Read case study
@@ -223,8 +248,8 @@ const ProjectDialog = ({ project, onClose }) => {
                                 <h3 id="project-title" className="text-[28px] md:text-[36px] font-heading font-semibold text-ink leading-[1.1] tracking-head">
                                     {project.title}
                                 </h3>
-                                {project.eyebrow && (
-                                    <p className="mt-2 text-[15px] text-body">{project.eyebrow}</p>
+                                {(project.context || project.eyebrow) && (
+                                    <p className="mt-2 text-[15px] text-body">{project.popupContext || project.context || project.eyebrow}</p>
                                 )}
 
                                 {project.screenshot && (
@@ -281,6 +306,24 @@ const ProjectDialog = ({ project, onClose }) => {
                                 <p className="text-[16px] leading-[1.65] text-ink">{project.solution}</p>
                             </div>
 
+                            {/* Personal work, kept apart from the description of the whole project. */}
+                            {project.contribution && (
+                                <div>
+                                    <h4 className="label label-dash mb-2">My contribution</h4>
+                                    {Array.isArray(project.contribution) ? (
+                                        <ul className="space-y-2">
+                                            {project.contribution.map((item) => (
+                                                <li key={item} className="relative pl-5 text-[16px] leading-[1.65] text-ink before:absolute before:left-0 before:top-[0.78em] before:h-px before:w-2.5 before:bg-faint">
+                                                    {item}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <p className="text-[16px] leading-[1.65] text-ink">{project.contribution}</p>
+                                    )}
+                                </div>
+                            )}
+
                             {project.details && (
                                 <div>
                                     <h4 className="label label-dash mb-3">Technical details</h4>
@@ -323,12 +366,13 @@ const ProjectDialog = ({ project, onClose }) => {
 };
 
 const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
-    const [filter, setFilter] = useState('All');
+    const [filter, setFilter] = useRememberedFilter();
     const [open, setOpen] = useState(null);
     const listRef = useRef(null);
     const close = useCallback(() => setOpen(null), []);
     const list = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
-    const shown = limit ? list.slice(0, limit) : list;
+    // The limited (homepage) list leads with the featured work; the full list keeps its own order.
+    const shown = limit ? featuredFirst(list).slice(0, limit) : list;
 
     // Full dedicated archive page (/projects) matching 12-column system
     if (isFullPage) {
@@ -337,6 +381,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                 <div className="wrap">
                     <Link
                         to="/#work"
+                        state={{ restore: true }}
                         className="press-wide group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body hover:text-white focus-visible:text-white mb-6"
                     >
                         <ArrowLeft className="transition-transform duration-150 motion-safe:group-hover:-translate-x-1 motion-safe:group-focus-visible:-translate-x-1" />
@@ -354,7 +399,7 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                                 </span>
                             </div>
                             <p className="mt-4 max-w-[42rem] text-[17px] text-body leading-relaxed">
-                                A complete index of production applications, APIs, distributed systems and full-stack work.
+                                Web, mobile and automation projects, including team, academic and in-progress work.
                             </p>
                             <div className="mt-8">
                                 <Filters active={filter} onChange={setFilter} />

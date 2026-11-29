@@ -2,9 +2,9 @@ export const projects = [
     {
         id: 11,
         title: "Atlas Workflow Automation",
+        context: "In development",
         does: "Multi-tenant workflow automation platform currently in active development with Laravel, React, and PostgreSQL.",
-        solved: "Establishing authenticated workspace isolation and database foundations before adding workflow execution.",
-        category: "AI Workflow",
+        category: "Automation & AI",
         eyebrow: "In active development",
         problem: "Teams need repeatable business automations where each organization's workflows, documents, and execution records stay strictly scoped to its own workspace.",
         solution: "Developing a multi-tenant web application in Laravel 13, Inertia.js, React, and PostgreSQL, starting with authentication and workspace boundaries before implementing the visual builder and execution engine.",
@@ -22,8 +22,8 @@ export const projects = [
     {
         id: 12,
         title: "Solar Link Co-op",
+        context: "Team project",
         does: "Mobile app for coordinating shared community solar assets, energy allocations, and maintenance tickets.",
-        solved: "Co-op managers, solar owners, households, and technicians needed distinct role-based workflows in one app.",
         category: "Mobile App",
         eyebrow: "Community energy",
         problem: "Shared solar co-operatives involve multiple participant roles that require separate views and permissions across asset tracking, energy offers, allocation requests, and fault reporting.",
@@ -39,9 +39,9 @@ export const projects = [
     {
         id: 13,
         title: "Invoice Reader",
+        context: "Solo project",
         does: "Web application that extracts structured fields from uploaded invoice images using the Google Gemini API.",
-        solved: "Replaces manual line-by-line data entry when saving invoice details as transactions.",
-        category: "AI Workflow",
+        category: "Automation & AI",
         eyebrow: "Document extraction",
         problem: "Invoice details often arrive as document images that someone has to read and re-type into accounting or tracking logs by hand.",
         solution: "Built a Laravel and React application where users upload an invoice file, inspect fields extracted through the Gemini API, and save the confirmed record to MySQL.",
@@ -56,8 +56,9 @@ export const projects = [
     {
         id: 10,
         title: "Job Board SaaS API",
+        context: "Solo project",
+        popupContext: "Solo project · Backend API",
         does: "Multi-role job board REST API with PostgreSQL full-text search, Redis caching, and Docker Compose.",
-        solved: "Built to practice relational modeling, query indexing, caching, rate limiting, and structured request logging.",
         category: "Web App",
         eyebrow: "Backend API",
         problem: "Job boards combine public filtered listings, separate employer and applicant permissions, duplicate-application checks, and rate protection on auth and submission endpoints.",
@@ -76,25 +77,22 @@ export const projects = [
     {
         id: 1,
         title: "CareBridge",
+        context: "Team project · Appointment & telemedicine services",
         does: "Microservices healthcare web application routing patient, doctor, appointment, and telemedicine services via an API gateway.",
-        solved: "Separates healthcare domain workflows into independent Express services behind one client entry point.",
         category: "Web App",
         eyebrow: "Team project",
         problem: "Healthcare portals span distinct domains—patient profiles, doctor availability, bookings, video consultations, and payments—that quickly tangle together inside a single monolith.",
-        solution: "Structured the backend as independent Node.js and Express services behind an Express API gateway, backed by MongoDB and packaged with Docker Compose.",
+        solution: "The platform's backend is structured as independent Node.js and Express services behind an Express API gateway, backed by MongoDB and packaged with Docker Compose.",
         tech: ["React", "Node.js", "Express", "MongoDB", "Docker", "Tailwind CSS"],
         live: "",
         github: "https://github.com/ShafnyHadhy/health_care_appointment-microservices.git",
-        details: `**Architecture & services:**
-- Connected a React (Vite) frontend to an Express API gateway proxying requests to services for auth, patients, doctors, appointments, notifications, payments, admin, telemedicine, and symptom checking.
-- Configured shared MongoDB persistence and individual service Dockerfiles inside a unified docker-compose.yml setup.
-- Implemented role-based workflows across patients, doctors, and administrators for booking appointments, managing prescriptions, and handling consultation payments.`
+        contribution: "Designed the appointment and telemedicine services as independent microservices communicating through REST APIs."
     },
     {
         id: 2,
         title: "FinFlow",
+        context: "Team project",
         does: "Personal finance dashboard for tracking income and expenses with automated transaction categorization.",
-        solved: "Replaces manual spreadsheet entry with structured category charts and automated n8n workflows.",
         category: "Web App",
         eyebrow: "Finance tracker",
         problem: "Tracking personal income and expenses across categories requires repetitive manual entry when transactions and bank updates live in separate tools.",
@@ -110,16 +108,21 @@ export const projects = [
     {
         id: 3,
         title: "Revolve",
+        context: "Team project",
         does: "Product lifecycle app for tracking owned items, requesting repairs, and finding certified recyclers.",
-        solved: "Connects product owners with repair and recycling service providers through one request workflow.",
         screenshot: "/work/revolve.webp",
         category: "Web App",
         eyebrow: "Service platform",
         problem: "Product owners rarely have one place to keep warranty or service history and connect with nearby repair shops or certified recyclers.",
-        solution: "Built the React frontend and Express/MongoDB workflows for ReVolve, supporting OTP-verified accounts, service request forms, provider dashboards, and Google Maps provider lookup.",
+        solution: "ReVolve pairs a React frontend with Express and MongoDB workflows, supporting OTP-verified accounts, service request forms, provider dashboards, and Google Maps provider lookup.",
         tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Google Maps API"],
         live: "https://revolve-af.vercel.app/",
         github: "https://github.com/ShafnyHadhy/AF-frontend-react",
+        contribution: [
+            "Developed repairer-facing workflows and screens.",
+            "Implemented map-related functionality.",
+            "Contributed to the MERN-stack application.",
+        ],
         details: `**What was built:**
 - Implemented user registration, login, and OTP verification along with role-based dashboards for customers, service providers, and admins.
 - Built product lifecycle views and request forms to submit and track repair or recycling jobs.
@@ -128,6 +131,7 @@ export const projects = [
     {
         id: 4,
         title: "CocoSmart",
+        context: "Team project · Team Lead",
         does: "Team-built coconut plantation management web app covering inventory, marketplace orders, and finance tracking.",
         screenshot: "/work/cocosmart.webp",
         category: "Web App",
@@ -145,16 +149,21 @@ export const projects = [
     {
         id: 5,
         title: "BillOut",
+        context: "Academic · Team project",
         does: "PHP and MySQL web app for organizing recurring bills, payment statuses, and upcoming event reminders.",
-        solved: "Keeps recurring payment schedules and event due dates in one structured database.",
         category: "Web App",
         eyebrow: "Academic project",
         problem: "Tracking recurring utility bills and scheduled obligations manually makes it easy to miss upcoming due dates.",
-        solution: "Built a server-rendered PHP and MySQL web application with user authentication and CRUD workflows for bills and event reminders.",
+        solution: "A server-rendered PHP and MySQL web application with user authentication and CRUD workflows for bills and event reminders.",
         tech: ["PHP", "MySQL", "HTML", "CSS", "Bootstrap"],
         live: "",
         github: "https://github.com/ShafnyHadhy/online-bill-and-event-reminder",
-        details: `**What I built:**
+        contribution: [
+            "User account management",
+            "Authentication",
+            "Database operations and integration",
+        ],
+        details: `**What was built:**
 - Implemented server-side request handling and session-based user authentication in PHP.
 - Designed a normalized MySQL schema for user accounts, recurring bills, and event schedules.
 - Built responsive pages and forms using HTML, CSS, and Bootstrap.`
@@ -162,16 +171,21 @@ export const projects = [
     {
         id: 6,
         title: "iBank",
+        context: "Academic · Team project",
         does: "Java MVC online banking web application for managing accounts, fund transfers, bill payments, and offers.",
-        solved: "Models core customer banking and admin workflows using Java Servlets, JSP, and MySQL.",
         category: "Web App",
         eyebrow: "Academic project",
         problem: "Academic banking coursework project modeling account management, fund transfers, bill payments, and administrative maintenance inside a structured MVC architecture.",
-        solution: "Built a Java web application with JSP views, Servlet controllers, and MySQL persistence covering customer transactions and admin management.",
+        solution: "A Java web application with JSP views, Servlet controllers, and MySQL persistence covering customer transactions and admin management.",
         tech: ["Java", "JSP", "Servlets", "MySQL", "HTML", "CSS", "Bootstrap"],
         live: "",
         github: "https://github.com/ShafnyHadhy/online-banking-system",
-        details: `**What I built:**
+        contribution: [
+            "User management and authentication",
+            "Account management functionality",
+            "Java, JSP and MySQL implementation",
+        ],
+        details: `**What was built:**
 - Separated business logic, routing, and presentation using the MVC pattern with Java Servlets and JSP.
 - Implemented user management, accounts, fund transfers, bill payments, bill categories, and promotional offers backed by MySQL.
 - Built separate session views for regular banking users and administrators.`
@@ -179,8 +193,8 @@ export const projects = [
     {
         id: 7,
         title: "Taskify",
+        context: "Solo project",
         does: "Server-rendered task and category manager built with Laravel, Blade templates, and MySQL.",
-        solved: "Organizes user tasks by category and status with separate user and admin dashboards.",
         category: "Web App",
         eyebrow: "Web application",
         problem: "Needed a straightforward task tracker with user authentication, categorized task ownership, and an administrative overview.",
@@ -196,8 +210,8 @@ export const projects = [
     {
         id: 8,
         title: "Mindly",
+        context: "Solo project",
         does: "Native Android personal wellness app built in Kotlin with mood charts, habit lists, and scheduled reminders.",
-        solved: "Stores wellness entries locally on device and visualizes trends without an external backend.",
         category: "Mobile App",
         eyebrow: "Android app",
         problem: "Personal wellness trackers need fast local logging, visual mood summaries, and background reminders that continue working offline.",
@@ -213,8 +227,8 @@ export const projects = [
     {
         id: 9,
         title: "TrekkieMate",
+        context: "Solo project",
         does: "Android travel planner interface translated from Figma prototypes into native Kotlin and XML screens.",
-        solved: "Organizes trip itineraries and destination cards into a clearer mobile navigation flow.",
         category: "Mobile App",
         eyebrow: "Android UI",
         problem: "Travel planning screens often crowd itinerary details, destination previews, and actions onto a small mobile viewport.",
@@ -228,4 +242,11 @@ export const projects = [
     }
 ];
 
-export const categories = ["All", "AI Workflow", "Web App", "Mobile App"];
+/**
+ * Homepage order, by id: completed work with the clearest evidence first, work in progress last.
+ * The homepage shows the first six; /projects keeps the order of the list above.
+ * Job Board, CocoSmart, CareBridge, Solar Link, Invoice Reader, Atlas.
+ */
+export const featuredIds = [10, 4, 1, 12, 13, 11];
+
+export const categories = ["All", "Automation & AI", "Web App", "Mobile App"];

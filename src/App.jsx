@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -12,19 +12,23 @@ import CursorGlow from './components/CursorGlow';
 import CaseStudy from './components/CaseStudy';
 import { caseStudies } from './data/caseStudies';
 import { metaFor } from './seo';
+import { useRememberedScroll } from './listMemory';
 
 const Home = () => {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
+  // Coming back from a case study or /projects: the remembered position wins over the #section.
+  const restored = useRememberedScroll();
+  const restoredKey = useRef(restored ? key : null);
 
   // Arriving from /projects with /#section: scroll once the section exists.
   useEffect(() => {
-    if (hash) {
+    if (hash && restoredKey.current !== key) {
       setTimeout(() => {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       }, 50);
     }
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <>
@@ -39,9 +43,10 @@ const Home = () => {
 };
 
 const AllProjects = () => {
+  const restored = useRememberedScroll();
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, []);
+    if (!restored) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [restored]);
   return <Projects isFullPage />;
 };
 

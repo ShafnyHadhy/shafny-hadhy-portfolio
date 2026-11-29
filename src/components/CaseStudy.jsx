@@ -1,18 +1,23 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Reveal, Section, ExternalArrow, GitHubIcon } from './ui';
 import { staggerDelay } from '../motion';
 
-const BackLink = ({ className = '' }) => (
-    <Link
-        to="/projects"
-        className={`press-wide group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body hover:text-white focus-visible:text-white ${className}`}
-    >
-        <ArrowLeft className="transition-transform duration-150 motion-safe:group-hover:-translate-x-1 motion-safe:group-focus-visible:-translate-x-1" />
-        Back to all projects
-    </Link>
-);
+// Back to where the visitor came from (filter and position intact); the project list otherwise.
+const BackLink = ({ className = '' }) => {
+    const fromHome = useLocation().state?.from === '/';
+    return (
+        <Link
+            to={fromHome ? '/' : '/projects'}
+            state={{ restore: true }}
+            className={`press-wide group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body hover:text-white focus-visible:text-white ${className}`}
+        >
+            <ArrowLeft className="transition-transform duration-150 motion-safe:group-hover:-translate-x-1 motion-safe:group-focus-visible:-translate-x-1" />
+            {fromHome ? 'Back to home' : 'Back to all projects'}
+        </Link>
+    );
+};
 
 /** Label and value rows, separated by hairlines. */
 const Facts = ({ facts }) => (

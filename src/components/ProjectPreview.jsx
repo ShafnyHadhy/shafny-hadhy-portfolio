@@ -176,7 +176,10 @@ const FloatingPreview = ({ listRef, projects, suspended, follows }) => {
             source = 'keyboard';
             box.style.width = '';
             measure();
-            const r = row.getBoundingClientRect();
+            // Clear of the whole list item, including any link under the row.
+            const b = row.getBoundingClientRect();
+            const item = (row.closest('li') ?? row).getBoundingClientRect();
+            const r = { top: b.top, bottom: Math.max(b.bottom, item.bottom), right: b.right };
             const below = bounds.vh - EDGE - r.bottom - ROW_GAP;
             const above = r.top - ROW_GAP - TOP;
             const useBelow = below >= bounds.h || below >= above;
@@ -210,6 +213,11 @@ const FloatingPreview = ({ listRef, projects, suspended, follows }) => {
             pointer.x = e.clientX;
             pointer.y = e.clientY;
             const id = rowAt(e.target);
+            // Over a link in the list (not a row): put the card away so the link is unobstructed.
+            if (id === null && e.target.closest?.('a')) {
+                hide();
+                return;
+            }
             if (id !== null) show(id);
             if (visible && source === 'pointer') glide();
         };
@@ -218,8 +226,14 @@ const FloatingPreview = ({ listRef, projects, suspended, follows }) => {
         };
         const onFocusIn = (e) => {
             const row = e.target.closest?.('[data-preview-id]');
+            if (!row) {
+                // Focus moved to something else in the list, such as a case-study link.
+                focused = null;
+                if (source === 'keyboard') hide();
+                return;
+            }
             // Clicks and taps focus rows too; only keyboard focus (with its visible ring) counts.
-            if (!row || !usingKeyboard || !row.matches(':focus-visible')) return;
+            if (!usingKeyboard || !row.matches(':focus-visible')) return;
             focused = row;
             // Next frame, after the browser has scrolled the row into view.
             cancelAnimationFrame(scrollFrame);
