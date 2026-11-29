@@ -1,9 +1,10 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { projects, categories } from '../data/projects';
 import { Reveal, Section, Arrow, ExternalArrow, GitHubIcon } from './ui';
-import { staggerDelay } from '../motion';
+import { dialogMotion, staggerDelay } from '../motion';
 
 const hasLink = (url) => url && url !== '#';
 
@@ -17,9 +18,9 @@ const Filters = ({ active, onChange }) => (
                     type="button"
                     aria-pressed={on}
                     onClick={() => onChange(c)}
-                    className={`press lift inline-flex min-h-[44px] items-center gap-2 px-3 text-[13px] ${on ? 'text-white' : 'text-body hover:text-white'}`}
+                    className={`press lift group inline-flex min-h-[44px] items-center gap-2 px-3 text-[13px] ${on ? 'text-white' : 'text-body hover:text-white focus-visible:text-white'}`}
                 >
-                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-lime ${on ? 'opacity-100' : 'opacity-0'}`} />
+                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-lime transition-opacity duration-150 ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-40 group-focus-visible:opacity-40'}`} />
                     {c}
                 </button>
             );
@@ -37,14 +38,14 @@ const Row = ({ project, index, onOpen }) => (
                 onOpen(project);
             }}
             aria-haspopup="dialog"
-            className="press-wide group -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left hover:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
+            className="press-wide row-accent group relative -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left hover:bg-hover focus-visible:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
         >
             <span className="flex min-w-0 gap-4">
                 <span aria-hidden="true" className="w-6 shrink-0 pt-[7px] font-sans text-[12px] font-medium tabular-nums text-lime">
                     {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0">
-                    <span className="block font-heading text-[22px] font-semibold leading-[1.05] tracking-head text-ink transition-transform duration-150 group-hover:translate-x-0.5 md:text-[26px]">
+                    <span className="block font-heading text-[22px] font-semibold leading-[1.05] tracking-head text-ink transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 md:text-[26px]">
                         {project.title}
                     </span>
                     <span className="mt-2 block text-[16px] leading-[1.65] text-body">{project.does}</span>
@@ -60,7 +61,7 @@ const Row = ({ project, index, onOpen }) => (
                         <span className="pill text-faint">+{project.tech.length - 3}</span>
                     )}
                 </span>
-                <Arrow className="shrink-0 text-faint transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-lime group-focus-visible:translate-x-1 group-focus-visible:text-lime" />
+                <Arrow className="shrink-0 text-faint transition-[transform,color] duration-150 motion-safe:group-hover:translate-x-1 group-hover:text-lime motion-safe:group-focus-visible:translate-x-1 group-focus-visible:text-lime" />
             </span>
         </button>
     </Reveal>
@@ -131,27 +132,42 @@ const wrapTab = (e) => {
 const ProjectDialog = ({ project, onClose }) => {
     const dialogRef = useRef(null);
     const closeRef = useRef(null);
+    // Under reduced motion there are no motion props at all: it opens and closes instantly.
+    const reduce = useReducedMotion();
+    const animated = !reduce;
+
+    const isPresent = useIsPresent(); // false while the exit animation runs
 
     useLayoutEffect(() => {
         const dialog = dialogRef.current;
         const trigger = document.activeElement;
-        const overflow = document.body.style.overflow;
         dialog.showModal();
         closeRef.current?.focus();
         document.body.style.overflow = 'hidden';
         return () => {
-            document.body.style.overflow = overflow;
             dialog.close(); // first: the trigger cannot take focus while the modal is open
+            document.body.style.overflow = document.querySelector('dialog[open]') ? 'hidden' : '';
             trigger?.focus?.();
         };
     }, []);
+
+    // A second Escape can make the browser close the dialog itself mid-exit. If the same project is
+    // then reopened, this instance comes back, so it has to become modal again.
+    useLayoutEffect(() => {
+        const dialog = dialogRef.current;
+        if (!isPresent || dialog.open) return;
+        dialog.showModal();
+        closeRef.current?.focus();
+        document.body.style.overflow = 'hidden';
+    }, [isPresent]);
 
     const hasActions = hasLink(project.live) || hasLink(project.github);
 
     return (
         // The dialog element is the full-screen backdrop; the panel inside it holds the content.
-        <dialog
+        <motion.dialog
             ref={dialogRef}
+            {...(animated && { variants: dialogMotion.backdrop, initial: 'hidden', animate: 'shown', exit: 'exit' })}
             aria-labelledby="project-title"
             onCancel={(e) => {
                 e.preventDefault(); // Escape: let React unmount it
@@ -162,7 +178,10 @@ const ProjectDialog = ({ project, onClose }) => {
             onClick={(e) => e.target === e.currentTarget && onClose()}
             className="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/80 text-body backdrop-blur-sm backdrop:bg-transparent open:flex md:items-center md:p-6"
         >
-            <div className="max-h-[92svh] w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl overflow-y-auto overscroll-contain rounded-t-lg border border-line bg-surface md:rounded-lg">
+            <motion.div
+                variants={animated ? dialogMotion.panel : undefined}
+                className="max-h-[92svh] w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl overflow-y-auto overscroll-contain rounded-t-lg border border-line bg-surface md:rounded-lg"
+            >
                 {/* Modal Header */}
                 <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface px-6 py-4 md:px-8 lg:px-10">
                     <p className="label label-dash">{project.category}</p>
@@ -170,13 +189,17 @@ const ProjectDialog = ({ project, onClose }) => {
                         ref={closeRef}
                         type="button"
                         onClick={onClose}
-                        className="press -mr-2 min-h-[44px] px-3 text-[13px] text-body hover:text-white"
+                        className="press -mr-2 min-h-[44px] rounded-md px-3 text-[13px] text-body hover:bg-hover hover:text-white focus-visible:bg-hover focus-visible:text-white"
                     >
                         Close
                     </button>
                 </div>
 
-                <div className="px-6 pb-10 pt-8 md:px-8 lg:px-10 lg:py-10">
+                <motion.div
+                    data-reveal={animated ? '' : undefined}
+                    variants={animated ? dialogMotion.content : undefined}
+                    className="px-6 pb-10 pt-8 md:px-8 lg:px-10 lg:py-10"
+                >
                     {/* Responsive Grid: Vertical on mobile, Horizontal 2-columns on large screens */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-10">
                         {/* Left Column on Desktop / Top Section on Mobile */}
@@ -221,7 +244,7 @@ const ProjectDialog = ({ project, onClose }) => {
                                     )}
                                     {hasLink(project.github) && (
                                         <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline group min-h-[44px]">
-                                            <GitHubIcon className="transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110" /> View source
+                                            <GitHubIcon className="transition-transform duration-150 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110" /> View source
                                         </a>
                                     )}
                                 </div>
@@ -267,16 +290,16 @@ const ProjectDialog = ({ project, onClose }) => {
                                     )}
                                     {hasLink(project.github) && (
                                         <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline group min-h-[44px]">
-                                            <GitHubIcon className="transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110" /> View source
+                                            <GitHubIcon className="transition-transform duration-150 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110" /> View source
                                         </a>
                                     )}
                                 </div>
                             )}
                         </div>
                     </div>
-                </div>
-            </div>
-        </dialog>
+                </motion.div>
+            </motion.div>
+        </motion.dialog>
     );
 };
 
@@ -294,9 +317,9 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                 <div className="wrap">
                     <Link
                         to="/#work"
-                        className="press-wide group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body hover:text-white mb-6"
+                        className="press-wide group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body hover:text-white focus-visible:text-white mb-6"
                     >
-                        <ArrowLeft className="transition-transform duration-150 group-hover:-translate-x-1 group-focus-visible:-translate-x-1" />
+                        <ArrowLeft className="transition-transform duration-150 motion-safe:group-hover:-translate-x-1 motion-safe:group-focus-visible:-translate-x-1" />
                         Back to home
                     </Link>
 
@@ -340,7 +363,9 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                     </div>
                 </div>
 
-                {open && <ProjectDialog project={open} onClose={close} />}
+                <AnimatePresence>
+                    {open && <ProjectDialog key={open.id} project={open} onClose={close} />}
+                </AnimatePresence>
             </div>
         );
     }
@@ -358,13 +383,15 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
             </ul>
             {showViewMore && list.length > shown.length && (
                 <Reveal>
-                    <Link to="/projects" className="press-wide group mt-8 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink hover:text-lime">
+                    <Link to="/projects" className="press-wide group mt-8 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink hover:text-lime focus-visible:text-lime">
                         All projects
-                        <Arrow className="transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+                        <Arrow className="transition-transform duration-150 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1" />
                     </Link>
                 </Reveal>
             )}
-            {open && <ProjectDialog project={open} onClose={close} />}
+            <AnimatePresence>
+                {open && <ProjectDialog key={open.id} project={open} onClose={close} />}
+            </AnimatePresence>
         </Section>
     );
 };

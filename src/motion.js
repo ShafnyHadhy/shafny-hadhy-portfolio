@@ -15,6 +15,8 @@ export const DURATION = {
     reveal: 0.5,
     mask: 0.7, // hero headline lines
     draw: 0.9, // experience timeline rail
+    dialogIn: 0.24,
+    dialogOut: 0.16, // leaving is quicker than arriving
 };
 
 /** Pixels a fade-up travels. */
@@ -38,6 +40,27 @@ export const fadeUp = (distance = DISTANCE) => ({
     hidden: { opacity: 0, y: distance },
     shown: { opacity: 1, y: 0 },
 });
+
+/**
+ * Project dialog. The parent sets the state name and the children follow: the backdrop fades,
+ * the panel rises, then its content settles.
+ */
+export const dialogMotion = {
+    backdrop: {
+        hidden: { opacity: 0 },
+        shown: { opacity: 1, transition: { duration: DURATION.dialogIn, ease: EASE } },
+        exit: { opacity: 0, transition: { duration: DURATION.dialogOut, ease: EASE } },
+    },
+    panel: {
+        hidden: { y: 20 },
+        shown: { y: 0, transition: { duration: DURATION.dialogIn, ease: EASE } },
+        exit: { y: 12, transition: { duration: DURATION.dialogOut, ease: EASE } },
+    },
+    content: {
+        hidden: { opacity: 0, y: 8 },
+        shown: { opacity: 1, y: 0, transition: { duration: 0.28, ease: EASE, delay: 0.08 } },
+    },
+};
 
 /** Reveal once, when the element is at least 40px inside the bottom of the viewport. */
 export const VIEWPORT = { once: true, amount: 'some', margin: '0px 0px -40px 0px' };

@@ -24,9 +24,9 @@ const Footer = () => (
             <p>© {new Date().getFullYear()} Shafny Hadhy</p>
             <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
                 <p>Colombo, Sri Lanka</p>
-                <button type="button" onClick={toTop} className="press lift group inline-flex min-h-[44px] items-center gap-2 hover:text-white">
+                <button type="button" onClick={toTop} className="press lift group inline-flex min-h-[44px] items-center gap-2 hover:text-white focus-visible:text-white">
                     Back to top
-                    <ArrowUp className="transition-[transform,color] duration-150 group-hover:-translate-y-0.5 group-hover:text-lime group-focus-visible:-translate-y-0.5 group-focus-visible:text-lime" />
+                    <ArrowUp className="transition-[transform,color] duration-150 motion-safe:group-hover:-translate-y-0.5 group-hover:text-lime motion-safe:group-focus-visible:-translate-y-0.5 group-focus-visible:text-lime" />
                 </button>
             </div>
         </div>

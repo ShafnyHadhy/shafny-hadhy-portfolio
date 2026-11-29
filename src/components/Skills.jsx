@@ -50,8 +50,8 @@ const Skills = () => (
                         {items.map((item) => {
                             const Logo = logos[item];
                             return (
-                                <li key={item} className="flex items-center gap-2">
-                                    {Logo && <Logo aria-hidden="true" size={16} className="shrink-0 text-ink transition-colors hover:text-lime" />}
+                                <li key={item} className="group flex items-center gap-2 transition-colors duration-150 hover:text-ink">
+                                    {Logo && <Logo aria-hidden="true" size={16} className="shrink-0 text-ink transition-[transform,color] duration-150 group-hover:text-lime motion-safe:group-hover:-translate-y-0.5" />}
                                     {item}
                                 </li>
                             );

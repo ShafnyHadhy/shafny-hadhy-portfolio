@@ -117,6 +117,32 @@
     }
   }
 
+  /* List rows (projects, contact links): a short lime rule grows at the left edge on hover, keyboard
+     focus and press, so the state never rests on colour alone. The element needs position: relative. */
+  .row-accent::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: var(--accent-inset, 1.75rem);
+    bottom: var(--accent-inset, 1.75rem);
+    width: 2px;
+    border-radius: 1px;
+    background: #D9F24F;
+    transform: scaleY(0);
+    transition: transform 200ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .row-accent:focus-visible::before,
+  .row-accent:active::before {
+    transform: scaleY(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .row-accent:hover::before {
+      transform: scaleY(1);
+    }
+  }
+
   /* Ambient cursor glow: behind all content, moved by transform only (see CursorGlow.jsx). */
   .cursor-glow {
     position: fixed;
@@ -133,11 +159,11 @@
   }
 
   .btn-primary {
-    @apply btn border-white bg-white text-bg hover:border-lime active:bg-[#E4E4E7];
+    @apply btn border-white bg-white text-bg hover:border-lime focus-visible:border-lime active:bg-[#E4E4E7];
   }
 
   .btn-outline {
-    @apply btn border-line text-ink hover:border-[#3F3F46] hover:bg-surface active:bg-hover;
+    @apply btn border-line text-ink hover:border-[#3F3F46] hover:bg-surface focus-visible:border-[#3F3F46] focus-visible:bg-surface active:bg-hover;
   }
 
   /* Nav word underline: a 1px line 4px under the word that draws left-to-right and leaves to the right. */
@@ -154,11 +180,18 @@
     transition: transform 120ms cubic-bezier(.2, .8, .2, 1);
   }
 
-  .group:hover > .nav-draw::before,
   .group:focus-visible > .nav-draw::before {
     transform: scaleX(1);
     transform-origin: left;
     transition-duration: 150ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover > .nav-draw::before {
+      transform: scaleX(1);
+      transform-origin: left;
+      transition-duration: 150ms;
+    }
   }
 
   .nav-draw--off::before {

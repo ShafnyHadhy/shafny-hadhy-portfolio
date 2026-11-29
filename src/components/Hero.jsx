@@ -32,7 +32,7 @@ const Mask = ({ children, delay, className = '' }) => {
 };
 
 // The grey sentence is set as two fixed lines so each can rise on its own, at every width.
-const TAGLINE = ['Building web apps that', 'solve real problems.'];
+const TAGLINE = ['Building web apps that solve real problems.'];
 
 // Choreography: name, then the four headline lines 80ms apart, then the copy and buttons while the
 // last line is still settling. All text has started by 0.45s.
@@ -64,7 +64,7 @@ const Hero = () => (
                         <span className="block text-lime">
                             <Mask delay={0.08}>Developer.</Mask>
                         </span>{' '}
-                        <span className="mt-4 block text-[clamp(22px,6.4vw,26px)] leading-[1.25] tracking-[-0.02em] text-grey md:mt-7 md:text-[30px] lg:text-[32px]">
+                        <span className="mt-4 block text-[clamp(22px,6.4vw,26px)] leading-[1.25] tracking-[-0.02em] text-grey md:mt-5 md:text-[32px] lg:text-[34px]">
                             {TAGLINE.map((line, i) => (
                                 <React.Fragment key={line}>
                                     <span className="block">
@@ -76,7 +76,7 @@ const Hero = () => (
                     </h1>
 
                     <Reveal onLoad delay={COPY}>
-                        <p className="mt-5 max-w-[35rem] text-[16px] md:mt-6 md:text-[17px]">
+                        <p className="mt-4 max-w-[35rem] text-[16px] md:mt-4 md:text-[17px]">
                             <span className="font-medium text-ink">Associate Software Engineer</span> in Colombo, Sri
                             Lanka, working with React, Next.js, Laravel, and Node.js. I build frontend interfaces,
                             backend APIs, and database-driven features for applications used in day-to-day workflows.
@@ -85,12 +85,12 @@ const Hero = () => (
 
                     {/* Side by side at every width, the primary action wider. */}
                     <Reveal onLoad delay={ACTIONS} className="mt-6 grid grid-cols-[3fr_2fr] gap-3 sm:flex md:mt-9">
-                        <a href="#work" className="btn-primary group min-h-[48px] whitespace-nowrap px-4 hover:bg-lime md:min-h-[52px] md:px-7">
+                        <a href="#work" className="btn-primary group min-h-[48px] whitespace-nowrap px-4 hover:bg-lime focus-visible:bg-lime md:min-h-[52px] md:px-7">
                             View work
-                            <Arrow className="transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+                            <Arrow className="transition-transform duration-150 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1" />
                         </a>
-                        <a href="https://github.com/ShafnyHadhy" target="_blank" rel="noreferrer" className="btn-outline group min-h-[48px] whitespace-nowrap border-[#3F3F46] px-4 hover:border-[#52525B] md:min-h-[52px] md:px-6">
-                            <GitHubIcon className="transition-transform duration-150 group-hover:scale-110 group-focus-visible:scale-110" />
+                        <a href="https://github.com/ShafnyHadhy" target="_blank" rel="noreferrer" className="btn-outline group min-h-[48px] whitespace-nowrap border-[#3F3F46] px-4 hover:border-[#52525B] focus-visible:border-[#52525B] md:min-h-[52px] md:px-6">
+                            <GitHubIcon className="transition-transform duration-150 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110" />
                             GitHub
                             <ExternalArrow className="text-faint group-hover:text-lime group-focus-visible:text-lime max-[359px]:hidden" />
                         </a>

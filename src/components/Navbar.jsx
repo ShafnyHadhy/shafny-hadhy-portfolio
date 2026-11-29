@@ -99,8 +99,8 @@ const Navbar = () => {
                     Skip to content
                 </a>
                 <nav aria-label="Primary" className="wrap flex h-16 items-center justify-between">
-                    <SectionLink section="top" away={onProjectsPage} onClick={() => setOpen(false)} className="press-wide -my-2 flex min-h-[44px] shrink-0 items-center whitespace-nowrap font-heading text-[19px] font-bold tracking-[-0.02em] text-white">
-                        Shafny Hadhy<span className="text-lime">.</span>
+                    <SectionLink section="top" away={onProjectsPage} onClick={() => setOpen(false)} className="press-wide group -my-2 flex min-h-[44px] shrink-0 items-center whitespace-nowrap font-heading text-[19px] font-bold tracking-[-0.02em] text-white">
+                        Shafny Hadhy<span className="inline-block text-lime transition-transform duration-150 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:-translate-y-0.5">.</span>
                     </SectionLink>
 
                     <div className="hidden items-center gap-8 md:flex">
@@ -113,7 +113,7 @@ const Navbar = () => {
                                             section={href}
                                             away={onProjectsPage}
                                             aria-current={on ? 'true' : undefined}
-                                            className={`press-wide group relative flex h-16 items-center text-[14px] hover:text-white ${on ? 'text-white' : 'text-body'}`}
+                                            className={`press-wide group relative flex h-16 items-center text-[14px] hover:text-white focus-visible:text-white ${on ? 'text-white' : 'text-body'}`}
                                         >
                                             {/* Hover line: draws in from the left, leaves to the right. Hidden on the active link. */}
                                             <span className={`nav-draw relative ${on ? 'nav-draw--off' : ''}`}>{label}</span>
@@ -173,7 +173,7 @@ const Navbar = () => {
                                     <SectionLink
                                         section={href}
                                         away={onProjectsPage}
-                                        className="press-wide flex min-h-[56px] items-center font-heading text-[28px] font-semibold tracking-head text-ink"
+                                        className="press-wide flex min-h-[56px] items-center font-heading text-[28px] font-semibold tracking-head text-ink transition-transform motion-safe:focus-visible:translate-x-1"
                                     >
                                         {label}
                                     </SectionLink>

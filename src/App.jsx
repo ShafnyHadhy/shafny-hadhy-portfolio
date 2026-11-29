@@ -44,12 +44,12 @@ const AllProjects = () => {
 
 const ROUTE_META = {
   home: {
-    title: 'Shafny Hadhy | Associate Software Engineer & Full-Stack Developer',
+    title: 'Shafny Hadhy | Full-Stack Developer',
     description:
       'Shafny Hadhy is an Associate Software Engineer in Colombo, Sri Lanka, building full-stack web apps with React, Next.js, Laravel, Node.js, and MySQL.',
   },
   projects: {
-    title: 'Projects | Shafny Hadhy — Associate Software Engineer & Full-Stack Developer',
+    title: 'Projects | Shafny Hadhy — Full-Stack Developer',
     description:
       'Projects built by Shafny Hadhy across React, Next.js, Laravel, Node.js, PostgreSQL, MySQL, and mobile development.',
   },

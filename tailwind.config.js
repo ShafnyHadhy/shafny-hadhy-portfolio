@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+    // hover: and group-hover: only apply with a mouse or trackpad, so taps never leave a stuck hover.
+    future: { hoverOnlyWhenSupported: true },
     content: [
         "./index.html",
         "./src/**/*.{js,ts,jsx,tsx}",

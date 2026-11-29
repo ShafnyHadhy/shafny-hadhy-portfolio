@@ -54,7 +54,7 @@ export const Arrow = ({ className = '' }) => <ArrowRight className={`shrink-0 ${
 /** Marks a link that opens in a new tab. Moves up and right when its `group` is hovered or focused. */
 export const ExternalArrow = ({ className = '' }) => (
     <ArrowUpRight
-        className={`shrink-0 transition-[transform,color] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 ${className}`}
+        className={`shrink-0 transition-[transform,color] duration-150 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5 ${className}`}
     />
 );
 
