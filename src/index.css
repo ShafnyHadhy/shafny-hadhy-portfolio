@@ -143,6 +143,41 @@
     }
   }
 
+  /* Project screenshot preview (see ProjectPreview.jsx). The outer box is moved by script; the
+     frame inside handles appearing, so the two transforms never fight. */
+  .project-preview {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 30; /* above the page, below the header and the dialog */
+    width: clamp(280px, 26vw, 400px);
+    aspect-ratio: 16 / 10;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .project-preview__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 1px solid #3F3F46;
+    border-radius: 10px;
+    background: #121214;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(0 0 0 / 0.4);
+    opacity: 0;
+    transform: scale(0.96);
+    visibility: hidden;
+    transition: opacity 160ms ease, transform 160ms cubic-bezier(.2, .8, .2, 1), visibility 0s 160ms;
+  }
+
+  .project-preview[data-visible='true'] .project-preview__frame {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
   /* Ambient cursor glow: behind all content, moved by transform only (see CursorGlow.jsx). */
   .cursor-glow {
     position: fixed;
@@ -258,6 +293,7 @@
 }
 
 @media print {
+  .project-preview,
   .cursor-glow {
     display: none;
   }

@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { projects, categories } from '../data/projects';
 import { Reveal, Section, Arrow, ExternalArrow, GitHubIcon } from './ui';
 import { dialogMotion, staggerDelay } from '../motion';
+import ProjectPreview from './ProjectPreview';
 
 const hasLink = (url) => url && url !== '#';
 
@@ -38,6 +39,7 @@ const Row = ({ project, index, onOpen }) => (
                 onOpen(project);
             }}
             aria-haspopup="dialog"
+            data-preview-id={project.id}
             className="press-wide row-accent group relative -mx-4 grid w-[calc(100%+2rem)] grid-cols-1 gap-4 rounded-md bg-transparent px-4 py-7 text-left hover:bg-hover focus-visible:bg-hover md:grid-cols-[1fr_auto] md:items-center md:gap-10"
         >
             <span className="flex min-w-0 gap-4">
@@ -306,6 +308,7 @@ const ProjectDialog = ({ project, onClose }) => {
 const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
     const [filter, setFilter] = useState('All');
     const [open, setOpen] = useState(null);
+    const listRef = useRef(null);
     const close = useCallback(() => setOpen(null), []);
     const list = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
     const shown = limit ? list.slice(0, limit) : list;
@@ -348,11 +351,12 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
                         </div>
                         <div className="md:col-span-9">
                             <h2 className="sr-only">Project list</h2>
-                            <ul className="border-t border-line">
+                            <ul ref={listRef} className="border-t border-line">
                                 {list.map((p, i) => (
                                     <Row key={`${filter}-${p.id}`} project={p} index={i} onOpen={setOpen} />
                                 ))}
                             </ul>
+                            <ProjectPreview listRef={listRef} projects={list} suspended={Boolean(open)} />
 
                             {list.length === 0 && (
                                 <p className="py-16 text-[15px] text-body">
@@ -376,11 +380,12 @@ const Projects = ({ limit = 6, showViewMore = true, isFullPage = false }) => {
             <Reveal>
                 <Filters active={filter} onChange={setFilter} />
             </Reveal>
-            <ul className="mt-8">
+            <ul ref={listRef} className="mt-8">
                 {shown.map((p, i) => (
                     <Row key={`${filter}-${p.id}`} project={p} index={i} onOpen={setOpen} />
                 ))}
             </ul>
+            <ProjectPreview listRef={listRef} projects={shown} suspended={Boolean(open)} />
             {showViewMore && list.length > shown.length && (
                 <Reveal>
                     <Link to="/projects" className="press-wide group mt-8 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-ink hover:text-lime focus-visible:text-lime">

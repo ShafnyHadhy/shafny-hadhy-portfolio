@@ -42,14 +42,18 @@ const AllProjects = () => {
   return <Projects isFullPage />;
 };
 
+const SITE_URL = 'https://shafnyhadhy.me';
+
 const ROUTE_META = {
   home: {
-    title: 'Shafny Hadhy | Full-Stack Developer',
+    url: `${SITE_URL}/`,
+    title: 'Shafny Hadhy | Associate Software Engineer & Full-Stack Developer',
     description:
       'Shafny Hadhy is an Associate Software Engineer in Colombo, Sri Lanka, building full-stack web apps with React, Next.js, Laravel, Node.js, and MySQL.',
   },
   projects: {
-    title: 'Projects | Shafny Hadhy — Full-Stack Developer',
+    url: `${SITE_URL}/projects`,
+    title: 'Projects | Shafny Hadhy, Associate Software Engineer',
     description:
       'Projects built by Shafny Hadhy across React, Next.js, Laravel, Node.js, PostgreSQL, MySQL, and mobile development.',
   },
@@ -59,12 +63,16 @@ const setMetaContent = (selector, value) => {
   document.querySelector(selector)?.setAttribute('content', value);
 };
 
-// Keep document title and route descriptions aligned during client-side navigation.
+// Keep title, descriptions and canonical URL aligned during client-side navigation.
 const useRouteMeta = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    const meta = pathname.startsWith('/projects') ? ROUTE_META.projects : ROUTE_META.home;
+    // Match exactly as the router does: any other path renders (and is canonically) the home page.
+    const route = pathname.replace(/\/+$/, '').toLowerCase();
+    const meta = route === '/projects' ? ROUTE_META.projects : ROUTE_META.home;
     document.title = meta.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.url);
+    setMetaContent('meta[property="og:url"]', meta.url);
     setMetaContent('meta[name="title"]', meta.title);
     setMetaContent('meta[name="description"]', meta.description);
     setMetaContent('meta[property="og:title"]', meta.title);
