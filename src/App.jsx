@@ -9,6 +9,7 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CursorGlow from './components/CursorGlow';
+import { ROUTE_META } from './seo';
 
 const Home = () => {
   const { hash } = useLocation();
@@ -40,23 +41,6 @@ const AllProjects = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
   return <Projects isFullPage />;
-};
-
-const SITE_URL = 'https://shafnyhadhy.me';
-
-const ROUTE_META = {
-  home: {
-    url: `${SITE_URL}/`,
-    title: 'Shafny Hadhy | Associate Software Engineer & Full-Stack Developer',
-    description:
-      'Shafny Hadhy is an Associate Software Engineer in Colombo, Sri Lanka, building full-stack web apps with React, Next.js, Laravel, Node.js, and MySQL.',
-  },
-  projects: {
-    url: `${SITE_URL}/projects`,
-    title: 'Projects | Shafny Hadhy, Associate Software Engineer',
-    description:
-      'Projects built by Shafny Hadhy across React, Next.js, Laravel, Node.js, PostgreSQL, MySQL, and mobile development.',
-  },
 };
 
 const setMetaContent = (selector, value) => {
