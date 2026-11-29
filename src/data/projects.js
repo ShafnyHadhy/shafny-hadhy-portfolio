@@ -61,15 +61,16 @@ export const projects = [
         category: "Web App",
         eyebrow: "Backend API",
         problem: "Job boards combine public filtered listings, separate employer and applicant permissions, duplicate-application checks, and rate protection on auth and submission endpoints.",
-        solution: "Developed a Node.js and Express REST API backed by PostgreSQL and Prisma, adding Redis for query caching and route-specific rate limits alongside JWT and Google OAuth authentication.",
-        tech: ["Node.js", "Express", "JavaScript", "PostgreSQL", "Prisma", "Redis", "Docker", "JWT", "Google OAuth"],
+        solution: "Developed a Node.js and Express REST API backed by PostgreSQL and Prisma, adding Redis for query caching and route-specific rate limits alongside JWT authentication.",
+        tech: ["Node.js", "Express", "JavaScript", "PostgreSQL", "Prisma", "Redis", "Docker", "JWT"],
         live: "https://jobboard-api-navy.vercel.app/",
+        liveLabel: "Open frontend", // the API it calls is not currently responding
         github: "https://github.com/ShafnyHadhy/jobboard-api",
         details: `**Implementation details:**
 - Modeled Users, Companies, Jobs, Applications, and Notifications in PostgreSQL via Prisma 7, enforcing one application per user per job with a database unique constraint.
-- Implemented JWT authentication (bcryptjs), Google OAuth 2.0 callback login, and middleware separating EMPLOYER and JOBSEEKER permissions.
-- Added PostgreSQL tsvector full-text search with a GIN index and composite indexes on job status and company queries.
-- Added Redis cache-aside on GET /api/jobs (5-minute TTL with write invalidation) and sliding-window rate limits on auth and application routes.
+- Implemented JWT authentication (bcryptjs) and middleware separating EMPLOYER and JOBSEEKER permissions.
+- Added PostgreSQL tsvector full-text search with a GIN index, plus single-column indexes on job title, location, status and company.
+- Added Redis cache-aside on GET /api/jobs (5-minute TTL with write invalidation) and fixed-window rate limits on auth and application routes.
 - Added structured JSON request logs capturing method, path, status, latency, request ID, and user context, packaged with a Dockerfile and Docker Compose.`
     },
     {
@@ -128,11 +129,9 @@ export const projects = [
         id: 4,
         title: "CocoSmart",
         does: "Team-built coconut plantation management web app covering inventory, marketplace orders, and finance tracking.",
-        solved: "Moves plantation product listings, orders, and financial records out of manual paper logs.",
         screenshot: "/work/cocosmart.webp",
         category: "Web App",
         eyebrow: "Team project",
-        problem: "Tracking plantation inventory, customer orders, and expenses on paper logs makes reconciling sales and stock levels slow and error-prone.",
         solution: "Led a team project building a MERN-based plantation management web application, where I implemented user authentication, the B2B/B2C marketplace, and the finance module.",
         tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Supabase Storage"],
         live: "https://cocosmart.vercel.app/",
