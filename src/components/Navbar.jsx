@@ -13,7 +13,7 @@ const links = [
 
 const Available = () => (
     <span className="inline-flex h-7 items-center gap-2 rounded-full border border-line bg-surface px-2 min-[360px]:px-3 text-[12px] text-body">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lime" />
+        <span aria-hidden="true" className="motion-safe:animate-pulse h-1.5 w-1.5 rounded-full bg-lime" />
         <span className="hidden sm:inline">Available for work</span>
         <span className="sm:hidden">Available</span>
     </span>
