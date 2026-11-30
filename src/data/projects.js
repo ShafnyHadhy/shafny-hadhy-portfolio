@@ -2,7 +2,7 @@ export const projects = [
     {
         id: 11,
         title: "Atlas Workflow Automation",
-        context: "In development",
+        context: "Personal project · In development",
         does: "Multi-tenant workflow automation platform currently in active development with Laravel, React, and PostgreSQL.",
         category: "Automation & AI",
         eyebrow: "In active development",
@@ -31,7 +31,7 @@ export const projects = [
         tech: ["React Native", "Expo", "TypeScript", "PostgreSQL", "Drizzle ORM"],
         live: "",
         github: "https://github.com/ShafnyHadhy/solar-link-co-op-app",
-        details: `**Implemented features:**
+        details: `**What the team implemented:**
 - Modeled four role workflows (manager, solar owner, household, technician) in PostgreSQL using enum-constrained Drizzle ORM schemas for assets, offers, requests, tickets, and notifications.
 - Integrated Clerk authentication with secure token storage and file-based navigation via Expo Router.
 - Added automated test scripts covering auth and roles, per-role workflows, input validations, and database integrity.`
@@ -86,7 +86,7 @@ export const projects = [
         tech: ["React", "Node.js", "Express", "MongoDB", "Docker", "Tailwind CSS"],
         live: "",
         github: "https://github.com/ShafnyHadhy/health_care_appointment-microservices.git",
-        contribution: "Designed the appointment and telemedicine services as independent microservices communicating through REST APIs."
+        contribution: "Developed the telemedicine service and implemented most of the appointment service. A teammate also contributed to its controller; the services communicate through REST APIs."
     },
     {
         id: 2,
@@ -144,7 +144,8 @@ export const projects = [
         contribution: [
             "Led the five-member team: coordination, pull request reviews, merge conflicts and integration.",
             "Aligned the system architecture and database schema across team modules.",
-            "Set up the initial user authentication and built backend validation.",
+            "Set up the initial authentication; a teammate later wrote or extended most of the current implementation.",
+            "Built backend validation connected to RESTful APIs.",
             "Developed marketplace features and the finance module.",
         ]
     },
@@ -167,7 +168,7 @@ export const projects = [
         ],
         details: `**What was built:**
 - Implemented server-side request handling and session-based user authentication in PHP.
-- Designed a normalized MySQL schema for user accounts, recurring bills, and event schedules.
+- Implemented MySQL database operations for user accounts, recurring bills, and event schedules.
 - Built responsive pages and forms using HTML, CSS, and Bootstrap.`
     },
     {

@@ -70,7 +70,7 @@ export const caseStudies = [
                         heading: 'Engineering',
                         items: [
                             'Aligned the system architecture and database schema across team modules.',
-                            'Set up the initial user authentication, which teammates later extended.',
+                            'Set up the initial authentication; a teammate later wrote or extended most of the current implementation.',
                             'Built backend validation connected to RESTful APIs.',
                             'Developed marketplace features: product catalogue, cart, checkout and order creation.',
                             'Developed the finance module for income, expenses and reports.',
@@ -265,6 +265,97 @@ export const caseStudies = [
                     },
                 ],
                 note: 'The repository also has a design note on scaling, covering read replicas, a search service and background workers. None of that is implemented.',
+            },
+        ],
+    },
+    {
+        slug: 'carebridge',
+        projectId: 1,
+        title: 'CareBridge',
+        summary: 'A team-built healthcare platform with separate services for appointment scheduling and remote consultations.',
+        meta: {
+            title: 'CareBridge Case Study | Shafny Hadhy',
+            description:
+                'A team-built healthcare microservices platform. Shafny developed the telemedicine service and most of the appointment service.',
+        },
+        links: [
+            {
+                label: 'Source code',
+                href: 'https://github.com/ShafnyHadhy/health_care_appointment-microservices',
+                kind: 'github',
+            },
+        ],
+        sections: [
+            {
+                id: 'overview',
+                label: 'Overview',
+                text: [
+                    'CareBridge is a healthcare web application for patient and doctor workflows, appointment scheduling, and remote consultations. Its backend separates these areas into services behind an API gateway.',
+                ],
+                facts: [
+                    ['My role', 'Appointment and telemedicine services'],
+                    ['Project', 'Team project'],
+                    ['Stack', 'React, Node.js, Express, MongoDB, Docker'],
+                ],
+            },
+            {
+                id: 'features',
+                label: 'What it does',
+                text: [
+                    'The team platform includes patient and doctor services alongside appointments and telemedicine. The gateway routes frontend requests to the corresponding backend service.',
+                ],
+                groups: [
+                    {
+                        heading: 'Appointment scheduling',
+                        text: 'Patients can search doctors by specialty, check available slots, book appointments, and view or cancel their bookings.',
+                    },
+                    {
+                        heading: 'Remote consultations',
+                        text: 'The telemedicine service creates a Jitsi session for an appointment and lets its authorized participants retrieve the meeting link.',
+                    },
+                ],
+            },
+            {
+                id: 'contribution',
+                label: 'My contribution',
+                text: [
+                    'I developed the telemedicine service and implemented most of the appointment service. A teammate also contributed to the appointment controller; the wider platform was built by the team.',
+                ],
+                groups: [
+                    {
+                        heading: 'Appointment service',
+                        text: 'My work covered most of the service. Its API handles appointment booking, slot lookup, status, and cancellation.',
+                    },
+                    {
+                        heading: 'Telemedicine service',
+                        text: 'I built this service myself. It creates and stores Jitsi meeting links against appointments and checks who may retrieve a session.',
+                    },
+                ],
+            },
+            {
+                id: 'engineering',
+                label: 'Engineering decisions',
+                groups: [
+                    {
+                        heading: 'Service communication',
+                        text: 'The Express gateway proxies each API path to a separately configured service. The appointment service also uses REST requests to fetch doctor and patient details and to notify the notification service.',
+                    },
+                    {
+                        heading: 'Appointment records',
+                        text: 'Mongoose stores appointment records in MongoDB, including the patient, doctor, date, time slot, status, and payment state.',
+                    },
+                    {
+                        heading: 'Jitsi sessions',
+                        text: 'Each session is stored against a unique appointment ID. The service generates a Jitsi URL with a random suffix and sets a two-hour expiry by default.',
+                    },
+                ],
+            },
+            {
+                id: 'status',
+                label: 'Current status',
+                text: [
+                    'The repository includes Docker Compose configuration for running the frontend, gateway, and backend services. A current public deployment or live availability is not confirmed by the available source.',
+                ],
             },
         ],
     },

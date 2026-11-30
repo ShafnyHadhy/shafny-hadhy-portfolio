@@ -9,6 +9,10 @@
             "destination": "/projects/cocosmart.html"
         },
         {
+            "source": "/projects/carebridge",
+            "destination": "/projects/carebridge.html"
+        },
+        {
             "source": "/projects",
             "destination": "/projects.html"
         },
