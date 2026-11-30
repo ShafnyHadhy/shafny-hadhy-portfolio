@@ -193,6 +193,31 @@
     will-change: transform;
   }
 
+  /* Quiet static dot field localized behind the hero tech stack (HeroStack.jsx). */
+  .hero-stack::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2.75rem -1.75rem -2.75rem -2.5rem;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgb(138 138 147 / 0.30) 1px, transparent 1.45px);
+    background-size: 24px 24px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.35) 70%, transparent 96%);
+    mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.35) 70%, transparent 96%);
+  }
+
+  @media (max-width: 1023px) {
+    .hero-stack::before {
+      /* Keep the top inside the border-t divider so dots sit cleanly below the rule. */
+      inset: 0.25rem -0.75rem -1.5rem -0.75rem;
+      background-image: radial-gradient(circle, rgb(138 138 147 / 0.24) 1px, transparent 1.45px);
+      background-size: 20px 20px;
+      -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 0%, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.35) 70%, transparent 96%);
+      mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 0%, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.35) 70%, transparent 96%);
+    }
+  }
+
   .btn-primary {
     @apply btn border-white bg-white text-bg hover:border-lime focus-visible:border-lime active:bg-[#E4E4E7];
   }
@@ -294,7 +319,8 @@
 
 @media print {
   .project-preview,
-  .cursor-glow {
+  .cursor-glow,
+  .hero-stack::before {
     display: none;
   }
 }
