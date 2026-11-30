@@ -4,8 +4,16 @@
  * To add one: add an entry below, add its rewrite to vercel.json (the build fails without it) and
  * its URL to public/sitemap.xml. Everything else (route, popup button, metadata) follows.
  *
- * Section blocks, all optional and combinable: `facts`, `text`, `groups`, `note`, `screenshots`.
- * A screenshot without `src` renders as an empty slot until a genuine image is added.
+ * Sections, in this order, each only if there is something real to say:
+ *   overview      what it is, why, and the key facts
+ *   features      what the complete application does
+ *   contribution  personal work, for team projects (a solo project says so in the overview)
+ *   engineering   technical decisions that can be checked against the code
+ *   challenges    only genuine, confirmed ones
+ *   status        what is deployed, known limitations, and plans labelled as plans
+ *
+ * Section blocks, all optional and combinable: `text`, `facts`, `groups`, `note`, `screenshots`.
+ * Add a screenshot only once the genuine image exists.
  */
 export const caseStudies = [
     {
@@ -28,36 +36,44 @@ export const caseStudies = [
                 id: 'overview',
                 label: 'Overview',
                 text: [
-                    'CocoSmart is a full-stack platform that combines a marketplace with financial management for coconut plantation operations.',
+                    'CocoSmart brings a marketplace and the management of coconut plantation operations, including their finances, into one web application.',
                 ],
                 facts: [
-                    ['Type', 'Plantation management and e-commerce platform'],
                     ['My role', 'Team Lead & Full-Stack Developer'],
-                    ['Team size', '5 members'],
+                    ['Team', '5 members'],
+                    ['Stack', 'React, Node.js, Express, MongoDB, Supabase Storage'],
+                ],
+                screenshots: [
+                    {
+                        src: '/work/cocosmart.webp',
+                        alt: 'CocoSmart landing page: navigation bar above a coconut palm banner with Shop Now and Learn More buttons',
+                        caption: 'Landing page',
+                    },
                 ],
             },
             {
-                id: 'product',
-                label: 'The product',
-                text: ['The platform our team built brings two areas together.'],
+                id: 'features',
+                label: 'What it does',
+                text: ['The complete platform, built by the team.'],
                 groups: [
-                    { heading: 'Marketplace', text: 'The e-commerce side of the platform.' },
-                    { heading: 'Financial management', text: 'Managing the finances of coconut plantation operations.' },
+                    { heading: 'Marketplace', text: 'Customers browse products, fill a cart and place orders. Administrators manage products and orders.' },
+                    { heading: 'Finance', text: 'Administrators record income and expenses and produce finance reports.' },
+                    { heading: 'Operations', text: 'Further modules cover plantations, inventory and suppliers, workers and tasks, deliveries and customer feedback.' },
                 ],
             },
             {
-                id: 'contributions',
-                label: 'My role & contributions',
+                id: 'contribution',
+                label: 'My contribution',
                 text: ['I led the team and also developed parts of the application. This section covers my own work.'],
                 groups: [
                     {
                         heading: 'Engineering',
                         items: [
                             'Aligned the system architecture and database schema across team modules.',
-                            'Built user authentication.',
+                            'Set up the initial user authentication, which teammates later extended.',
                             'Built backend validation connected to RESTful APIs.',
-                            'Developed the marketplace, including the B2B and B2C catalog and order flows.',
-                            'Developed the plantation finance tracking module.',
+                            'Developed marketplace features: product catalogue, cart, checkout and order creation.',
+                            'Developed the finance module for income, expenses and reports.',
                         ],
                     },
                     {
@@ -73,37 +89,57 @@ export const caseStudies = [
                 note: 'The platform as a whole was the work of the five-person team.',
             },
             {
-                id: 'technology',
-                label: 'Technology',
-                facts: [
-                    ['Frontend', 'React'],
-                    ['Backend', 'Node.js, Express'],
-                    ['Database', 'MongoDB'],
-                    ['Image storage', 'Supabase Storage'],
+                id: 'engineering',
+                label: 'Engineering decisions',
+                text: ['How the parts I worked on behave.'],
+                groups: [
+                    {
+                        heading: 'Sign-in and roles',
+                        items: [
+                            'Passwords are hashed with bcrypt, and sign-in returns a JSON Web Token.',
+                            'Middleware reads the token, and role checks restrict actions such as changing finance records to administrators.',
+                        ],
+                    },
+                    {
+                        heading: 'Orders',
+                        items: [
+                            'The server prices each order from the stored products, not from amounts sent by the browser.',
+                            'An order is rejected if a product is missing or has too little stock; accepted orders reduce stock.',
+                        ],
+                    },
+                    {
+                        heading: 'Keeping finances consistent',
+                        items: [
+                            'Creating an expense also creates a linked finance record, and later edits or deletions apply to both.',
+                            'The finance endpoints refuse to edit or delete those linked records, so changes go through the expense.',
+                            'After checkout, the margin on the order (price minus cost) is recorded as income.',
+                            'The finance page filters by type and month, and exports a PDF report for a date range with expenses grouped by category.',
+                        ],
+                    },
+                    {
+                        heading: 'Product images',
+                        items: ['Images upload to Supabase Storage; MongoDB keeps their addresses with the product.'],
+                    },
                 ],
             },
             {
-                id: 'deployment',
-                label: 'Deployment',
+                id: 'status',
+                label: 'Current status',
                 facts: [
                     ['Frontend', 'Deployed on Vercel'],
                     ['Backend', 'Was deployed on Railway; currently paused'],
-                    ['Images', 'Supabase Storage'],
+                ],
+                groups: [
+                    {
+                        heading: 'Known limitations',
+                        items: [
+                            'Saving an order and reducing stock are separate writes, not one database transaction. The same applies to an expense and its finance record.',
+                            'The income entry for an order is a second request from the checkout page, so an order can be saved without it.',
+                            'There are no automated tests.',
+                        ],
+                    },
                 ],
                 note: 'While the backend is paused, features that depend on it are unavailable on the deployed frontend.',
-            },
-            {
-                id: 'screenshots',
-                label: 'Screenshots',
-                screenshots: [
-                    {
-                        src: '/work/cocosmart.webp',
-                        alt: 'CocoSmart landing page: navigation bar above a coconut palm banner with Shop Now and Learn More buttons',
-                        caption: 'Landing page',
-                    },
-                    { caption: 'Marketplace' },
-                    { caption: 'Financial management' },
-                ],
             },
         ],
     },
@@ -111,7 +147,7 @@ export const caseStudies = [
         slug: 'job-board',
         projectId: 10,
         title: 'Job Board SaaS API',
-        summary: 'A job board REST API with separate employer and job-seeker roles, built with Node.js, Express, PostgreSQL and Redis.',
+        summary: 'A REST API and React frontend for a job board, where employers publish jobs and job seekers apply.',
         meta: {
             title: 'Job Board API Case Study | Shafny Hadhy',
             description:
@@ -127,168 +163,103 @@ export const caseStudies = [
                 id: 'overview',
                 label: 'Overview',
                 text: [
-                    'Employers create a company and publish jobs; job seekers search the listings and apply. I built it as a personal project to deepen backend fundamentals alongside my day-to-day full-stack work.',
+                    'I built this personal project to deepen backend fundamentals alongside my day-to-day full-stack work. It focuses on what sits behind a job board: two kinds of user with different permissions, search, and protection against repeated requests.',
                     'I independently developed the frontend, backend, API, database integration and infrastructure.',
                 ],
                 facts: [
-                    ['Type', 'Personal project'],
                     ['My role', 'Solo Developer'],
                     ['Built', 'June–July 2026'],
-                    ['Scope', 'REST API with a React frontend'],
+                    ['Stack', 'Node.js, Express, PostgreSQL, Prisma, Redis, Docker, JWT; React frontend'],
                 ],
             },
             {
-                id: 'capabilities',
+                id: 'features',
                 label: 'What it does',
                 groups: [
-                    {
-                        heading: 'Anyone',
-                        items: [
-                            'Browse open jobs page by page and view a job’s details.',
-                            'Search job titles and descriptions.',
-                            'Filter listings by location and job type through the API.',
-                        ],
-                    },
-                    {
-                        heading: 'Employers',
-                        items: [
-                            'Create and update one company profile.',
-                            'Create, edit and delete their own job listings.',
-                            'Review applicants and set the status of each application.',
-                        ],
-                    },
-                    {
-                        heading: 'Job seekers',
-                        items: [
-                            'Apply to an open job with an optional cover letter.',
-                            'Track their own applications.',
-                        ],
-                    },
+                    { heading: 'Anyone', text: 'Browses open jobs page by page, reads their details and searches titles and descriptions. The API can also filter the listing by location and job type.' },
+                    { heading: 'Employers', text: 'Create and update their company profile, manage their own job listings, review applicants and set the status of each application.' },
+                    { heading: 'Job seekers', text: 'Apply to open jobs with an optional cover letter and track their applications.' },
                 ],
             },
             {
-                id: 'api',
-                label: 'API design',
+                id: 'engineering',
+                label: 'Engineering decisions',
                 groups: [
                     {
-                        heading: 'Routes',
+                        heading: 'API design',
                         items: [
-                            '/api/auth: register and sign in.',
-                            '/api/companies: public profiles; employers create and update their own.',
-                            '/api/jobs: public listing and detail; employers create, update and delete.',
-                            '/api/applications: apply, list own applications, review applicants, set status.',
-                            '/health: health check.',
-                        ],
-                    },
-                    {
-                        heading: 'Requests and errors',
-                        items: [
-                            'Job and application lists are paginated: 10 results by default, 50 at most, with total and page counts.',
-                            'Required fields and allowed values are checked in the controllers.',
-                            'Failures return specific status codes, including 400, 401, 403, 404, 409 and 429.',
+                            'REST routes are grouped by resource: auth, companies, jobs and applications, plus a health check.',
+                            'The public job list and application lists are paginated: 10 results by default and 50 at most, with total and page counts.',
+                            'Controllers check required fields and allowed values, and failures return specific status codes such as 400, 403, 404 and 409.',
                             'Unknown routes and unhandled errors go through central handlers; stack traces are returned only in development.',
                         ],
                     },
-                ],
-            },
-            {
-                id: 'access',
-                label: 'Authentication & access',
-                groups: [
                     {
-                        heading: 'Signing in',
+                        heading: 'Authentication and access',
                         items: [
-                            'Passwords are hashed with bcrypt (cost factor 12).',
-                            'Sign-in returns a JSON Web Token that expires after seven days.',
+                            'Passwords are hashed with bcrypt (cost factor 12), and sign-in returns a JSON Web Token valid for seven days.',
+                            'A failed sign-in gives the same message whether the email or the password was wrong.',
+                            'Middleware checks the token and the route’s required role; ownership checks stop employers changing another company’s data.',
                         ],
                     },
                     {
-                        heading: 'Authorisation',
+                        heading: 'Data model',
                         items: [
-                            'Middleware verifies the token, then checks the route’s required role: employer or job seeker.',
-                            'Ownership checks stop employers changing another company’s profile, jobs or applications.',
-                        ],
-                    },
-                ],
-            },
-            {
-                id: 'data',
-                label: 'Data & search',
-                groups: [
-                    {
-                        heading: 'PostgreSQL with Prisma',
-                        items: [
-                            'The schema models users, companies, jobs, applications and notifications.',
-                            'A unique constraint allows one application per user per job; a repeat attempt returns 409.',
-                            'Each employer can own only one company, enforced by the database.',
-                            'Job title, location, status and company are indexed.',
+                            'The database itself enforces one application per user per job and one company per employer, so a repeat application returns 409.',
+                            'Job title, location, status and company each have an index.',
                         ],
                     },
                     {
                         heading: 'Full-text search',
                         items: [
-                            'Parameterised SQL matches open jobs on title and description; every search word must match.',
-                            'A GIN index, added in a SQL migration, covers the searched text.',
-                            'Results are ranked with ts_rank, then loaded through Prisma in the same order.',
+                            'Parameterised SQL matches open jobs containing every search word, ranked with ts_rank and backed by a GIN index.',
+                            'The query returns ranked IDs; Prisma then loads the jobs with their companies, and the ranking order is restored.',
                         ],
                     },
-                ],
-            },
-            {
-                id: 'performance',
-                label: 'Caching & rate limiting',
-                groups: [
                     {
-                        heading: 'Caching the job list',
+                        heading: 'Caching',
                         items: [
-                            'Redis caches successful job list responses for five minutes, keyed by the full request URL.',
-                            'Creating, updating or deleting a job clears the cached lists.',
+                            'Redis keeps job list responses for five minutes, keyed by the full request URL.',
+                            'Creating, updating or deleting a job clears every cached list, using a key scan.',
                             'If reading the cache fails, the request continues to the database.',
                         ],
                     },
                     {
-                        heading: 'Rate limits',
+                        heading: 'Rate limiting',
                         items: [
-                            'Fixed-window counters in Redis.',
-                            'Register and sign-in share a limit of 10 requests per 15 minutes per IP address.',
-                            'Applications are limited to 5 per 15 minutes per user.',
+                            'Fixed-window counters in Redis: 10 requests per 15 minutes per IP address for register and sign-in combined, and 5 applications per 15 minutes per user.',
                             'Responses carry rate limit headers, and requests over the limit receive 429.',
-                            'If Redis returns an error, the limiter lets the request through.',
+                            'The app trusts one proxy hop, so that per-IP limits see the client’s address behind a hosting proxy.',
+                            'If Redis returns an error, the limiter lets the request through, favouring availability over strict limiting.',
+                        ],
+                    },
+                    {
+                        heading: 'Running it',
+                        items: [
+                            'A multi-stage Dockerfile, and Docker Compose for the API, PostgreSQL 16 and Redis 7.',
+                            'Database migrations run when the API starts.',
+                            'Helmet sets security headers, and each request is logged as one JSON entry with its ID, status and duration.',
                         ],
                     },
                 ],
             },
             {
-                id: 'infrastructure',
-                label: 'Infrastructure',
-                facts: [
-                    ['Runtime', 'Node.js 22, Express 5'],
-                    ['Data', 'PostgreSQL, Prisma 7'],
-                    ['Cache', 'Redis'],
-                    ['Containers', 'Multi-stage Dockerfile; Docker Compose with the API, PostgreSQL 16 and Redis 7'],
-                    ['Migrations', 'Applied when the API starts'],
-                    ['Security headers', 'Helmet'],
-                    ['Logging', 'One JSON entry per request: request ID, method, URL, status, duration and user ID, among others'],
-                ],
-            },
-            {
-                id: 'deployment',
-                label: 'Deployment',
+                id: 'status',
+                label: 'Current status',
                 facts: [
                     ['Frontend', 'Deployed on Vercel'],
                     ['API', 'Currently unavailable'],
                     ['Oracle Cloud', 'Deployment planned; not yet completed'],
                 ],
-            },
-            {
-                id: 'limitations',
-                label: 'Current limitations',
                 groups: [
                     {
-                        heading: 'Not yet in place',
+                        heading: 'Known limitations',
                         items: [
                             'There are no automated tests.',
-                            'Search input is not sanitised for query operator characters.',
+                            'Search input is not cleaned of query operator characters, so some searches fail.',
+                            'Location and job type filters are ignored when a search term is given.',
+                            'Deleting a job that already has applications fails.',
+                            'Company profile changes do not clear cached job lists, which can show old details for up to five minutes.',
                             'The notification model has no endpoints that use it.',
                         ],
                     },

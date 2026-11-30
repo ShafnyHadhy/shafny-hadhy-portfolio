@@ -51,16 +51,10 @@ const Groups = ({ groups }) => (
     </div>
 );
 
-/** A genuine screenshot, or a clearly empty slot waiting for one. */
+/** A genuine screenshot of the project. */
 const Shot = ({ src, alt, caption }) => (
     <figure>
-        {src ? (
-            <img src={src} alt={alt} width="1440" height="900" loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-lg border border-line object-cover object-top" />
-        ) : (
-            <div className="flex aspect-[16/10] w-full items-center justify-center rounded-lg border border-dashed border-[#3F3F46] bg-surface px-6 text-center text-[14px] text-faint">
-                Screenshot not yet added
-            </div>
-        )}
+        <img src={src} alt={alt} width="1440" height="900" loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-lg border border-line object-cover object-top" />
         <figcaption className="label mt-3 leading-[1.6]">{caption}</figcaption>
     </figure>
 );
@@ -82,7 +76,7 @@ const Block = ({ text, facts, groups, note, screenshots }) => (
         {screenshots && (
             <div className="grid gap-10">
                 {screenshots.map((shot, i) => (
-                    <Reveal key={shot.caption} delay={staggerDelay(i)}>
+                    <Reveal key={shot.src} delay={staggerDelay(i)}>
                         <Shot {...shot} />
                     </Reveal>
                 ))}
@@ -131,7 +125,7 @@ const CaseStudy = ({ study }) => {
             </header>
 
             {study.sections.map(({ id, label, ...block }) => (
-                <Section key={id} id={id} label={label}>
+                <Section key={id} id={id} label={label} spacing="py-16 md:py-24">
                     <Block {...block} />
                 </Section>
             ))}

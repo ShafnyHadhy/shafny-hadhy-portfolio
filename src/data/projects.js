@@ -136,15 +136,17 @@ export const projects = [
         screenshot: "/work/cocosmart.webp",
         category: "Web App",
         eyebrow: "Team project",
-        solution: "Led a team project building a MERN-based plantation management web application, where I implemented user authentication, the B2B/B2C marketplace, and the finance module.",
+        solution: "A MERN web application that combines a product marketplace with plantation operations, including a finance module for income, expenses and reports.",
         tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Supabase Storage"],
         live: "https://cocosmart.vercel.app/",
         liveLabel: "Open frontend", // the backend is paused, so this is not a working demo
         github: "https://github.com/ShafnyHadhy/cocosmart-frontend",
-        details: `**My contribution (Team Lead):**
-- Coordinated system architecture, database schema alignment, and GitHub pull request integration across team modules.
-- Built user authentication and backend validation connected to RESTful APIs.
-- Developed the B2B/B2C marketplace catalog and order flows alongside the plantation finance tracking module.`
+        contribution: [
+            "Led the five-member team: coordination, pull request reviews, merge conflicts and integration.",
+            "Aligned the system architecture and database schema across team modules.",
+            "Set up the initial user authentication and built backend validation.",
+            "Developed marketplace features and the finance module.",
+        ]
     },
     {
         id: 5,

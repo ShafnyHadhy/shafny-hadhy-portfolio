@@ -35,8 +35,8 @@ export const Reveal = ({
 };
 
 /** Section shell: lime-dashed label in the left column, content on the right. */
-export const Section = ({ id, label, children, className = '' }) => (
-    <section id={id} aria-labelledby={`${id}-label`} className={`border-t border-line py-[90px] md:py-[140px] ${className}`}>
+export const Section = ({ id, label, children, className = '', spacing = 'py-[90px] md:py-[140px]' }) => (
+    <section id={id} aria-labelledby={`${id}-label`} className={`border-t border-line ${spacing} ${className}`}>
         <div className="wrap grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-3">
                 <Reveal variant="in">
