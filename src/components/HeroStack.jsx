@@ -3,6 +3,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from './ui';
 import { DURATION, EASE, VIEWPORT, canObserve } from '../motion';
 
+
+
+
 /**
  * The hero's signature: the path through a full-stack app, drawn as a rail with a node per layer
  * (the same visual language as the experience timeline). Vertical beside the headline on large
@@ -40,7 +43,7 @@ const Line = ({ axis, delay, className }) => {
 };
 
 const HeroStack = ({ className = '' }) => (
-    <ul aria-label="Core stack" className={`grid grid-cols-3 gap-x-4 lg:flex lg:flex-col ${className}`}>
+    <ul aria-label="Core stack" className={`hero-stack relative isolate grid grid-cols-3 gap-x-4 lg:flex lg:flex-col ${className}`}>
         {layers.map(({ name, tech }, i) => {
             const delay = START + i * STEP;
             const last = i === layers.length - 1;
