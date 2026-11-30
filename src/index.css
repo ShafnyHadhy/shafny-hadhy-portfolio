@@ -205,6 +205,14 @@
     background-position: center;
     -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.35) 70%, transparent 96%);
     mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.35) 70%, transparent 96%);
+    /* Interaction hooks */
+    transform: translateY(var(--hero-dot-translate, 0));
+    opacity: var(--hero-dot-opacity, 1);
+    animation: maskFade 0.8s ease-out forwards;
+  }
+  @keyframes maskFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @media (max-width: 1023px) {
