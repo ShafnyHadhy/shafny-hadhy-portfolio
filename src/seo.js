@@ -9,13 +9,13 @@ export const SITE_URL = 'https://www.shafnyhadhy.me';
 export const ROUTE_META = {
     home: {
         url: `${SITE_URL}/`,
-        title: 'Shafny Hadhy | Associate Software Engineer & Full-Stack Developer',
+        title: 'Shafny Hadhy | Full-Stack Developer',
         description:
             'Shafny Hadhy is an Associate Software Engineer in Colombo, Sri Lanka, building full-stack web apps with React, Next.js, Laravel, Node.js, and MySQL.',
     },
     projects: {
         url: `${SITE_URL}/projects`,
-        title: 'Projects | Shafny Hadhy, Associate Software Engineer',
+        title: 'Projects | Shafny Hadhy',
         description:
             'Projects built by Shafny Hadhy across React, Next.js, Laravel, Node.js, PostgreSQL, MySQL, and mobile development.',
     },
