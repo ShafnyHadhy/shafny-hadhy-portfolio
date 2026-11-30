@@ -37,13 +37,13 @@ export const Reveal = ({
 /** Section shell: lime-dashed label in the left column, content on the right. */
 export const Section = ({ id, label, children, className = '', spacing = 'py-[90px] md:py-[140px]' }) => (
     <section id={id} aria-labelledby={`${id}-label`} className={`border-t border-line ${spacing} ${className}`}>
-        <div className="wrap grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-            <div className="md:col-span-3">
+        <div className="wrap grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 lg:grid-cols-[190px_minmax(0,1fr)]">
+            <div className="md:col-span-3 lg:col-span-1">
                 <Reveal variant="in">
                     <h2 id={`${id}-label`} className="label label-dash md:sticky md:top-24">{label}</h2>
                 </Reveal>
             </div>
-            <div className="md:col-span-9">{children}</div>
+            <div className="md:col-span-9 lg:col-span-1">{children}</div>
         </div>
     </section>
 );

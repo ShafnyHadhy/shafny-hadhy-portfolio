@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { Reveal, Section } from './ui';
@@ -53,8 +53,8 @@ const items = [
 ];
 
 /** The node on the rail: lit (current role) or unlit. A dark ring masks the rail behind it. */
-const Node = ({ state }) => (
-    <span aria-hidden="true" className="absolute left-0 top-[3px] z-10 flex h-[17px] w-[17px] items-center justify-center rounded-full bg-bg">
+const Node = ({ state, active }) => (
+    <span aria-hidden="true" className={`absolute left-0 top-[3px] z-10 flex h-[17px] w-[17px] items-center justify-center rounded-full bg-bg transition-shadow duration-200 ${active ? 'ring-2 ring-lime/30' : ''}`}>
         {state === 'current' ? (
             <span className="flex h-[17px] w-[17px] items-center justify-center rounded-full border border-lime/50">
                 <span className="h-[9px] w-[9px] rounded-full bg-lime" />
@@ -101,62 +101,152 @@ const DrawnSegment = ({ box, line, delay }) => {
     );
 };
 
-const Experience = () => (
-    <Section id="experience" label="Experience">
-        <ol>
-            {items.map((it, i) => {
-                const next = items[i + 1];
-                // The promotion path (intern -> associate) is the lit rung of the ladder.
-                const lit = it.state === 'current' && next?.state === 'past';
-                const study = it.state === 'study';
-                const Kind = study ? GraduationCap : Briefcase;
-                return (
-                    <li key={it.role} className="relative pb-16 pl-10 last:pb-0 md:pl-12">
-                        <Node state={it.state} />
-                        {next && <Segment lit={lit} delay={0.15} />}
+const Experience = () => {
+    const [openEntry, setOpenEntry] = useState(null);
+    const [activeEntry, setActiveEntry] = useState('current');
+    const listRef = useRef(null);
+    const entryRefs = useRef([]);
+    const reduce = useReducedMotion();
 
-                        <Reveal delay={staggerDelay(i)} className="grid gap-4 md:grid-cols-[200px_1fr] md:gap-10">
-                            {/* Meta: when and where. */}
-                            <div>
-                                <p className={`label ${it.state === 'current' ? 'text-ink' : ''}`}>{it.when}</p>
-                                <p className="mt-3 flex items-start gap-2 text-[15px] font-medium text-ink/80">
-                                    <Kind className="mt-1 shrink-0 text-faint" />
-                                    {it.company}
-                                </p>
-                                {/* The degree's second line is a grade, not a place: indent it, no pin. */}
-                                <p className={`flex items-start gap-2 text-[14px] text-body ${study ? 'pl-6' : ''}`}>
-                                    {!study && <MapPin className="mt-1 shrink-0 text-faint" />}
-                                    {it.where}
-                                </p>
-                            </div>
+    useEffect(() => {
+        const list = listRef.current;
+        if (!list) return undefined;
 
-                            {/* The story: role, one-line summary, proof, stack. */}
-                            <div>
-                                <h3 className={`${it.state === 'study' ? 'text-[20px]' : 'text-[22px] md:text-[24px]'}`}>{it.role}</h3>
-                                <p className="mt-3 max-w-[42rem] text-[16px] text-ink/90">{it.summary}</p>
-                                {it.points.length > 0 && (
-                                    <ul className="mt-4 max-w-[42rem] space-y-3">
-                                        {it.points.map((p) => (
-                                            <li key={p} className="relative pl-5 text-[16px] before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-faint">
-                                                {p}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                                {it.tech.length > 0 && (
-                                    <div className="mt-5 flex flex-wrap gap-1.5">
-                                        {it.tech.map((t) => (
-                                            <span key={t} className="pill">{t}</span>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                        </Reveal>
-                    </li>
-                );
-            })}
-        </ol>
-    </Section>
-);
+        let frame = 0;
+        const updateActiveEntry = () => {
+            frame = 0;
+            const bounds = list.getBoundingClientRect();
+            if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+
+            const center = window.innerHeight / 2;
+            const nearest = entryRefs.current
+                .filter(Boolean)
+                .map((entry) => ({
+                    id: entry.dataset.experienceId,
+                    distance: Math.abs((entry.getBoundingClientRect().top + entry.getBoundingClientRect().bottom) / 2 - center),
+                }))
+                .sort((a, b) => a.distance - b.distance)[0];
+
+            if (nearest) setActiveEntry(nearest.id);
+        };
+        const scheduleUpdate = () => {
+            if (!frame) frame = window.requestAnimationFrame(updateActiveEntry);
+        };
+
+        scheduleUpdate();
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', scheduleUpdate);
+            window.removeEventListener('resize', scheduleUpdate);
+        };
+    }, []);
+
+    return (
+        <Section id="experience" label="Experience">
+            <ol ref={listRef}>
+                {items.map((it, i) => {
+                    const next = items[i + 1];
+                    // The promotion path (intern -> associate) is the lit rung of the ladder.
+                    const lit = it.state === 'current' && next?.state === 'past';
+                    const study = it.state === 'study';
+                    const Kind = study ? GraduationCap : Briefcase;
+                    const hasDetails = it.points.length > 0 || it.tech.length > 0;
+                    const isOpen = openEntry === it.state;
+                    const detailsId = `experience-${it.state}-details`;
+                    return (
+                        <li
+                            key={it.role}
+                            ref={(element) => { entryRefs.current[i] = element; }}
+                            data-experience-id={it.state}
+                            onPointerEnter={(event) => {
+                                if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+                                setOpenEntry(hasDetails ? it.state : null);
+                                setActiveEntry(it.state);
+                            }}
+                            onPointerLeave={(event) => {
+                                if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+                                if (event.relatedTarget?.closest?.('[data-experience-id]')) return;
+                                setOpenEntry(null);
+                            }}
+                            className="relative pb-16 pl-10 last:pb-0 md:pl-12"
+                        >
+                            <Node state={it.state} active={activeEntry === it.state} />
+                            {next && <Segment lit={lit} delay={0.15} />}
+
+                            <Reveal delay={staggerDelay(i)} className="grid gap-4 md:grid-cols-[200px_1fr] md:gap-10">
+                                {/* Meta: when and where. */}
+                                <div>
+                                    <p className={`label ${activeEntry === it.state ? 'text-ink' : ''}`}>{it.when}</p>
+                                    <p className="mt-3 flex items-start gap-2 text-[15px] font-medium text-ink/80">
+                                        <Kind className="mt-1 shrink-0 text-faint" />
+                                        {it.company}
+                                    </p>
+                                    {/* The degree's second line is a grade, not a place: indent it, no pin. */}
+                                    <p className={`flex items-start gap-2 text-[14px] text-body ${study ? 'pl-6' : ''}`}>
+                                        {!study && <MapPin className="mt-1 shrink-0 text-faint" />}
+                                        {it.where}
+                                    </p>
+                                </div>
+
+                                {/* The story: role, one-line summary, proof, stack. */}
+                                <div>
+                                    <h3 className={`${study ? 'text-[20px]' : 'text-[22px] md:text-[24px]'}`}>
+                                        {hasDetails ? (
+                                            <button
+                                                type="button"
+                                                aria-expanded={isOpen}
+                                                aria-controls={detailsId}
+                                                onClick={(event) => {
+                                                    const hoverPointer = event.nativeEvent.pointerType === 'mouse' || event.nativeEvent.pointerType === 'pen';
+                                                    setOpenEntry(hoverPointer ? it.state : (isOpen ? null : it.state));
+                                                    setActiveEntry(it.state);
+                                                }}
+                                                className="flex min-h-11 w-full items-center text-left text-ink hover:text-white focus-visible:text-white"
+                                            >
+                                                {it.role}
+                                            </button>
+                                        ) : it.role}
+                                    </h3>
+                                    <p className="mt-3 max-w-[42rem] text-[16px] text-ink/90">{it.summary}</p>
+                                    {hasDetails && (
+                                        <motion.div
+                                            id={detailsId}
+                                            aria-hidden={!isOpen}
+                                            initial={false}
+                                            animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                                            transition={{ duration: reduce ? 0 : 0.42, ease: EASE }}
+                                            className="overflow-hidden"
+                                        >
+                                            <div className="pt-4">
+                                                {it.points.length > 0 && (
+                                                    <ul className="max-w-[42rem] space-y-3">
+                                                        {it.points.map((p) => (
+                                                            <li key={p} className="relative pl-5 text-[16px] before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-faint">
+                                                                {p}
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                                {it.tech.length > 0 && (
+                                                    <div className="mt-5 flex flex-wrap gap-1.5">
+                                                        {it.tech.map((t) => (
+                                                            <span key={t} className="pill">{t}</span>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </div>
+                            </Reveal>
+                        </li>
+                    );
+                })}
+            </ol>
+        </Section>
+    );
+};
 
 export default Experience;
