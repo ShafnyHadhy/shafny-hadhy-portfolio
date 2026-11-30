@@ -69,7 +69,8 @@
 
   /* Step up 1px on hover: mouse/trackpad only, never on touch. */
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover {
+    .btn:hover,
+    .lift:hover {
       transform: translateY(-1px);
       transition-duration: 150ms;
     }
@@ -88,12 +89,116 @@
     }
   }
 
+  /* Tap feedback for everything that is not a .btn. Both set the element's transition, so colour
+     changes on hover share the same timing. .press shrinks (small controls); .press-wide only dims
+     (links and rows, where scaling would look like a jump). */
+  .press,
+  .press-wide {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .press:active {
+    transform: scale(.96);
+    opacity: .8;
+    transition-duration: 90ms;
+  }
+
+  .press-wide:active {
+    opacity: .75;
+    transition-duration: 90ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press:active,
+    .lift:hover {
+      transform: none;
+    }
+  }
+
+  /* List rows (projects, contact links): a short lime rule grows at the left edge on hover, keyboard
+     focus and press, so the state never rests on colour alone. The element needs position: relative. */
+  .row-accent::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: var(--accent-inset, 1.75rem);
+    bottom: var(--accent-inset, 1.75rem);
+    width: 2px;
+    border-radius: 1px;
+    background: #D9F24F;
+    transform: scaleY(0);
+    transition: transform 200ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .row-accent:focus-visible::before,
+  .row-accent:active::before {
+    transform: scaleY(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .row-accent:hover::before {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Project screenshot preview (see ProjectPreview.jsx). The outer box is moved by script; the
+     frame inside handles appearing, so the two transforms never fight. */
+  .project-preview {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 30; /* above the page, below the header and the dialog */
+    width: clamp(280px, 26vw, 400px);
+    aspect-ratio: 16 / 10;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .project-preview__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 1px solid #3F3F46;
+    border-radius: 10px;
+    background: #121214;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(0 0 0 / 0.4);
+    opacity: 0;
+    transform: scale(0.96);
+    visibility: hidden;
+    transition: opacity 160ms ease, transform 160ms cubic-bezier(.2, .8, .2, 1), visibility 0s 160ms;
+  }
+
+  .project-preview[data-visible='true'] .project-preview__frame {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Ambient cursor glow: behind all content, moved by transform only (see CursorGlow.jsx). */
+  .cursor-glow {
+    position: fixed;
+    left: -280px;
+    top: -280px;
+    z-index: -1;
+    width: 560px;
+    height: 560px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(closest-side, rgb(217 242 79 / 0.06), rgb(217 242 79 / 0));
+    transition: opacity 300ms ease;
+    will-change: transform;
+  }
+
   .btn-primary {
-    @apply btn border-white bg-white text-bg hover:border-lime active:bg-[#E4E4E7];
+    @apply btn border-white bg-white text-bg hover:border-lime focus-visible:border-lime active:bg-[#E4E4E7];
   }
 
   .btn-outline {
-    @apply btn border-line text-ink hover:border-[#3F3F46] hover:bg-surface active:bg-hover;
+    @apply btn border-line text-ink hover:border-[#3F3F46] hover:bg-surface focus-visible:border-[#3F3F46] focus-visible:bg-surface active:bg-hover;
   }
 
   /* Nav word underline: a 1px line 4px under the word that draws left-to-right and leaves to the right. */
@@ -110,11 +215,18 @@
     transition: transform 120ms cubic-bezier(.2, .8, .2, 1);
   }
 
-  .group:hover > .nav-draw::before,
   .group:focus-visible > .nav-draw::before {
     transform: scaleX(1);
     transform-origin: left;
     transition-duration: 150ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover > .nav-draw::before {
+      transform: scaleX(1);
+      transform-origin: left;
+      transition-duration: 150ms;
+    }
   }
 
   .nav-draw--off::before {
@@ -163,5 +275,26 @@
 
   .pill {
     @apply inline-flex items-center rounded-full border border-line bg-hover px-2.5 py-0.5 text-[12px] leading-5 text-body;
+  }
+}
+
+/* Revealed content must never stay hidden: show it at once when it (or something inside it) has
+   focus, when printing, and when reduced motion is on, including if switched on mid-visit. */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .project-preview,
+  .cursor-glow {
+    display: none;
   }
 }

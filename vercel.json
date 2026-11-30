@@ -1,6 +1,22 @@
 {
     "rewrites": [
         {
+            "source": "/projects/job-board",
+            "destination": "/projects/job-board.html"
+        },
+        {
+            "source": "/projects/cocosmart",
+            "destination": "/projects/cocosmart.html"
+        },
+        {
+            "source": "/projects/carebridge",
+            "destination": "/projects/carebridge.html"
+        },
+        {
+            "source": "/projects",
+            "destination": "/projects.html"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }

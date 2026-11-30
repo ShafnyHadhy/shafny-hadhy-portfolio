@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+    // hover: and group-hover: only apply with a mouse or trackpad, so taps never leave a stuck hover.
+    future: { hoverOnlyWhenSupported: true },
     content: [
         "./index.html",
         "./src/**/*.{js,ts,jsx,tsx}",
@@ -15,7 +17,7 @@ export default {
                 line: "#1E1E20",
                 ink: "#F2F2F2",
                 body: "#A1A1AA",
-                faint: "#71717A",
+                faint: "#82828B",
                 lime: "#D9F24F",
             },
             fontFamily: {
