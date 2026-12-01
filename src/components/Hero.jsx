@@ -3,6 +3,16 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Reveal, Arrow, ExternalArrow, GitHubIcon } from './ui';
 import HeroStack from './HeroStack';
 import { DURATION, EASE } from '../motion';
+import Typewriter from './Typewriter';
+
+/**
+ * Tagline phrases for the typewriter effect.
+ */
+const TAGLINE_PHRASES = [
+  'Building web apps that solve real problems.',
+  'Developing backend APIs and integrations.',
+  'Turning ideas into practical software.',
+];
 
 /**
  * A word (or phrase) that rises out of its own clipped mask, once, on load.
@@ -65,13 +75,7 @@ const Hero = () => (
                             <Mask delay={0.08}>Developer.</Mask>
                         </span>{' '}
                         <span className="mt-4 block text-[clamp(22px,6.4vw,26px)] leading-[1.25] tracking-[-0.02em] text-grey md:mt-5 md:text-[32px] lg:text-[34px]">
-                            {TAGLINE.map((line, i) => (
-                                <React.Fragment key={line}>
-                                    <span className="block">
-                                        <Mask delay={0.16 + i * 0.08}>{line}</Mask>
-                                    </span>{' '}
-                                </React.Fragment>
-                            ))}
+                          <Typewriter phrases={TAGLINE_PHRASES} />
                         </span>
                     </h1>
 
