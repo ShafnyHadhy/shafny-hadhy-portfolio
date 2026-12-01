@@ -193,7 +193,22 @@
     will-change: transform;
   }
 
-  /* Quiet static dot field localized behind the hero tech stack (HeroStack.jsx). */
+  /* Typewriter cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to { visibility: hidden; }
+}
+.typewriter-static {
+  /* No animation for reduced motion */
+}
+
   .hero-stack::before {
     content: '';
     position: absolute;
