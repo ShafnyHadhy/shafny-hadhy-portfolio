@@ -55,7 +55,7 @@ export const projects = [
     },
     {
         id: 10,
-        title: "Job Board SaaS API",
+        title: "Jobboard SaaS Platform",
         context: "Solo project",
         popupContext: "Solo project · Backend API",
         does: "Multi-role job board REST API with PostgreSQL full-text search, Redis caching, and Docker Compose.",
@@ -63,6 +63,7 @@ export const projects = [
         eyebrow: "Backend API",
         problem: "Job boards combine public filtered listings, separate employer and applicant permissions, duplicate-application checks, and rate protection on auth and submission endpoints.",
         solution: "Developed a Node.js and Express REST API backed by PostgreSQL and Prisma, adding Redis for query caching and route-specific rate limits alongside JWT authentication.",
+        screenshot: "/work/job-board.png",
         tech: ["Node.js", "Express", "JavaScript", "PostgreSQL", "Prisma", "Redis", "Docker", "JWT"],
         live: "https://jobboard-api-navy.vercel.app/",
         liveLabel: "Open frontend", // the API it calls is not currently responding
@@ -248,7 +249,7 @@ export const projects = [
 /**
  * Homepage order, by id: completed work with the clearest evidence first, work in progress last.
  * The homepage shows the first six; /projects keeps the order of the list above.
- * Job Board, CocoSmart, CareBridge, Solar Link, Invoice Reader, Atlas.
+ * Jobboard SaaS Platform, CocoSmart, CareBridge, Solar Link, Invoice Reader, Atlas.
  */
 export const featuredIds = [10, 4, 1, 12, 13, 11];
 

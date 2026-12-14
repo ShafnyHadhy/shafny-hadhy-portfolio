@@ -146,10 +146,10 @@ export const caseStudies = [
     {
         slug: 'job-board',
         projectId: 10,
-        title: 'Job Board SaaS API',
+        title: 'Jobboard SaaS Platform',
         summary: 'A REST API and React frontend for a job board, where employers publish jobs and job seekers apply.',
         meta: {
-            title: 'Job Board API Case Study | Shafny Hadhy',
+            title: 'Jobboard SaaS Platform Case Study | Shafny Hadhy',
             description:
                 'A Node.js and Express job board API with PostgreSQL full-text search, Prisma, Redis caching, rate limiting and Docker, built by Shafny Hadhy.',
         },
@@ -170,6 +170,13 @@ export const caseStudies = [
                     ['My role', 'Solo Developer'],
                     ['Built', 'June–July 2026'],
                     ['Stack', 'Node.js, Express, PostgreSQL, Prisma, Redis, Docker, JWT; React frontend'],
+                ],
+                screenshots: [
+                    {
+                        src: '/work/job-board.png',
+                        alt: 'Jobboard SaaS Platform browse jobs page with job title and location search, work-type filters, and opening cards',
+                        caption: 'Browse jobs',
+                    },
                 ],
             },
             {
