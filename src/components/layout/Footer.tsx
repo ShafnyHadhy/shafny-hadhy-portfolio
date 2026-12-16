@@ -14,6 +14,7 @@ export function Footer() {
           <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </div>
       </Container>
+      <span aria-hidden="true" id="page-end" />
     </footer>
   )
 }

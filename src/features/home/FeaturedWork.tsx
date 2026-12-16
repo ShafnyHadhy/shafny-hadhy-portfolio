@@ -8,7 +8,7 @@ import { StatusIndicator } from '../../components/ui'
 
 function Contributions() {
   return (
-    <figure className="services">
+    <figure data-reveal="services" className="services">
       <figcaption className="label">My service contributions</figcaption>
       <div><Video aria-hidden="true" />Telemedicine <small>Developed</small></div>
       <div><CalendarDays aria-hidden="true" />Appointments <small>Shared</small></div>
@@ -20,7 +20,7 @@ export function FeaturedWork({ project, details }: { project: Project; details: 
   const { slug, screenshot } = project
   if (slug !== 'job-board' && slug !== 'carebridge' && slug !== 'cocosmart') {
     return (
-      <article data-project={slug} className="support-project">
+      <article data-project={slug} data-reveal="support" className="support-project">
         <div>
           <h3>{project.title}</h3>
           {project.implementation === 'in-development' && <StatusIndicator tone="warning">In development</StatusIndicator>}
@@ -35,12 +35,12 @@ export function FeaturedWork({ project, details }: { project: Project; details: 
   return (
     <article data-project={slug} className={slug === 'job-board' ? 'flagship' : 'companion'}>
       {screenshot ? (
-        <div className="preview">
+        <div data-reveal="image" className="preview">
           <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height}
             sizes="(max-width: 959px) 90vw, (max-width: 1440px) 49vw, 720px" />
         </div>
       ) : <Contributions />}
-      <div className="project-story">
+      <div data-reveal="story" className="project-story">
         <p className="label">{item.role}</p>
         <h3>{item.title}</h3>
         <p>{item.summary}</p>

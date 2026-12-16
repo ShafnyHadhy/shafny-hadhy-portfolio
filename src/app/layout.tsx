@@ -21,10 +21,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme>
           <a href="#main" className="skip">Skip to content</a>
+          <span id="top" tabIndex={-1} />
           <Header resume={profile.contact.resume} />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />

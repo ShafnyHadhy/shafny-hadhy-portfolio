@@ -79,14 +79,31 @@ Heading tracking runs from −0.055em for display and page headings to −0.045e
 
 ## Theme and motion
 
-The native theme selector offers Light, Dark and System. `next-themes` sets the root class and native color scheme before hydration, stores the preference under `theme` and follows OS changes in System mode. The selector reserves the same space in all modes. Theme changes use color properties only.
+The single theme button shows the next action. A moon switches Studio Light to dark, and a sun switches Studio Dark to light. Its accessible name follows the action. The button reserves 44px and remains disabled through hydration. CSS derives icon visibility from the root class set by `next-themes` before paint. A fresh browser follows the OS until the first click. Manual choices persist under `theme`. Existing stored system preferences still follow the OS. There is no visible System control.
+
+### Navigation
+
+The header sticks to the top. An observed document-start marker turns on a translucent surface and border after scrolling. The primary links use `aria-current="location"` and an animated underline. An IntersectionObserver watches a narrow band below the header. Work covers the archive and study routes. About covers Experience and Toolkit. A page-end marker activates Contact even when that short section cannot reach the tracking band. Above Work the header has no active item.
+
+Use native fragment links for the main sections and respect the root smooth-scrolling preference. Content targets reserve the header height plus 16px via scroll margins. Keep that offset off the sticky controls themselves. The study sidebar has its own offset. Explicit list restoration always uses instant positioning. The mobile disclosure moves focus to Work, supports outside dismissal and restores focus to its trigger on Escape.
+
+### Motion architecture
+
+[HomeMotion](../src/features/home/HomeMotion.tsx) observes server-rendered targets once. The [motion stylesheet](../src/styles/motion.css) assigns timing to named data attributes and child groups. Standard CSS is sufficient for translation, opacity, scale and SVG stroke tracing. This avoids per-item client wrappers and a continuous scroll handler. The installed Framer Motion package stays available for more complex choreography. No new runtime dependency is required.
+
+A visitor can read and interact throughout the entrance. Never set resting content to invisible or use delayed mounting. Only animate a reveal on its first viewport intersection. Group section headings with a short rule motion, images with a slight scale change and experience with a growing vertical rule. Use the reduced-motion media query for all new animations. The observer skips registration under reduced motion and disconnects on a switch to reduced motion.
 
 | Interaction | Duration |
 |---|---:|
 | Button feedback | 140ms |
 | Card border and disclosure icon | 200ms |
 | Manual theme change | 200ms |
-| Mobile menu opening | 240ms |
+| Menu open and close | 240ms, 180ms opacity |
+| Navigation indicator | 250ms |
+| Identity to availability | 610ms per item, 70ms steps, 960ms total |
+| Explorer planes | 600ms per plane, 80ms steps, final plane settles at 1040ms |
+| Section entry and image | 550ms and 740ms |
+| Inspector change | 220ms |
 | Section target marker | 420ms |
 | Diagram frame | 400ms |
 
@@ -102,11 +119,13 @@ Run `npm run test:e2e -- --config playwright.review.config.ts` with Chromium ins
 
 See [the blueprint](HOMEPAGE_BLUEPRINT.md) and [homepage styles](../src/styles/home.css). The portrait belongs only in About, capped at 192px. The hero uses a seven-column introduction and five-column technical drawing from 960px. The name and role open the h1. Set the two headline lines in Geist Sans with −0.055em tracking. The narrow layout uses viewport-relative type so both statements fit. At 640–959px place the inspector beside the drawing below the copy. Phones place the inspector beneath the drawing. Work, Lab, About and Contact occupy the main navigation. About also links to Toolkit and Experience.
 
-Use isometric planes with neutral strokes on the drafting grid. The active plane, connector and underlined label share the accent. Four native buttons provide touch, tab, arrow and activation controls. A request can be started or stopped manually. Animate a single connector for 500ms inside each 900ms step. Keep the deployment path dashed and separate. Under reduced motion present the complete trace immediately. There is no automatic replay.
+Use isometric planes with neutral strokes on the drafting grid. The active plane, connector and underlined label share the accent. Four native buttons provide touch, tab, arrow and activation controls. A request can be started or stopped manually. Animate a single connector for 500ms inside each 900ms step. Keep the deployment path dashed and separate. Under reduced motion present the complete trace immediately. A one-time illustrative pulse follows the two synchronous connectors out and back on entry. It never changes the selected layer, inspector text or manual playback state. Focus, pointer or keyboard interaction dismisses the introduction. The dashed infrastructure link carries no request indicator. There is no automatic replay.
 
 Follow the opening with a row of capabilities and example links. Reserve the large surface for the first case study. Place the secondary studies on open ground and use horizontal rules for supporting disclosures. Give the planned Lab a full-width elevated ground. Preserve the existing section fragment entrance marker. Lift real project previews by 4px on hover-capable devices. Leave all text visible from first paint.
 
 After a production build run `npm run test:e2e -- --config playwright.home.config.ts` to refresh the ignored homepage review set in `review/sprint-04/` using port 3212. This command checks interaction before capture and verifies theme backgrounds. No production showcase route exists.
+
+Run `npm run test:e2e -- --config playwright.motion.config.ts` after a production build for the Sprint 04.1 recordings and screenshots in `review/sprint-04.1/`. The Playwright review server uses loopback port 3213. Run separately from the main suite, which clears its test output directory.
 
 ## Deferred design decisions
 

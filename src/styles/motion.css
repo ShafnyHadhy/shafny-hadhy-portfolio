@@ -1,0 +1,114 @@
+/* Start from a readable frame. Nothing rests in a hidden state. */
+@keyframes arrive {
+  from { opacity: .48; translate: 0 var(--rise, 18px); }
+}
+@keyframes frame-in {
+  from { opacity: .55; scale: .965; translate: 0 20px; }
+}
+@keyframes draw-rule { from { scale: 0 1; } }
+@keyframes advance { from { scale: 1 0; } }
+@keyframes draw-wire { from { stroke-dashoffset: 1; } }
+@keyframes packet {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { stroke-dashoffset: -.92; opacity: 0; }
+}
+@keyframes layer-in {
+  from { opacity: .42; translate: 0 18px; }
+}
+.position > div:first-child {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.position > div:first-child::before, .position > div:first-child::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  height: calc(100% - .4rem);
+  width: 1px;
+  background: var(--interactive);
+  transform-origin: top;
+}
+.position > div:first-child::after {
+  width: 7px;
+  height: 7px;
+  left: -3px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Independent translate and scale leave the hover transforms intact. */
+  .identity :is(h1 > span, p, .actions, .availability) {
+    animation: arrive 610ms var(--ease) var(--delay, 0ms) backwards;
+  }
+  .identity h1 span:nth-child(2) { --delay: 70ms; }
+  .identity h1 span:nth-child(3) { --delay: 140ms; }
+  .identity p { --delay: 210ms; }
+  .identity .actions { --delay: 280ms; }
+  .identity .availability { --delay: 350ms; --rise: 12px; }
+
+  .explorer[data-entered]:not([data-interacted]) {
+    animation: arrive 640ms var(--ease) 150ms backwards;
+    --rise: 12px;
+  }
+  .explorer[data-entered]:not([data-interacted]) .slab {
+    animation: layer-in 600ms var(--ease) var(--delay, 200ms) backwards;
+  }
+  .slab:nth-last-child(3) { --delay: 280ms; }
+  .slab:nth-last-child(2) { --delay: 360ms; }
+  .slab:last-child { --delay: 440ms; }
+  .explorer[data-entered]:not([data-interacted]) .connection:has(.packet) path:first-child {
+    stroke-dasharray: 1;
+    animation: draw-wire 660ms var(--ease) 400ms backwards;
+  }
+  .explorer[data-entered]:not([data-interacted]) .connection:first-of-type .packet {
+    animation: packet 370ms linear 980ms, packet 370ms linear 2090ms reverse;
+  }
+  .explorer[data-entered]:not([data-interacted]) .connection:nth-of-type(2) .packet {
+    animation: packet 370ms linear 1350ms, packet 370ms linear 1720ms reverse;
+  }
+  .connection path { transition: stroke 180ms; }
+  .send-path + .packet { animation: packet 620ms ease-in-out; }
+  .return-path + .packet { animation: packet 620ms ease-in-out reverse; }
+  .slab .plate path, .slab .plate rect { transition: fill 200ms; }
+  .explorer[data-interacted] .inspector > div {
+    --rise: 6px;
+    animation: arrive 220ms var(--ease);
+  }
+
+  .home-content [data-entered]:not(.explorer, .position) {
+    animation: arrive 550ms var(--ease) var(--delay, 0ms) backwards;
+  }
+  .home-content .section-title[data-entered] .section-index::after {
+    transform-origin: left;
+    animation: draw-rule 540ms var(--ease);
+  }
+  .home-content [data-entered][data-reveal="image"] {
+    animation: frame-in 740ms var(--ease) var(--delay, 90ms) backwards;
+  }
+  .capabilities a:nth-child(2), .lab article:nth-child(2), .work-list > div:nth-child(3) .project-story,
+  .position > div:nth-child(2), .area:nth-child(even), .filter-bar, .about-grid h3,
+  #contact .actions { --delay: 80ms; }
+  .capabilities a:nth-child(3), .position > div:nth-child(3), .about-grid h3 + p,
+  .lab p + p, #contact .links { --delay: 160ms; }
+  .capabilities a:nth-child(4) { --delay: 240ms; }
+  .companion .preview { --delay: 160ms; }
+  .capabilities [data-entered] > svg, .area[data-entered] .text-link,
+  [data-reveal="links"][data-entered] > :nth-child(n+2) {
+    --rise: 9px;
+    animation: arrive 450ms var(--ease) calc(90ms + var(--delay, 0ms)) backwards;
+  }
+  .position[data-entered] > div:first-child {
+    animation: arrive 520ms var(--ease);
+  }
+  .position[data-entered] > div:first-child::before {
+    animation: advance 620ms var(--ease);
+  }
+  .support-project details[open] .prose {
+    --rise: 10px;
+    animation: arrive 290ms var(--ease);
+  }
+  .support-project summary svg { transition: transform var(--card-time); }
+}

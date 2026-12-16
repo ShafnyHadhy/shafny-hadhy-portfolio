@@ -5,11 +5,13 @@ import { education, employment, location, profile } from '../content/profile'
 import { homeSEO, pageMetadata, person } from '../content/seo'
 import { areas, capabilities, experiments, introduction, research, workExamples } from '../content/home'
 import { Container, LinkButton, Section, SectionHeading, StatusIndicator } from '../components/ui'
+import { HomeMotion } from '../features/home/HomeMotion'
 import { SystemExplorer } from '../features/home/SystemExplorer'
 import { ProjectList } from '../features/projects/ProjectList'
 import { ContactEmail } from '../features/ContactEmail'
 import { Showcase } from '../features/Showcase'
 import '../styles/home.css'
+import '../styles/motion.css'
 
 export const metadata = pageMetadata('/', homeSEO)
 const { contact, availability, portrait } = profile
@@ -48,7 +50,7 @@ function CapabilityStrip() {
       {capabilities.map(([title, example, href], i) => {
         const Icon = icons[i]
         return (
-          <a key={title} href={href}>
+          <a key={title} data-reveal="capability" href={href}>
             <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
             <div><strong>{title}</strong><span>{example} <ArrowUpRight size={14} aria-hidden="true" /></span></div>
           </a>
@@ -63,12 +65,12 @@ function EngineeringLab() {
     <Section id="lab" className="lab">
       <div>
         <SectionHeading index={2}>Engineering Lab</SectionHeading>
-        <p>What happens between sending a request and getting a response?</p>
-        <p className="support">Two interactive experiments are planned to explore that question.</p>
+        <p data-reveal>What happens between sending a request and getting a response?</p>
+        <p data-reveal className="support">Two interactive experiments are planned to explore that question.</p>
       </div>
       <div>
         {experiments.map(([name, purpose]) => (
-          <article key={name}>
+          <article key={name} data-reveal="experiment">
             <h3><Braces aria-hidden="true" />{name}</h3>
             <span className="label">Planned</span>
             <p>{purpose}</p>
@@ -84,7 +86,7 @@ function Experience() {
     <Section id="experience">
       <SectionHeading index={3}>Professional experience</SectionHeading>
       {employment.map(job => (
-        <article className="position" key={job.role}>
+        <article data-reveal="position" className="position" key={job.role}>
           <div>
             <p className="label">{job.when}</p>
             <h3>{job.role}</h3>
@@ -92,7 +94,7 @@ function Experience() {
             {job.step && <p className="support">{job.step}</p>}
           </div>
           {workExamples[job.state].map(([problem, solution]) => (
-            <div key={problem}><h4>{problem}</h4><p>{solution}</p></div>
+            <div data-reveal="contribution" key={problem}><h4>{problem}</h4><p>{solution}</p></div>
           ))}
         </article>
       ))}
@@ -105,19 +107,19 @@ function About() {
     <Section id="about">
       <SectionHeading index={5}>About me</SectionHeading>
       <div className="about-grid">
-        <div className="portrait-frame">
+        <div data-reveal="image" className="portrait-frame">
           <Image unoptimized src={portrait.src} alt={portrait.alt} width={240} height={240} />
         </div>
         <div className="prose">
-          <p>{profile.bio[0]}</p>
-          <h3>{education.degree}</h3>
-          <p className="support">{education.institution} · {education.when} · {education.grade}</p>
+          <p data-reveal>{profile.bio[0]}</p>
+          <h3 data-reveal>{education.degree}</h3>
+          <p data-reveal className="support">{education.institution} · {education.when} · {education.grade}</p>
           <nav aria-label="More sections" className="links">
             <Link href="/#toolkit">Toolkit</Link>
             <Link href="/#experience">Experience</Link>
           </nav>
         </div>
-        <div className="prose">
+        <div data-reveal="research" className="prose">
           <h3>Final-year research <span className="label">Ongoing</span></h3>
           <p>{research.topic}.</p>
           <p className="support"><strong>My focus</strong> — {research.focus}.</p>
@@ -135,6 +137,7 @@ export default function Home() {
       }} />
       {process.env.NODE_ENV === 'development' && <Showcase />}
       <div className="home-content">
+        <HomeMotion />
         <Introduction />
         <CapabilityStrip />
         <Section id="work">
@@ -150,7 +153,7 @@ export default function Home() {
           <SectionHeading index={4}>Toolkit</SectionHeading>
           <div>
             {areas.map(({ group, items, example, href }) => (
-              <div key={group} className="area">
+              <div data-reveal="area" key={group} className="area">
                 <h3>{group}</h3>
                 <p>{items.join(' · ')}</p>
                 <a className="text-link" href={href}>{example} <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -161,9 +164,9 @@ export default function Home() {
         <About />
         <Section id="contact">
           <SectionHeading index={6}>Contact</SectionHeading>
-          <p>Let’s talk software<span>.</span></p>
+          <p data-reveal="closing">Let’s talk software<span>.</span></p>
           <ContactEmail email={contact.email} />
-          <div className="links">
+          <div data-reveal="links" className="links">
             {contact.social.map(link => <a key={link.label} href={link.href}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
             <a href={contact.resume} download>Resume (PDF) <Download size={16} aria-hidden="true" /></a>
           </div>

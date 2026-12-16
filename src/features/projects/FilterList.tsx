@@ -50,7 +50,7 @@ export function FilterList({ home, entries }: { home: boolean; entries: Entry[] 
       for (const link of list.current.querySelectorAll<HTMLAnchorElement>('a[data-study]')) {
         if (link.dataset.study === slug) link.focus({ preventScroll: true })
       }
-      window.scrollTo(0, Number(y))
+      window.scrollTo({ top: Number(y), behavior: 'instant' })
       sessionStorage.removeItem(key)
       sessionStorage.removeItem(key + ':focus')
       sessionStorage.removeItem(key + ':open')

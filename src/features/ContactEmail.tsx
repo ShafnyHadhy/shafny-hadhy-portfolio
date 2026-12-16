@@ -16,7 +16,7 @@ export function ContactEmail({ email }: { email: string }) {
   }
   return (
     <>
-      <div className="actions">
+      <div data-reveal="links" className="actions">
         <a className="text-link" href={`mailto:${email}`}><Mail size={18} aria-hidden="true" />{email}</a>
         <Button variant="outline" onClick={copy}><Copy size={16} aria-hidden="true" />Copy email address</Button>
       </div>

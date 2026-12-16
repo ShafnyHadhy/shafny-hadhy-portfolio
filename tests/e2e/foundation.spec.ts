@@ -106,6 +106,7 @@ test('normal motion, responsive reading and fresh navigation', async ({ page }) 
   await expect(page.locator('[data-project]')).toHaveCount(6)
   for (const width of [320, 768, 1024]) {
     await page.setViewportSize({ width, height: 800 })
+    await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
     await checkLayout(page)
   }
   await page.getByRole('link', { name: 'Explore all projects' }).click()

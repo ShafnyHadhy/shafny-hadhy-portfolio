@@ -63,11 +63,15 @@ export function StackDrawing({ selected, previous, onSelect }: {
       {[0, 1, 2].map(i => {
         const traversed = previous !== undefined && Math.min(previous, selected) === i && previous !== selected
         const active = previous === undefined && (selected === i + 1 || (i < 2 && selected === i))
+        const connection = `M44 ${62+i*72}H30Q18 ${62+i*72} 18 ${74+i*72}v48q0 12 12 12H44`
         return (
-          <path key={i} d={`M44 ${62+i*72}H30Q18 ${62+i*72} 18 ${74+i*72}v48q0 12 12 12H44`}
-            pathLength="1" className={traversed ? (previous > selected ? 'return-path' : 'send-path') : undefined}
+          <g key={i} className="connection">
+            <path d={connection} pathLength="1" className={traversed ? (previous > selected ? 'return-path' : 'send-path') : undefined}
             stroke={active || traversed ? 'var(--accent)' : 'var(--interactive)'}
             strokeWidth={traversed ? 3 : 2} strokeDasharray={i === 2 ? '.034 .043' : undefined} />
+            {i < 2 && <path className="packet" d={connection} pathLength="1" strokeDasharray=".08 1"
+              strokeWidth="4" stroke="var(--accent-ink)" opacity="0" />}
+          </g>
         )
       })}
       {[3, 2, 1, 0].map(i => (

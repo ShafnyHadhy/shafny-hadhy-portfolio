@@ -10,7 +10,7 @@ test('capture hydrated homepage for visual review', async ({page}) => {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
       await page.goto('/')
       const html = page.locator('html')
-      await expect(page.getByRole('combobox')).toBeEnabled()
+      await expect(page.getByRole('button', { name: /^Switch to/ })).toBeEnabled()
       await expect(html).toHaveCSS('color-scheme', mode)
       backgrounds.add(await html.evaluate(el => getComputedStyle(el).backgroundColor))
       const buttons = page.getByRole('group', { name: 'Engineering layers' })
@@ -25,7 +25,7 @@ test('capture hydrated homepage for visual review', async ({page}) => {
       }
       await page.evaluate(async () => {
         await document.fonts.ready
-        window.scrollTo(0, 0)
+        window.scrollTo({ top: 0, behavior: 'instant' })
       })
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
       const name = directory + mode + '-' + width

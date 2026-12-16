@@ -5,8 +5,8 @@ test('the engineering introduction has no portrait in either theme at every brea
   await page.goto('/')
   const hero = page.locator('.hero')
   for (const mode of ['dark', 'light'] as const) {
-    await expect(page.getByRole('combobox')).toBeEnabled()
-    await page.getByRole('combobox').selectOption(mode)
+    const toggle = page.getByRole('button', { name: 'Switch to ' + mode + ' mode' })
+    await toggle.click()
     await expect(page.locator('html')).toHaveCSS('color-scheme', mode)
     await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe(mode)
     await page.reload()
@@ -55,7 +55,7 @@ test('one request traverses the stack and can be interrupted', async ({ page }) 
   for (const label of ['1/5 · Interface', '2/5 · Application', '3/5 · Data', '4/5 · Application', '5/5 · Interface']) {
     await expect(inspector).toContainText(label)
     await expect(page.getByRole('button', { name: 'Infrastructure' })).toHaveAttribute('aria-pressed', 'false')
-    await expect(page.locator('.stack-drawing > path[stroke-dasharray=".034 .043"]')).toHaveAttribute('stroke', 'var(--interactive)')
+    await expect(page.locator('.connection > path[stroke-dasharray=".034 .043"]')).toHaveAttribute('stroke', 'var(--interactive)')
   }
   await expect(inspector).toContainText('Complete')
   await run.click()

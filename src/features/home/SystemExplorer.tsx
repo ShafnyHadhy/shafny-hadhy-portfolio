@@ -13,6 +13,10 @@ export function SystemExplorer() {
   const selected = running ? lifecycle[step].layer : choice
   const layer = layers[selected]
 
+  function stopIntro() {
+    controls.current?.closest('.explorer')?.setAttribute('data-interacted', '')
+  }
+
   function select(index: number) {
     setStep(null)
     setChoice(index)
@@ -25,7 +29,8 @@ export function SystemExplorer() {
   }, [running, step])
 
   return (
-    <section className="explorer" aria-label="System Explorer">
+    <section className="explorer" aria-label="System Explorer" data-reveal="explorer"
+      onFocusCapture={stopIntro} onPointerDownCapture={stopIntro} onKeyDownCapture={stopIntro}>
       <div className="explorer-head">
         <h2><Layers3 size={18} aria-hidden="true" />System Explorer</h2>
         <button type="button" aria-describedby="simulation-note" onClick={() => {
@@ -58,6 +63,7 @@ export function SystemExplorer() {
         </div>
       </div>
       <div className="inspector" id="inspector" role="status" aria-atomic="true">
+        <div key={step === null ? layer.name : step}>
         {step === null ? <>
           <p className="tool-line">{layer.tools.join(' · ')}</p>
           <p>{layer.explanation}</p>
@@ -67,6 +73,7 @@ export function SystemExplorer() {
           <p>{running ? lifecycle[step].description : 'Interface → API → Data → API → Interface'}</p>
           <p className="trace-note">Concept only. Deployment runs separately.</p>
         </>}
+        </div>
       </div>
       <noscript>
         <ul>{layers.map(item => <li key={item.name}>{item.name} — {item.explanation} <a href={item.href}>{item.example}</a></li>)}</ul>

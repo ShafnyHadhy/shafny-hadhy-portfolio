@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Container, LinkButton } from '../ui'
+import { useNavigation } from './useNavigation'
 import { ThemeToggle } from './ThemeToggle'
 
 const destinations = [
@@ -12,6 +13,7 @@ const destinations = [
 ]
 
 export function Header({ resume }: { resume: string }) {
+  const { active, scrolled } = useNavigation()
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
@@ -34,7 +36,7 @@ export function Header({ resume }: { resume: string }) {
   }, [open])
 
   return (
-    <header id="top" tabIndex={-1} className="site-header">
+    <header data-scrolled={scrolled} className="site-header">
       <Container>
         <nav aria-label="Main" className="navigation" onKeyDown={event => {
           if (open && event.key === 'Escape') {
@@ -54,8 +56,8 @@ export function Header({ resume }: { resume: string }) {
           </button>
           <div id="destinations" ref={menu} className="destinations" data-open={open}>
             {destinations.map(([title, href]) => (
-              <Link key={href} href={href}
-                onClick={() => setOpen(false)}>{title}</Link>
+              <a key={href} href={href} aria-current={active === href.slice(2) ? 'location' : undefined}
+                onClick={() => setOpen(false)}>{title}</a>
             ))}
           </div>
           <div className="nav-tools">

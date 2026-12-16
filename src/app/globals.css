@@ -11,7 +11,9 @@
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   [tabindex="-1"]:focus { outline: none; }
   :is(main, section, header)[tabindex="-1"]:focus-visible { box-shadow: inset 3px 0 var(--focus); }
-  :where(main, header, section) { scroll-margin-top: 1rem; }
+  :where(main, section, main a, main button, summary, footer a) {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
   svg { flex: none; }
   h1, h2, h3, h4, .page-sample { text-wrap: balance; line-height: 1.15; font-weight: 600; }
   h1, .page-sample { font-size: var(--page-size); letter-spacing: -.055em; }
@@ -54,7 +56,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-switching], [data-switching] :where(.site-header, .card, .panel, .tech-tag, .site-footer, .action, .filters button) {
+  html { scroll-behavior: smooth; }
+  html[data-switching], [data-switching] :where(.site-header, .card, .panel, .tech-tag, .site-footer, .action, .filters button, .lab, .services, .services div, .flagship) {
     transition: color var(--theme-time), background-color var(--theme-time), border-color var(--theme-time);
   }
 }
