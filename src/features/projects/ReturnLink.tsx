@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowLeft } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 import { listUrl, readFilter } from '../../content/filters'
 
@@ -17,7 +18,7 @@ const subscribe = () => () => {}
 export function ReturnLink() {
   const href = useSyncExternalStore(subscribe, previousList, () => '/projects')
   return (
-    <a href={href} onClick={event => {
+    <a className="text-link" href={href} onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || !document.referrer) return
       try {
         sessionStorage.setItem('portfolio:return', href)
@@ -25,6 +26,7 @@ export function ReturnLink() {
         // The link retains the filter even without storage.
       }
     }}>
+      <ArrowLeft size={16} aria-hidden="true" />
       {href.startsWith('/projects') ? 'Back to all projects' : 'Back to home'}
     </a>
   )

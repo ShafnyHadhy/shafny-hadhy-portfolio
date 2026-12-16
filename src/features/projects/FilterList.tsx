@@ -61,20 +61,22 @@ export function FilterList({ home, entries }: { home: boolean; entries: Entry[] 
 
   return (
     <>
-      <div className="links" role="group" aria-label="Filter projects">
-        {filters.map(filter => (
-          <button key={filter.key} type="button" aria-pressed={filter.key === selected.key}
-            onClick={() => {
-              if (filter.key === selected.key) return
-              window.history.pushState(null, '', listUrl(home, filter))
-              window.dispatchEvent(new Event('categorychange'))
-            }}>
-            {filter.label}
-          </button>
-        ))}
+      <div className="filter-bar">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {filters.map(filter => (
+            <button key={filter.key} type="button" aria-pressed={filter.key === selected.key}
+              onClick={() => {
+                if (filter.key === selected.key) return
+                window.history.pushState(null, '', listUrl(home, filter))
+                window.dispatchEvent(new Event('categorychange'))
+              }}>
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        <p className="label" role="status">{shown.length} projects</p>
       </div>
-      <p role="status">{shown.length} projects</p>
-      <div ref={list} onClickCapture={event => {
+      <div className="project-grid" ref={list} onClickCapture={event => {
         const target = event.target
         if (!(target instanceof Element)) return
         const link = target.closest<HTMLAnchorElement>('a[data-study]')

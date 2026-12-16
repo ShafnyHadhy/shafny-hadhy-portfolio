@@ -31,3 +31,6 @@ next-env.d.ts
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Local visual review (never publish)
+/review/sprint-03/

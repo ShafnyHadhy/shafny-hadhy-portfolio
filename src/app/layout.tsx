@@ -1,10 +1,15 @@
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
 import { ThemeProvider } from 'next-themes'
-import { location, profile, currentRole } from '../content/profile'
+import { profile, currentRole } from '../content/profile'
 import { origin } from '../content/seo'
-import '@/app/globals.css'
+import { Header } from '../components/layout/Header'
+import { Footer } from '../components/layout/Footer'
+import './globals.css'
+import '../styles/components.css'
+import '../styles/pages.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
@@ -16,26 +21,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body>
-        <ThemeProvider attribute="class">
-          <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
-          <header id="top" tabIndex={-1}>
-            <nav className="links" aria-label="Main">
-              <Link href="/#top">Home</Link>
-              <Link href="/#about">About</Link>
-              <Link href="/#work">Work</Link>
-              <Link href="/projects">Projects</Link>
-              <Link href="/#toolkit">Toolkit</Link>
-              <Link href="/#experience">Experience</Link>
-              <Link href="/#contact">Contact</Link>
-            </nav>
-          </header>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme>
+          <a href="#main" className="skip">Skip to content</a>
+          <Header resume={profile.contact.resume} />
           <main id="main" tabIndex={-1}>{children}</main>
-          <footer className="links">
-            <span>© {new Date().getFullYear()} {profile.name} · {location}</span>
-            <a href="#top">Back to top</a>
-          </footer>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

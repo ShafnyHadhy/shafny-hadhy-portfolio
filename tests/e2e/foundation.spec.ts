@@ -1,26 +1,10 @@
-import { test as base, expect, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test, missingPaths } from './fixture'
 import { readFile } from 'node:fs/promises'
 import { caseStudies } from '../../src/content/caseStudies'
 import { projects } from '../../src/content/projects'
 import { employment, profile, toolkit } from '../../src/content/profile'
 import { homeSEO, archiveSEO, origin, publicPaths } from '../../src/content/seo'
-
-const test = base.extend<{ consoleCheck: void }>({
-  consoleCheck: [async ({ page }, use) => {
-    const errors: string[] = []
-    page.on('pageerror', error => errors.push(error.message))
-    page.on('console', message => {
-      if (message.type() !== 'error') return
-      const expected404 = missingPaths.some(path =>
-        message.location().url === new URL(path, page.url()).href && message.text().includes('404'))
-      if (!expected404) errors.push(message.text())
-    })
-    await use()
-    expect(errors).toEqual([])
-  }, { auto: true }],
-})
-
-const missingPaths = ['/missing', '/projects/revolve', '/projects/missing']
 
 test('404 responses and keyboard recovery', async ({ page }) => {
   for (const path of missingPaths) {
@@ -144,6 +128,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await checkImage(page, '/me-240.webp')
       await checkLayout(page)
       for (const id of ['main', 'top', 'about', 'work', 'toolkit', 'experience', 'contact']) {
+        if (viewport.width < 960 && id !== 'main' && id !== 'top') {
+          await page.getByRole('button', { name: 'Open navigation' }).click()
+        }
         const link = id === 'main' ? page.locator('a[href="#main"]') : page.locator(`nav a[href="/#${id}"]`)
         await link.focus()
         await page.keyboard.press('Enter')

@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { Copy, Mail } from 'lucide-react'
+import { Button } from '../components/ui'
 
 export function ContactEmail({ email }: { email: string }) {
   const [message, setMessage] = useState('')
@@ -14,11 +16,11 @@ export function ContactEmail({ email }: { email: string }) {
   }
   return (
     <>
-      <div className="links">
-        <a href={`mailto:${email}`}>{email}</a>
-        <button type="button" onClick={copy}>Copy email address</button>
+      <div className="actions">
+        <a className="text-link" href={`mailto:${email}`}><Mail size={18} aria-hidden="true" />{email}</a>
+        <Button variant="outline" onClick={copy}><Copy size={16} aria-hidden="true" />Copy email address</Button>
       </div>
-      <p role="status">{message}</p>
+      <p className="support" role="status">{message}</p>
     </>
   )
 }

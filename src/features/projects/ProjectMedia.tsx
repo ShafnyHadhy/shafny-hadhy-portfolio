@@ -1,10 +1,10 @@
 import Image from 'next/image'
 import type { Project, ProjectLink, Screenshot } from '../../content/models'
 
-export function Shot({ shot }: { shot: Screenshot }) {
+export function Shot({ shot, eager = false }: { shot: Screenshot; eager?: boolean }) {
   return (
     <figure>
-      <Image unoptimized src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+      <Image unoptimized loading={eager ? 'eager' : 'lazy'} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
       <figcaption>{shot.caption}</figcaption>
     </figure>
   )
