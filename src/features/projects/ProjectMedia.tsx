@@ -1,0 +1,32 @@
+import Image from 'next/image'
+import type { Project, ProjectLink, Screenshot } from '../../content/models'
+
+export function Shot({ shot }: { shot: Screenshot }) {
+  return (
+    <figure>
+      <Image unoptimized src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+      <figcaption>{shot.caption}</figcaption>
+    </figure>
+  )
+}
+
+export function DeploymentNote({ project }: { project: Project }) {
+  const { deployment } = project
+  if (deployment.state !== 'owner-confirmed') return null
+  return <p>Backend {deployment.backend} according to the project owner. Public availability has not been independently verified.</p>
+}
+
+export function ProjectLinks({ project, source }: { project: Project; source?: ProjectLink }) {
+  const { deployment } = project
+  return (
+    <div className="links">
+      {project.links.map(link => {
+        if (link.kind === 'site' && deployment.state !== 'verified') {
+          return <a key={link.href} href={link.href}>Frontend URL (unverified)</a>
+        }
+        const target = link.kind === 'github' && source ? source : link
+        return <a key={target.href} href={target.href}>{target.label}</a>
+      })}
+    </div>
+  )
+}
