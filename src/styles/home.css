@@ -16,7 +16,7 @@
   letter-spacing: .1em;
 }
 .identity h1 b { margin-inline: .35rem; }
-.identity h1 i, .identity h1 b, #contact p span { color: var(--accent); font-style: normal; }
+.identity h1 i, .identity h1 b, #contact p i { color: var(--accent); font-style: normal; }
 .identity > p {
   margin-block: clamp(1rem, 2vw, 1.75rem) clamp(1.5rem, 2.3vw, 2.25rem);
   max-width: 48ch;
@@ -80,7 +80,7 @@
   color: var(--accent-ink);
   stroke-width: 1.9;
 }
-.slab[data-active="true"] .plate { transform: translateY(-3px); }
+.slab[data-active="true"] .plate { transform: translateY(-7px); }
 .send-path, .return-path {
   stroke-dasharray: 1;
   animation: trace-request .5s var(--ease);
@@ -90,7 +90,7 @@
 @keyframes trace-request { from { stroke-dashoffset: var(--direction); } }
 @media (hover: hover) {
   .slab:hover { color: var(--accent-ink); }
-  .slab:hover .plate { transform: translateY(-5px); }
+  .slab:hover .plate { transform: translateY(-9px); }
 }
 .layer-options {
   position: absolute;
@@ -186,7 +186,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.flagship .preview { order: 2; }
+.flagship .project-visual { order: 2; }
 .preview img {
   width: 100%;
   height: auto;
@@ -203,7 +203,7 @@
 .project-story .label { color: var(--accent-ink); }
 .project-story h3 { font-size: clamp(1.75rem,2.6vw,2.5rem); margin-top: .75rem; letter-spacing: -.05em; }
 .flagship h3 { font-size: clamp(2rem,3.5vw,3.25rem); }
-.project-story p:not(.label), .support-project > p, .position div + div p, .area p {
+.project-story p:not(.label), .support-project > p, .position div + div p {
   margin-top: .875rem;
   color: var(--muted);
   font-size: var(--support-size);
@@ -233,8 +233,12 @@
 .support-project summary { display: flex; align-items: center; gap: .5rem; cursor: pointer; min-height: 44px; font-size: .9375rem; }
 .support-project :is(summary:hover, [open] summary) { color: var(--accent-ink); }
 .support-project [open] svg { transform: rotate(45deg); }
-.support-project:has([open]) { grid-template-columns: 1fr 1.25fr; }
-.support-project details[open] { grid-column: 1/-1; }
+.support-project { position: relative; grid-template-columns: 1fr 1.25fr; row-gap: 0; }
+.support-project details { grid-column: 1/-1; }
+@media (min-width: 60rem) {
+  .support-project > p { padding-right: 7rem; }
+  .support-project summary { position: absolute; right: 0; top: 1.75rem; }
+}
 .support-project .prose { margin-block: 1rem; font-size: var(--support-size); }
 .lab { background: var(--elevated); }
 .lab > .wrap { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
@@ -250,11 +254,7 @@
 .position h3 { margin-block: .75rem; }
 .position p { font-size: var(--support-size); }
 .position .label { font-size: var(--label-size); color: var(--accent-ink); }
-.area { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem 1rem; }
-.area + .area { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
-.area h3, .about-grid .prose h3 { font-size: 1.25rem; }
-.area p { margin: 0; }
-.area a { grid-column: 2; grid-row: 1/3; }
+.about-grid .prose h3 { font-size: 1.25rem; }
 .about-grid { display: grid; grid-template-columns: 1fr 2fr 2.4fr; gap: 4vw; margin-top: 2.5rem; }
 .portrait-frame img { width: 100%; max-width: 12rem; height: auto; border-radius: var(--radius); }
 .about-grid .prose h3:first-child { margin-top: 0; }
@@ -264,11 +264,8 @@
 #contact .section-title + p { font-size: var(--display-size); letter-spacing: -.06em; line-height: 1.1; font-weight: 600; margin-block: 2rem; }
 #contact .links { margin-top: 1rem; }
 #contact .text-link { font-size: var(--body-size); color: var(--accent-ink); }
-@media (min-width: 60rem) {
-  #toolkit > .wrap > div { grid-column: 5/-1; }
-}
 @media (max-width: 59.999rem) {
-  .flagship, .position, .support-project, .support-project:has([open]) { grid-template-columns: 1fr; gap: 1rem; }
+  .flagship, .position, .support-project { grid-template-columns: 1fr; gap: 1rem; }
   .about-grid { grid-template-columns: 1fr 3fr; }
   .about-grid > :last-child { grid-column: 1/-1; }
   .services { padding: 1rem; }
@@ -277,10 +274,9 @@
   .position div + div p { margin-top: .25rem; }
 }
 @media (max-width: 47.999rem) {
-  .work-list, .area, .lab > .wrap, .about-grid { grid-template-columns: minmax(0,1fr); }
+  .work-list, .lab > .wrap, .about-grid { grid-template-columns: minmax(0,1fr); }
   .lab > .wrap, .about-grid { gap: 2rem; }
   .companion { padding-bottom: 1.5rem; }
-  .area a { grid-area: auto; justify-self: start; }
   .portrait-frame img { max-width: 8rem; }
   .services div { flex-wrap: wrap; }
   #work .section-title { text-wrap: pretty; }

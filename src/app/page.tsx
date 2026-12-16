@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Download, MapPin, PanelsTopLeft, Server, Workflow, Cloud } from 'lucide-react'
 import { education, employment, location, profile } from '../content/profile'
 import { homeSEO, pageMetadata, person } from '../content/seo'
-import { areas, capabilities, experiments, introduction, research, workExamples } from '../content/home'
+import { capabilities, experiments, introduction, research, workExamples } from '../content/home'
 import { Container, LinkButton, Section, SectionHeading, StatusIndicator } from '../components/ui'
+import { Toolkit } from '../features/home/Toolkit'
 import { HomeMotion } from '../features/home/HomeMotion'
 import { SystemExplorer } from '../features/home/SystemExplorer'
 import { ProjectList } from '../features/projects/ProjectList'
@@ -20,11 +21,11 @@ function Introduction() {
   return (
     <Container className="hero columns">
       <div className="identity">
-        <h1>
+        <h1 aria-label={`${profile.name} / ${profile.headline} ${introduction.headline.join('. ')}.`}>
           <span className="label">{profile.name} <b>/</b> {profile.headline}</span>
-          {introduction.headline.map(line => <span key={line}>{line}<i>.</i> </span>)}
+          {introduction.headline.map(line => <span className="line-mask" key={line}><span>{line}<i>.</i></span>{' '}</span>)}
         </h1>
-        <p>{introduction.summary}</p>
+        <p>{introduction.summary.map(group => <span className="word-mask" key={group}>{group} </span>)}</p>
         <div className="actions">
           <LinkButton href="#work">Explore my work <ArrowDown size={17} aria-hidden="true" /></LinkButton>
           {contact.social.filter(link => link.label === 'GitHub').map(link => (
@@ -85,19 +86,21 @@ function Experience() {
   return (
     <Section id="experience">
       <SectionHeading index={3}>Professional experience</SectionHeading>
-      {employment.map(job => (
-        <article data-reveal="position" className="position" key={job.role}>
-          <div>
-            <p className="label">{job.when}</p>
-            <h3>{job.role}</h3>
-            <p>{job.company} · {job.where}</p>
-            {job.step && <p className="support">{job.step}</p>}
-          </div>
-          {workExamples[job.state].map(([problem, solution]) => (
-            <div data-reveal="contribution" key={problem}><h4>{problem}</h4><p>{solution}</p></div>
-          ))}
-        </article>
-      ))}
+      <div className="career">
+        {employment.map(job => (
+          <article data-reveal="position" className="position" key={job.role}>
+            <div>
+              <p className="label">{job.when}</p>
+              <h3>{job.role}</h3>
+              <p>{job.company} · {job.where}</p>
+              {job.step && <p className="support">{job.step}</p>}
+            </div>
+            {workExamples[job.state].map(([problem, solution]) => (
+              <div data-reveal="contribution" key={problem}><h4>{problem}</h4><p>{solution}</p></div>
+            ))}
+          </article>
+        ))}
+      </div>
     </Section>
   )
 }
@@ -149,22 +152,11 @@ export default function Home() {
         </Section>
         <EngineeringLab />
         <Experience />
-        <Section id="toolkit" className="split-section">
-          <SectionHeading index={4}>Toolkit</SectionHeading>
-          <div>
-            {areas.map(({ group, items, example, href }) => (
-              <div data-reveal="area" key={group} className="area">
-                <h3>{group}</h3>
-                <p>{items.join(' · ')}</p>
-                <a className="text-link" href={href}>{example} <ArrowUpRight size={16} aria-hidden="true" /></a>
-              </div>
-            ))}
-          </div>
-        </Section>
+        <Toolkit />
         <About />
         <Section id="contact">
           <SectionHeading index={6}>Contact</SectionHeading>
-          <p data-reveal="closing">Let’s talk software<span>.</span></p>
+          <p data-reveal="closing" className="line-mask"><span>Let’s talk <em>software</em><i>.</i></span></p>
           <ContactEmail email={contact.email} />
           <div data-reveal="links" className="links">
             {contact.social.map(link => <a key={link.label} href={link.href}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}

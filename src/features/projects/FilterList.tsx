@@ -25,9 +25,30 @@ export function FilterList({ home, entries }: { home: boolean; entries: Entry[] 
   const selected = readFilter(search ?? '')
   const list = useRef<HTMLDivElement>(null)
   const initialized = useRef(false)
+  const previous = useRef<Map<Element, DOMRect> | null>(null)
   const matches = entries.filter(entry => selected.key === 'all' || entry.category === selected.label)
   const shown = home ? matches.slice(0, 6) : matches
   const url = listUrl(home, selected)
+
+  // FLIP only direct filter changes. History and explicit returns use stable document coordinates.
+  useLayoutEffect(() => {
+    const before = previous.current
+    previous.current = null
+    if (!before || !list.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    for (const item of list.current.children) {
+      const prior = before.get(item)
+      const box = item.getBoundingClientRect()
+      if (box.top > innerHeight || box.bottom < 0) continue
+      if (prior) {
+        const x = prior.left - box.left
+        const y = prior.top - box.top
+        if (x || y) item.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }],
+          { duration: 400, easing: 'cubic-bezier(.2,.7,.25,1)' })
+      } else {
+        item.animate([{ clipPath: 'inset(0 0 85% 0)' }, { clipPath: 'inset(0)' }], { duration: 400, easing: 'ease-out' })
+      }
+    }
+  }, [url])
 
   useLayoutEffect(() => {
     if (search === null || initialized.current || !list.current) return
@@ -67,6 +88,9 @@ export function FilterList({ home, entries }: { home: boolean; entries: Entry[] 
             <button key={filter.key} type="button" aria-pressed={filter.key === selected.key}
               onClick={() => {
                 if (filter.key === selected.key) return
+                if (list.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                  previous.current = new Map(Array.from(list.current.children, item => [item, item.getBoundingClientRect()]))
+                }
                 window.history.pushState(null, '', listUrl(home, filter))
                 window.dispatchEvent(new Event('categorychange'))
               }}>

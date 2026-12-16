@@ -5,7 +5,7 @@ export const homeOrder = [10, 1, 4, 11, 13, 12]
 
 export const introduction = {
   headline: ['Building software', 'Connecting systems'],
-  summary: 'I build full-stack applications, backend services and automated workflows — from the first request to production deployment.',
+  summary: ['I build full-stack applications,', 'backend services and automated workflows', '— from the first request', 'to production deployment.'],
 }
 
 export const capabilities = [
@@ -61,11 +61,11 @@ function skills(group: string) {
   return entry.items
 }
 const delivery: Technology[] = ['Docker', 'Vercel']
-export const areas: (CapabilityGroup & { example: string; href: string })[] = [
-  { group: 'Interface development', items: skills('Frontend'), example: 'Portal interfaces', href: '#experience' },
-  { group: 'Backend & APIs', items: skills('Backend'), example: 'CareBridge services', href: '/projects/carebridge#contribution' },
-  { group: 'Data & persistence', items: skills('Database'), example: 'Job Board search', href: '/projects/job-board#engineering' },
-  { group: 'Automation & integrations', items: skills('Automation & AI Integration'), example: 'Document processing', href: '#experience' },
-  { group: 'Infrastructure & delivery', items: delivery, example: 'Job Board delivery', href: '/projects/job-board#status' },
-  { group: 'Engineering tools', items: skills('Tools').filter(tool => !delivery.includes(tool)), example: 'Team integration', href: '/projects/cocosmart#contribution' },
+export const areas: (CapabilityGroup & { use: string; example: string; href: string })[] = [
+  { group: 'Interface development', items: skills('Frontend'), use: 'Connect responsive screens to application data and APIs.', example: 'Portal interfaces', href: '#experience' },
+  { group: 'Backend & APIs', items: skills('Backend'), use: 'Separate appointment booking from telemedicine and connect the services over REST.', example: 'CareBridge services', href: '/projects/carebridge#contribution' },
+  { group: 'Data & persistence', items: skills('Database'), use: 'Index job listings for full-text search and enforce one application per person per opening.', example: 'Job Board search', href: '/projects/job-board#engineering' },
+  { group: 'Automation & integrations', items: skills('Automation & AI Integration'), use: 'Extract structured fields from receipts and documents for data entry.', example: 'Document processing', href: '#experience' },
+  { group: 'Infrastructure & delivery', items: delivery, use: 'Package the API with Docker and automate deployments to Oracle Cloud Infrastructure.', example: 'Job Board delivery', href: '/projects/job-board#status' },
+  { group: 'Engineering tools', items: skills('Tools').filter(tool => !delivery.includes(tool)), use: 'Review pull requests, resolve merge conflicts and integrate work across modules.', example: 'Team integration', href: '/projects/cocosmart#contribution' },
 ]

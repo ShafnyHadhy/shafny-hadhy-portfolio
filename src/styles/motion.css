@@ -1,114 +1,296 @@
-/* Start from a readable frame. Nothing rests in a hidden state. */
-@keyframes arrive {
-  from { opacity: .48; translate: 0 var(--rise, 18px); }
+/* Content is laid out in its final position, including when scripting is unavailable. */
+.line-mask { display: block; overflow: clip; overflow-clip-margin: .085em; }
+.line-mask > span { display: block; }
+.line-mask i { display: inline-block; font-style: normal; transform-origin: bottom; }
+.word-mask { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#contact em { font-style: normal; position: relative; }
+#contact em::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 .03em .04em;
+  height: .048em;
+  background: var(--accent);
+  transform-origin: left;
 }
-@keyframes frame-in {
-  from { opacity: .55; scale: .965; translate: 0 20px; }
+.copy-feedback { min-height: 1.65em; color: var(--success); }
+.pulse-control {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  z-index: 1;
 }
+.pulse-control:is(:hover,:focus-visible) { color: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pulse-control { display: none; }
+}
+
+.explorer { isolation: isolate; }
+.explorer::before, .lab::before {
+  --grid: color-mix(in srgb, var(--interactive) 13%, transparent);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+}
+.lab { isolation: isolate; position: relative; }
+.lab::before { mask-image: linear-gradient(105deg, black, transparent 56%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .explorer:hover::before {
+    --grid: color-mix(in srgb, var(--accent) 28%, transparent);
+    mask-image: radial-gradient(circle 155px at var(--pointer-x, 50%) var(--pointer-y, 50%), black, transparent);
+  }
+}
+
+.preview { overflow: clip; border-radius: var(--control-radius); }
+.project-visual { min-width: 0; }
+.feature-index {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  padding-top: 1rem;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--border);
+  color: var(--muted);
+  font: 500 var(--label-size)/1.45 var(--font-geist-mono), monospace;
+}
+.feature-index::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--travel,1));
+}
+.feature-index li { transition: color 220ms; }
+.feature-index svg { margin-bottom: .5rem; transition: translate 220ms; }
+.flagship[data-phase="0"] li:first-child, .flagship[data-phase="1"] li:nth-child(2),
+.flagship[data-phase="2"] li:nth-child(3), .flagship[data-phase="3"] li:last-child { color: var(--accent-ink); }
+.feature-index li svg { stroke-width: 1.7; }
+@media (max-width: 33rem) {
+  .feature-index { grid-template-columns: 1fr 1fr; }
+  .feature-index li { display: flex; align-items: center; gap: .4rem; }
+  .feature-index svg { margin: 0; }
+}
+.career { position: relative; margin-top: 2.5rem; padding-left: clamp(1.4rem,3vw,3rem); }
+.career::before, .career::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  inset: .5rem auto 0 4px;
+  background: var(--border);
+  transform-origin: top;
+}
+.career::after { transform: scaleY(var(--travel,1)); background: var(--accent); }
+.position { position: relative; }
+.position::before {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  top: .4rem;
+  left: calc(-1 * clamp(1.4rem,3vw,3rem));
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--background);
+}
+.position + .position::before { top: 2.4rem; }
+.position:first-child::before, #experience:is([data-phase="2"],[data-phase="3"]) .position::before { background: var(--accent); }
+
+.capability-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.capability {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 240ms;
+  --pad: clamp(1.1rem,2vw,2rem);
+}
+.capability summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  padding: var(--pad);
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+.capability summary::-webkit-details-marker { display: none; }
+.capability summary:hover { text-decoration: none; }
+.capability summary::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--pad) -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 320ms var(--ease);
+}
+.capability:is(:hover, :focus-within, [open]) summary::after { scale: 1 1; }
+.capability .tool-name { font-size: clamp(1.1rem,1.5vw,1.4rem); font-weight: 600; letter-spacing: -.035em; margin-top: 1.25rem; }
+.tool-name, .tools { grid-column: 1/-1; }
+.tools { color: var(--muted); font-size: var(--support-size); margin-top: .4rem; min-height: 3.3em; }
+.tool-icon { color: var(--accent-ink); transition: transform 250ms var(--ease); }
+.expand { color: var(--muted); transition: rotate 220ms; }
+.capability[open] .expand { rotate: 45deg; }
+.capability[open] summary { color: var(--foreground); }
+.capability:is(:hover,:focus-within,[open]) { border-color: var(--accent-ink); }
+.capability:is(:hover,:focus-within,[open]) .tool-icon { transform: translateY(-3px) scale(1.12); }
+.application-note { padding: 0 var(--pad) var(--pad); font-size: var(--support-size); }
+.application-note p { padding-top: 1rem; border-top: 1px solid var(--border); }
+.application-note a { margin-top: .5rem; color: var(--accent-ink); }
+@media (max-width: 60rem) { .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 40rem) {
+  .capability-grid { grid-template-columns: minmax(0,1fr); }
+  .tools { min-height: auto; }
+  .capability .tool-name { margin-top: .6rem; }
+}
+
+@keyframes lift-line { from { translate: 0 104%; rotate: 2deg; } }
+@keyframes cut-title { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+@keyframes accent-stop {
+  0% { translate: -.3em -.55em; scale: .3; }
+  65% { translate: 0 .04em; scale: 1.18; }
+}
+@keyframes words { from { opacity: .22; filter: blur(3px); } }
+@keyframes counter { from { rotate: -12deg; translate: -.8em 0; opacity: .25; } }
+@keyframes iris { from { clip-path: inset(45% 50% 45% 50% round 8px); } to { clip-path: inset(0 round 8px); } }
+@keyframes shutter { from { clip-path: inset(0 0 95% 0); } to { clip-path: inset(0); } }
+@keyframes frame-in { from { clip-path: inset(0 0 0 80%); } to { clip-path: inset(0); } }
+@keyframes arrive { from { opacity: .48; translate: 0 var(--rise,18px); } }
 @keyframes draw-rule { from { scale: 0 1; } }
-@keyframes advance { from { scale: 1 0; } }
 @keyframes draw-wire { from { stroke-dashoffset: 1; } }
 @keyframes packet {
   0% { stroke-dashoffset: 0; opacity: 0; }
-  15%, 85% { opacity: 1; }
+  12%, 88% { opacity: 1; }
   100% { stroke-dashoffset: -.92; opacity: 0; }
 }
 @keyframes layer-in {
-  from { opacity: .42; translate: 0 18px; }
+  from { opacity: .35; translate: 0 28px; scale: .84; }
 }
-.position > div:first-child {
-  position: relative;
-  padding-left: 1.25rem;
-}
-.position > div:first-child::before, .position > div:first-child::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: .4rem;
-  height: calc(100% - .4rem);
-  width: 1px;
-  background: var(--interactive);
-  transform-origin: top;
-}
-.position > div:first-child::after {
-  width: 7px;
-  height: 7px;
-  left: -3px;
-  background: var(--accent);
-  border-radius: 50%;
-}
+@keyframes checkmark { from { stroke-dashoffset: 24; } }
+@keyframes fan { from { transform: translateX(-18px) rotate(-18deg); opacity: .4; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Independent translate and scale leave the hover transforms intact. */
-  .identity :is(h1 > span, p, .actions, .availability) {
-    animation: arrive 610ms var(--ease) var(--delay, 0ms) backwards;
-  }
-  .identity h1 span:nth-child(2) { --delay: 70ms; }
-  .identity h1 span:nth-child(3) { --delay: 140ms; }
-  .identity p { --delay: 210ms; }
-  .identity .actions { --delay: 280ms; }
-  .identity .availability { --delay: 350ms; --rise: 12px; }
+  .line-mask > span { transform-origin: left bottom; }
+  .identity .label { animation: cut-title 540ms var(--ease); }
+  .identity .line-mask > span { animation: lift-line 720ms var(--ease) var(--beat, 40ms) backwards; }
+  .identity .line-mask:last-child { --beat: 145ms; }
+  .identity .line-mask i { animation: accent-stop 440ms var(--ease) calc(440ms + var(--beat, 40ms)) backwards; }
+  .identity .word-mask { animation: words 490ms ease-out var(--beat, 270ms) backwards; }
+  .word-mask:nth-child(2) { --beat: 350ms; }
+  .word-mask:nth-child(3) { --beat: 430ms; }
+  .word-mask:nth-child(4) { --beat: 510ms; }
+  .identity .actions > * { animation: arrive 550ms var(--ease) 460ms backwards; }
+  .identity .actions > :last-child { animation-delay: 525ms; }
+  .identity .availability { --rise: 10px; animation: arrive 500ms var(--ease) 600ms backwards; }
 
-  .explorer[data-entered]:not([data-interacted]) {
-    animation: arrive 640ms var(--ease) 150ms backwards;
-    --rise: 12px;
-  }
   .explorer[data-entered]:not([data-interacted]) .slab {
-    animation: layer-in 600ms var(--ease) var(--delay, 200ms) backwards;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: layer-in 590ms var(--ease) var(--delay, 160ms) backwards;
   }
-  .slab:nth-last-child(3) { --delay: 280ms; }
-  .slab:nth-last-child(2) { --delay: 360ms; }
-  .slab:last-child { --delay: 440ms; }
+  .slab:nth-last-child(3) { --delay: 250ms; }
+  .slab:nth-last-child(2) { --delay: 340ms; }
+  .slab:last-child { --delay: 430ms; }
   .explorer[data-entered]:not([data-interacted]) .connection:has(.packet) path:first-child {
     stroke-dasharray: 1;
-    animation: draw-wire 660ms var(--ease) 400ms backwards;
+    animation: draw-wire 620ms var(--ease) 400ms backwards;
   }
-  .explorer[data-entered]:not([data-interacted]) .connection:first-of-type .packet {
-    animation: packet 370ms linear 980ms, packet 370ms linear 2090ms reverse;
+  .connection:nth-of-type(2) { --out: 450ms; --back: 900ms; }
+  .explorer[data-entered]:not([data-interacted]) .packet {
+    animation: packet 450ms linear calc(1000ms + var(--out, 0ms)),
+      packet 450ms linear calc(1000ms + var(--back, 1350ms)) reverse;
   }
-  .explorer[data-entered]:not([data-interacted]) .connection:nth-of-type(2) .packet {
-    animation: packet 370ms linear 1350ms, packet 370ms linear 1720ms reverse;
+  .drawing[data-pulsing] .connection .packet {
+    animation: packet 450ms linear var(--out, 0ms), packet 450ms linear var(--back, 1350ms) reverse;
   }
+  .explorer .packet { stroke-width: 6; stroke: var(--accent); }
   .connection path { transition: stroke 180ms; }
   .send-path + .packet { animation: packet 620ms ease-in-out; }
   .return-path + .packet { animation: packet 620ms ease-in-out reverse; }
   .slab .plate path, .slab .plate rect { transition: fill 200ms; }
-  .explorer[data-interacted] .inspector > div {
-    --rise: 6px;
-    animation: arrive 220ms var(--ease);
-  }
+  .explorer[data-interacted] .inspector > div { animation: shutter 300ms var(--ease); }
+  .layer-options button:focus-visible { background-color: var(--elevated); }
+  .layer-options button:active { scale: .96; }
 
-  .home-content [data-entered]:not(.explorer, .position) {
-    animation: arrive 550ms var(--ease) var(--delay, 0ms) backwards;
-  }
+  .home-content .section-title[data-entered] .line-mask > span { animation: lift-line 620ms var(--ease) 70ms backwards; }
+  .section-title[data-entered] .section-index { animation: counter 460ms var(--ease); }
   .home-content .section-title[data-entered] .section-index::after {
     transform-origin: left;
-    animation: draw-rule 540ms var(--ease);
+    animation: draw-rule 540ms var(--ease) backwards;
   }
-  .home-content [data-entered][data-reveal="image"] {
-    animation: frame-in 740ms var(--ease) var(--delay, 90ms) backwards;
+  .home-content [data-entered]:is([data-reveal="support"],[data-reveal="story"]) h3 span {
+    animation: cut-title 690ms var(--ease) var(--delay, 0ms) backwards;
   }
+  .project-story[data-entered] .label { animation: counter 520ms var(--ease); }
+  .project-story[data-entered] p:not(.label), .position [data-entered] p { animation: words 510ms ease-out 80ms backwards; }
+  .project-story[data-entered] p:nth-of-type(3) { animation-delay: 165ms; }
+  .project-story[data-entered] p:nth-of-type(4) { animation-delay: 250ms; }
+  .preview[data-entered] { animation: iris 850ms var(--ease) 75ms backwards; }
+  .companion .preview[data-entered] { animation: shutter 820ms var(--ease) 100ms backwards; }
+  .preview img { translate: 0 calc(12px - 24px * var(--travel, .5)); scale: calc(1.035 + .035 * var(--travel, .5)); }
+  .companion .preview img { translate: 0 calc(-9px + 18px * var(--travel, .5)); scale: 1.055; }
+  .project-visual:has([data-entered]) .feature-index li { animation: shutter 470ms var(--ease) var(--delay,200ms) backwards; }
+  .feature-index li:nth-child(2) { --delay: 280ms; }
+  .feature-index li:nth-child(3) { --delay: 360ms; }
+  .feature-index li:last-child { --delay: 440ms; }
+  .services[data-entered] div { animation: cut-title 660ms var(--ease); }
+  .services[data-entered] div:last-child { animation-delay: 170ms; animation-fill-mode: backwards; }
+  .services[data-entered] svg { animation: fan 500ms var(--ease); }
+
+  .position[data-entered] h3, .position [data-entered] h4 { animation: shutter 490ms var(--ease) var(--delay,0ms) backwards; }
+  .position [data-entered]:last-child p { animation-delay: 170ms; }
+  .position::before { transition: background-color 260ms, scale 280ms; }
+  #experience[data-phase="2"] .position:last-child::before { scale: 1.4; }
+  .capability[data-entered] .tool-icon { animation: fan 520ms var(--ease) var(--delay,0ms) backwards; }
+  .capability[data-entered] .tool-name { animation: cut-title 560ms var(--ease) var(--delay,0ms) backwards; }
+  .capability[data-entered] .tools { animation: words 460ms var(--delay,0ms) backwards; }
+  .capability:nth-child(3n+2) { --delay: 80ms; }
+  .capability:nth-child(3n) { --delay: 160ms; }
+  .capability[open] .application-note, .support-project details[open] .prose { animation: shutter 320ms var(--ease); }
+  .support-project summary svg { transition: transform var(--card-time); }
+  @supports (interpolate-size: allow-keywords) {
+    .support-project details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size 340ms var(--ease), content-visibility 340ms allow-discrete;
+    }
+    .support-project details[open]::details-content { block-size: auto; }
+  }
+  [data-entered]:is(.filter-bar, [data-reveal="capability"], [data-reveal="experiment"], [data-reveal="links"]),
+  .about-grid [data-entered]:not(.portrait-frame), .lab p[data-entered] { animation: arrive 540ms var(--ease) var(--delay,0ms) backwards; }
   .capabilities a:nth-child(2), .lab article:nth-child(2), .work-list > div:nth-child(3) .project-story,
-  .position > div:nth-child(2), .area:nth-child(even), .filter-bar, .about-grid h3,
-  #contact .actions { --delay: 80ms; }
+  .position > div:nth-child(2), .filter-bar, .about-grid h3, #contact .actions { --delay: 80ms; }
   .capabilities a:nth-child(3), .position > div:nth-child(3), .about-grid h3 + p,
   .lab p + p, #contact .links { --delay: 160ms; }
   .capabilities a:nth-child(4) { --delay: 240ms; }
-  .companion .preview { --delay: 160ms; }
-  .capabilities [data-entered] > svg, .area[data-entered] .text-link,
-  [data-reveal="links"][data-entered] > :nth-child(n+2) {
-    --rise: 9px;
-    animation: arrive 450ms var(--ease) calc(90ms + var(--delay, 0ms)) backwards;
-  }
-  .position[data-entered] > div:first-child {
-    animation: arrive 520ms var(--ease);
-  }
-  .position[data-entered] > div:first-child::before {
-    animation: advance 620ms var(--ease);
-  }
-  .support-project details[open] .prose {
-    --rise: 10px;
-    animation: arrive 290ms var(--ease);
-  }
-  .support-project summary svg { transition: transform var(--card-time); }
+  .capabilities [data-entered] > svg, .lab [data-entered] svg { animation: fan 540ms var(--ease) var(--delay,0ms) backwards; }
+  .portrait-frame[data-entered] { animation: frame-in 760ms var(--ease); }
+  [data-reveal="closing"][data-entered] > span { animation: lift-line 760ms var(--ease); }
+  [data-reveal="closing"][data-entered] i { animation: accent-stop 500ms var(--ease) 480ms backwards; }
+  [data-reveal="closing"][data-entered] em::after { animation: draw-rule 620ms var(--ease) 460ms backwards; }
+  .copy-feedback:not(:empty) { animation: cut-title 390ms var(--ease); }
+  #contact .lucide-check { stroke-dasharray: 24; animation: checkmark 380ms var(--ease); }
 }

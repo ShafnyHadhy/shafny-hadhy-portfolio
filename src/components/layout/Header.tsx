@@ -19,6 +19,21 @@ export function Header({ resume }: { resume: string }) {
   const menu = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const bar = menu.current
+    if (!bar) return
+    const move = () => {
+      const link = bar.querySelector<HTMLElement>('[aria-current]')
+      if (!link) return
+      bar.style.setProperty('--marker-x', link.offsetLeft + 'px')
+      bar.style.setProperty('--marker-width', String(link.offsetWidth))
+    }
+    move()
+    const resize = new ResizeObserver(move)
+    resize.observe(bar)
+    return () => resize.disconnect()
+  }, [active])
+
+  useEffect(() => {
     if (!open) return
     menu.current?.querySelector('a')?.focus({ preventScroll: true })
     const dismiss = (event: PointerEvent) => {

@@ -20,7 +20,7 @@ export function SectionHeading({ index, children }: { index: number; children: R
   return (
     <h2 className="section-title">
       <span aria-hidden="true" className="section-index">{String(index).padStart(2, '0')}</span>
-      {children}
+      <span className="line-mask"><span>{children}</span></span>
     </h2>
   )
 }

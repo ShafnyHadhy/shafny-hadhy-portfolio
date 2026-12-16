@@ -50,7 +50,7 @@
 .navigation { min-height: 5.25rem; font-size: .9375rem; font-weight: 500; }
 .wordmark { font-size: 1.85rem; line-height: 1.5; letter-spacing: -.075em; font-weight: 700; }
 .wordmark span { color: var(--accent); }
-.destinations { gap: clamp(1.25rem, 2.3vw, 2.25rem); }
+.destinations { position: relative; gap: clamp(1.25rem, 2.3vw, 2.25rem); }
 .destinations a, .text-link, .links a, .study-nav a, .action, .filters button, .project-card summary {
   display: inline-flex;
   align-items: center;
@@ -83,9 +83,9 @@
 .theme-toggle:hover, .menu-trigger:hover { background: var(--elevated); }
 .theme-toggle svg {
   position: absolute;
-  transition: opacity var(--theme-time), transform var(--theme-time) var(--ease);
+  transition: opacity var(--theme-time), transform 300ms var(--ease);
 }
-html:not(.dark) .light-icon, .dark .dark-icon { opacity: 0; transform: rotate(-40deg) scale(.65); }
+html:not(.dark) .light-icon, .dark .dark-icon { opacity: 0; transform: rotate(-95deg) scale(.35); }
 .menu-trigger { display: none; }
 .action {
   border-radius: var(--control-radius);
@@ -176,4 +176,51 @@ html:not(.dark) .light-icon, .dark .dark-icon { opacity: 0; transform: rotate(-4
     animation: section-marker var(--section-time) var(--ease);
   }
   @keyframes section-marker { from { transform: scaleX(.4); } }
+}
+
+@media (min-width: 60rem) {
+  .destinations::after {
+    position: absolute;
+    content: '';
+    left: 0;
+    bottom: 3px;
+    height: 2px;
+    width: 1px;
+    transform-origin: left;
+    transform: translateX(var(--marker-x, 0)) scaleX(var(--marker-width, 1));
+    opacity: 0;
+    background-color: var(--accent);
+    transition: opacity 180ms, transform 320ms var(--ease);
+    pointer-events: none;
+  }
+  .destinations:has([aria-current])::after { opacity: 1; }
+  .destinations a[aria-current]::after { display: none; }
+}
+.text-link { position: relative; }
+.text-link::after {
+  content: '';
+  height: 1px;
+  position: absolute;
+  inset: auto 0 .35rem;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease);
+}
+.text-link:is(:hover,:focus-visible) { text-decoration: none; color: var(--accent-ink); }
+.text-link:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .action svg { transition: translate 200ms var(--ease); }
+  .action:is(:hover,:focus-visible) .lucide-arrow-up-right { translate: 3px -3px; }
+  .action:is(:hover,:focus-visible) .lucide-arrow-down { translate: 0 4px; }
+  .text-link:is(:hover,:focus-visible) .lucide-arrow-up-right { transform: translate(3px,-3px); }
+  .filters button[aria-pressed=true] { animation: filter-in 260ms var(--ease); }
+  @keyframes filter-in { from { clip-path: inset(0 90% 0 0); } to { clip-path: inset(0); } }
+}
+@media (max-width: 59.999rem) and (prefers-reduced-motion: no-preference) {
+  .destinations[data-open=true] a { animation: menu-link 260ms var(--ease) var(--lag, 0ms) backwards; }
+  .destinations a:nth-child(2) { --lag: 50ms; }
+  .destinations a:nth-child(3) { --lag: 100ms; }
+  .destinations a:nth-child(4) { --lag: 150ms; }
+  @keyframes menu-link { from { opacity: .5; translate: -12px 0; } }
 }

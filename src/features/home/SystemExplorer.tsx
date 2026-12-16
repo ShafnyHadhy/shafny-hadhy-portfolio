@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Layers3, Play, Square } from 'lucide-react'
 import { layers, lifecycle } from '../../content/explorer'
+import { AmbientControl } from './AmbientControl'
 import { StackDrawing } from './StackDrawing'
 
 export function SystemExplorer() {
@@ -30,6 +31,12 @@ export function SystemExplorer() {
 
   return (
     <section className="explorer" aria-label="System Explorer" data-reveal="explorer"
+      onPointerMove={event => {
+        if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px')
+        event.currentTarget.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px')
+      }}
       onFocusCapture={stopIntro} onPointerDownCapture={stopIntro} onKeyDownCapture={stopIntro}>
       <div className="explorer-head">
         <h2><Layers3 size={18} aria-hidden="true" />System Explorer</h2>
@@ -44,6 +51,7 @@ export function SystemExplorer() {
       </div>
       <p className="sr-only" id="simulation-note">Conceptual search request. Technologies are examples from different projects. Deployment is separate.</p>
       <div className="drawing">
+        <AmbientControl running={running} />
         <StackDrawing selected={selected} previous={running ? lifecycle[Math.max(0, step - 1)].layer : undefined}
           onSelect={select} />
         <div role="group" aria-label="Engineering layers" className="layer-options" ref={controls}>
@@ -64,15 +72,15 @@ export function SystemExplorer() {
       </div>
       <div className="inspector" id="inspector" role="status" aria-atomic="true">
         <div key={step === null ? layer.name : step}>
-        {step === null ? <>
-          <p className="tool-line">{layer.tools.join(' · ')}</p>
-          <p>{layer.explanation}</p>
-          <a href={layer.href}>{layer.example} <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </> : <>
-          <p className="tool-line">Request simulation · {running ? `${step + 1}/5 · ${layer.name}` : 'Complete'}</p>
-          <p>{running ? lifecycle[step].description : 'Interface → API → Data → API → Interface'}</p>
-          <p className="trace-note">Concept only. Deployment runs separately.</p>
-        </>}
+          {step === null ? <>
+            <p className="tool-line">{layer.tools.join(' · ')}</p>
+            <p>{layer.explanation}</p>
+            <a href={layer.href}>{layer.example} <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </> : <>
+            <p className="tool-line">Request simulation · {running ? `${step + 1}/5 · ${layer.name}` : 'Complete'}</p>
+            <p>{running ? lifecycle[step].description : 'Interface → API → Data → API → Interface'}</p>
+            <p className="trace-note">Concept only. Deployment runs separately.</p>
+          </>}
         </div>
       </div>
       <noscript>

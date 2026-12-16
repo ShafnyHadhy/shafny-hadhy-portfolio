@@ -89,25 +89,27 @@ Use native fragment links for the main sections and respect the root smooth-scro
 
 ### Motion architecture
 
-[HomeMotion](../src/features/home/HomeMotion.tsx) observes server-rendered targets once. The [motion stylesheet](../src/styles/motion.css) assigns timing to named data attributes and child groups. Standard CSS is sufficient for translation, opacity, scale and SVG stroke tracing. This avoids per-item client wrappers and a continuous scroll handler. The installed Framer Motion package stays available for more complex choreography. No new runtime dependency is required.
+Sprint 04.2 keeps the section markup server-rendered. [HomeMotion](../src/features/home/HomeMotion.tsx) registers entrance observers and [bounded scroll effects](../src/features/home/ScrollEffects.ts). The [stylesheet](../src/styles/motion.css) owns masking, easing and SVG timing. The existing Framer Motion library was evaluated for layout projection, staggered variants and scroll values. These interactions use native masks, a local progress value and a short Web Animations transition on list changes, so the homepage does not import a second orchestration layer.
 
-A visitor can read and interact throughout the entrance. Never set resting content to invisible or use delayed mounting. Only animate a reveal on its first viewport intersection. Group section headings with a short rule motion, images with a slight scale change and experience with a growing vertical rule. Use the reduced-motion media query for all new animations. The observer skips registration under reduced motion and disconnects on a switch to reduced motion.
+- Mask one semantic text source. Move the inner line past a clipped outer edge. Keep the headline’s accessible name in sync with the typed source and use no duplicate heading or decorative split-text copy.
+- Reveal body targets once. Watch large project visuals separately at 18% intersection so the mask opens within the reading area. Other elements start when they enter. Keep final text and evidence in the HTML even without animation.
+- Register a passive scroll listener only while stories or Experience intersect. Measure visible rectangles together once per requested frame, then write local progress between zero and one. Use that value for image depth, the feature index and the experience rail. Scroll direction directly controls these effects. No pinned content or custom scrolling.
+- Animate the displacement of retained filter results from their previous rectangles. Mask new results. Preserve direct history restoration and avoid animating old scroll coordinates. Native supporting-project disclosures use intrinsic size transitions where supported. Toolkit disclosures retain native sizing and animate their interior.
+- Honor reduced motion in CSS and JS. Disconnect viewport effects, skip layout animations, avoid pointer tracking and remove ambient timers. The drawing and controls remain usable. Provide instant full request summaries.
 
-| Interaction | Duration |
-|---|---:|
-| Button feedback | 140ms |
-| Card border and disclosure icon | 200ms |
-| Manual theme change | 200ms |
-| Menu open and close | 240ms, 180ms opacity |
-| Navigation indicator | 250ms |
-| Identity to availability | 610ms per item, 70ms steps, 960ms total |
-| Explorer planes | 600ms per plane, 80ms steps, final plane settles at 1040ms |
-| Section entry and image | 550ms and 740ms |
-| Inspector change | 220ms |
-| Section target marker | 420ms |
-| Diagram frame | 400ms |
-
-Use CSS for these transitions. Reduced motion removes transitions and keyframes, including section marker movement. The content itself is visible without animation. Reserve Motion for future interactions that justify the runtime. Avoid scroll hijacking, cursor effects, parallax and perpetual animation.
+| Interaction | Timing |
+|---|---|
+| Headline line masks | 720ms, 105ms apart |
+| Supporting text | 490ms by phrase with 80ms stagger |
+| Punctuation and CTA | 440ms and 550ms |
+| Section title and index | 620ms and 460ms |
+| Project titles | 690ms horizontal wipe |
+| Job Board and CocoSmart masks | 850ms iris and 820ms shutter |
+| Filter movement | 400ms |
+| Supporting detail size | 340ms where supported |
+| Theme icon and navigation marker | 300ms and 320ms |
+| Mobile links | 260ms with 50ms stagger |
+| Closing headline and rule | 760ms and 620ms |
 
 ## Local review
 
@@ -119,13 +121,15 @@ Run `npm run test:e2e -- --config playwright.review.config.ts` with Chromium ins
 
 See [the blueprint](HOMEPAGE_BLUEPRINT.md) and [homepage styles](../src/styles/home.css). The portrait belongs only in About, capped at 192px. The hero uses a seven-column introduction and five-column technical drawing from 960px. The name and role open the h1. Set the two headline lines in Geist Sans with −0.055em tracking. The narrow layout uses viewport-relative type so both statements fit. At 640–959px place the inspector beside the drawing below the copy. Phones place the inspector beneath the drawing. Work, Lab, About and Contact occupy the main navigation. About also links to Toolkit and Experience.
 
-Use isometric planes with neutral strokes on the drafting grid. The active plane, connector and underlined label share the accent. Four native buttons provide touch, tab, arrow and activation controls. A request can be started or stopped manually. Animate a single connector for 500ms inside each 900ms step. Keep the deployment path dashed and separate. Under reduced motion present the complete trace immediately. A one-time illustrative pulse follows the two synchronous connectors out and back on entry. It never changes the selected layer, inspector text or manual playback state. Focus, pointer or keyboard interaction dismisses the introduction. The dashed infrastructure link carries no request indicator. There is no automatic replay.
+Use isometric planes with neutral strokes on the drafting grid. The active plane, connector and underlined label share the accent. Four native buttons provide touch, tab, arrow and activation controls. A request can be started or stopped manually. Animate a single connector for 500ms inside each 900ms step. Keep the deployment path dashed and separate. Under reduced motion present the complete trace immediately. A one-time illustrative pulse follows the two synchronous connectors out and back on entry. Occasional packets can follow after 6.5 seconds of inactivity. Pause them with the drawing control. Scheduling is disabled during manual simulation, below 30% drawing visibility, while the document is hidden and under reduced motion. It never changes the selected layer, inspector text or manual playback state. Focus, pointer or keyboard interaction dismisses the introduction. The dashed infrastructure link carries no request indicator. The manual simulation never automatically replays.
 
-Follow the opening with a row of capabilities and example links. Reserve the large surface for the first case study. Place the secondary studies on open ground and use horizontal rules for supporting disclosures. Give the planned Lab a full-width elevated ground. Preserve the existing section fragment entrance marker. Lift real project previews by 4px on hover-capable devices. Leave all text visible from first paint.
+Follow the opening with a row of capabilities and example links. Reserve the large surface for the first case study. Place the secondary studies on open ground and use horizontal rules for supporting disclosures. Give the planned Lab a full-width elevated ground. Preserve the existing section fragment entrance marker. Use six expandable capability panels with technical icons, technology references, practical context and evidence links. Keep the contact accent separate from the email copy status.
 
 After a production build run `npm run test:e2e -- --config playwright.home.config.ts` to refresh the ignored homepage review set in `review/sprint-04/` using port 3212. This command checks interaction before capture and verifies theme backgrounds. No production showcase route exists.
 
 Run `npm run test:e2e -- --config playwright.motion.config.ts` after a production build for the Sprint 04.1 recordings and screenshots in `review/sprint-04.1/`. The Playwright review server uses loopback port 3213. Run separately from the main suite, which clears its test output directory.
+
+Use `npm run test:e2e -- --config playwright.creative.config.ts` after a production build for the current Sprint 04.2 recordings, screenshots and local performance probes. Use the same loopback port separately from the previous motion review. See [the completion report](SPRINT_04_2.md) for measurements and the review inventory.
 
 ## Deferred design decisions
 
