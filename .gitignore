@@ -25,3 +25,9 @@ dist-ssr
 *.sw?
 # design checker output
 .taste-skill/
+
+.next/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/

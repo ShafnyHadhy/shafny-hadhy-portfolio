@@ -1,3 +1,5 @@
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTypescript from 'eslint-config-next/typescript'
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -5,7 +7,11 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.agents']),
+  globalIgnores(['dist', '.agents', '.next', 'next-env.d.ts', 'playwright-report', 'test-results']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [nextVitals, nextTypescript],
+  },
   {
     files: ['**/*.{js,jsx}'],
     extends: [
