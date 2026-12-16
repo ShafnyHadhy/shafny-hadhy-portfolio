@@ -2,10 +2,14 @@
 
 import { Monitor, Moon, Sun, ChevronDown } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+
+// A native select can change before React attaches the preference handler.
+const subscribe = () => () => {}
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false)
   const select = useRef<HTMLSelectElement>(null)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => {
@@ -21,7 +25,7 @@ export function ThemeToggle() {
       <Moon className="dark-icon" size={18} aria-hidden="true" />
       <Monitor className="system-icon" size={18} aria-hidden="true" />
       <ChevronDown size={13} aria-hidden="true" />
-      <select ref={select} aria-label="Color theme" defaultValue="system"
+      <select ref={select} aria-label="Color theme" defaultValue="system" disabled={!hydrated}
         onChange={event => {
           document.documentElement.dataset.switching = ''
           setTheme(event.target.value)

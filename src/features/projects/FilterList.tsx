@@ -76,7 +76,7 @@ export function FilterList({ home, entries }: { home: boolean; entries: Entry[] 
         </div>
         <p className="label" role="status">{shown.length} projects</p>
       </div>
-      <div className="project-grid" ref={list} onClickCapture={event => {
+      <div className={home ? "work-list" : "project-grid"} ref={list} onClickCapture={event => {
         const target = event.target
         if (!(target instanceof Element)) return
         const link = target.closest<HTMLAnchorElement>('a[data-study]')

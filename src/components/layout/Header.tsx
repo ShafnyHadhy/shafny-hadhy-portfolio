@@ -1,22 +1,20 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Container, LinkButton } from '../ui'
 import { ThemeToggle } from './ThemeToggle'
 
 const destinations = [
-  ['Work', '/#work'], ['Projects', '/projects'], ['About', '/#about'],
-  ['Toolkit', '/#toolkit'], ['Experience', '/#experience'], ['Contact', '/#contact'],
+  ['Work', '/#work'], ['Lab', '/#lab'], ['About', '/#about'],
+  ['Contact', '/#contact'],
 ]
 
 export function Header({ resume }: { resume: string }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
-  const path = usePathname()
 
   useEffect(() => {
     if (!open) return
@@ -56,7 +54,7 @@ export function Header({ resume }: { resume: string }) {
           </button>
           <div id="destinations" ref={menu} className="destinations" data-open={open}>
             {destinations.map(([title, href]) => (
-              <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}
+              <Link key={href} href={href}
                 onClick={() => setOpen(false)}>{title}</Link>
             ))}
           </div>

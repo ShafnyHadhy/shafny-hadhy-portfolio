@@ -1,17 +1,133 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, Download, MapPin } from 'lucide-react'
-import { currentRole, education, employment, location, profile, toolkit } from '../content/profile'
+import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Download, MapPin, PanelsTopLeft, Server, Workflow, Cloud } from 'lucide-react'
+import { education, employment, location, profile } from '../content/profile'
 import { homeSEO, pageMetadata, person } from '../content/seo'
-import { Container, LinkButton, Section, SectionHeading, StatusIndicator, TechnologyTag } from '../components/ui'
+import { areas, capabilities, experiments, introduction, research, workExamples } from '../content/home'
+import { Container, LinkButton, Section, SectionHeading, StatusIndicator } from '../components/ui'
+import { SystemExplorer } from '../features/home/SystemExplorer'
 import { ProjectList } from '../features/projects/ProjectList'
 import { ContactEmail } from '../features/ContactEmail'
 import { Showcase } from '../features/Showcase'
+import '../styles/home.css'
 
 export const metadata = pageMetadata('/', homeSEO)
+const { contact, availability, portrait } = profile
+
+function Introduction() {
+  return (
+    <Container className="hero columns">
+      <div className="identity">
+        <h1>
+          <span className="label">{profile.name} <b>/</b> {profile.headline}</span>
+          {introduction.headline.map(line => <span key={line}>{line}<i>.</i> </span>)}
+        </h1>
+        <p>{introduction.summary}</p>
+        <div className="actions">
+          <LinkButton href="#work">Explore my work <ArrowDown size={17} aria-hidden="true" /></LinkButton>
+          {contact.social.filter(link => link.label === 'GitHub').map(link => (
+            <a key={link.label} className="action variant-outline" href={link.href}>
+              {link.label} <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <div className="availability">
+          {availability.available && <StatusIndicator>Available for new opportunities</StatusIndicator>}
+          <span className="place"><MapPin size={14} aria-hidden="true" />{location}</span>
+        </div>
+      </div>
+      <SystemExplorer />
+    </Container>
+  )
+}
+
+function CapabilityStrip() {
+  const icons = [Server, PanelsTopLeft, Workflow, Cloud]
+  return (
+    <Container className="capabilities">
+      {capabilities.map(([title, example, href], i) => {
+        const Icon = icons[i]
+        return (
+          <a key={title} href={href}>
+            <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
+            <div><strong>{title}</strong><span>{example} <ArrowUpRight size={14} aria-hidden="true" /></span></div>
+          </a>
+        )
+      })}
+    </Container>
+  )
+}
+
+function EngineeringLab() {
+  return (
+    <Section id="lab" className="lab">
+      <div>
+        <SectionHeading index={2}>Engineering Lab</SectionHeading>
+        <p>What happens between sending a request and getting a response?</p>
+        <p className="support">Two interactive experiments are planned to explore that question.</p>
+      </div>
+      <div>
+        {experiments.map(([name, purpose]) => (
+          <article key={name}>
+            <h3><Braces aria-hidden="true" />{name}</h3>
+            <span className="label">Planned</span>
+            <p>{purpose}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Experience() {
+  return (
+    <Section id="experience">
+      <SectionHeading index={3}>Professional experience</SectionHeading>
+      {employment.map(job => (
+        <article className="position" key={job.role}>
+          <div>
+            <p className="label">{job.when}</p>
+            <h3>{job.role}</h3>
+            <p>{job.company} · {job.where}</p>
+            {job.step && <p className="support">{job.step}</p>}
+          </div>
+          {workExamples[job.state].map(([problem, solution]) => (
+            <div key={problem}><h4>{problem}</h4><p>{solution}</p></div>
+          ))}
+        </article>
+      ))}
+    </Section>
+  )
+}
+
+function About() {
+  return (
+    <Section id="about">
+      <SectionHeading index={5}>About me</SectionHeading>
+      <div className="about-grid">
+        <div className="portrait-frame">
+          <Image unoptimized src={portrait.src} alt={portrait.alt} width={240} height={240} />
+        </div>
+        <div className="prose">
+          <p>{profile.bio[0]}</p>
+          <h3>{education.degree}</h3>
+          <p className="support">{education.institution} · {education.when} · {education.grade}</p>
+          <nav aria-label="More sections" className="links">
+            <Link href="/#toolkit">Toolkit</Link>
+            <Link href="/#experience">Experience</Link>
+          </nav>
+        </div>
+        <div className="prose">
+          <h3>Final-year research <span className="label">Ongoing</span></h3>
+          <p>{research.topic}.</p>
+          <p className="support"><strong>My focus</strong> — {research.focus}.</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
 
 export default function Home() {
-  const { availability, contact, portrait } = profile
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{
@@ -19,79 +135,37 @@ export default function Home() {
       }} />
       {process.env.NODE_ENV === 'development' && <Showcase />}
       <div className="home-content">
-        <Container className="columns introduction">
-          <div className="identity">
-            {availability.available && <StatusIndicator>Available for new opportunities</StatusIndicator>}
-            <h1 className="display">{profile.name}<span aria-hidden="true" className="text-accent">.</span></h1>
-            <p className="role">{profile.headline}</p>
-            <p className="intro-text">I work as an {currentRole} with React, Next.js, Laravel, and Node.js.
-              I build frontend interfaces, backend APIs, and database-driven features for everyday workflows.</p>
-            <div className="actions">
-              <LinkButton href="#work">View work <ArrowDown size={17} aria-hidden="true" /></LinkButton>
-              <LinkButton variant="outline" href={contact.resume} prefetch={false} download>
-                <Download size={17} aria-hidden="true" />Resume (PDF)
-              </LinkButton>
-            </div>
-          </div>
-          <div className="portrait-area">
-            <div className="portrait-frame">
-              <Image unoptimized loading="eager" src={portrait.src} alt={portrait.alt} width={480} height={480} />
-              <span className="registration" aria-hidden="true" />
-            </div>
-            <p className="place"><MapPin size={15} aria-hidden="true" />{location}</p>
-          </div>
-        </Container>
+        <Introduction />
+        <CapabilityStrip />
         <Section id="work">
           <div className="section-bar">
-            <SectionHeading index={1}>Selected work</SectionHeading>
-            <Link className="text-link" href="/projects">All projects <ArrowRight size={18} aria-hidden="true" /></Link>
+            <SectionHeading index={1}>Selected engineering work</SectionHeading>
+            <Link className="text-link" href="/projects">Explore all projects <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
           <ProjectList home />
         </Section>
-        <Section id="about" className="split-section">
-          <SectionHeading index={2}>About</SectionHeading>
-          <div className="prose">{profile.bio.map(text => <p key={text}>{text}</p>)}</div>
-        </Section>
+        <EngineeringLab />
+        <Experience />
         <Section id="toolkit" className="split-section">
-          <SectionHeading index={3}>Toolkit</SectionHeading>
+          <SectionHeading index={4}>Toolkit</SectionHeading>
           <div>
-            {toolkit.map(({ group, items }) => (
-              <div key={group} className="tool-group">
+            {areas.map(({ group, items, example, href }) => (
+              <div key={group} className="area">
                 <h3>{group}</h3>
-                <div className="tags">{items.map(item => <TechnologyTag key={item}>{item}</TechnologyTag>)}</div>
+                <p>{items.join(' · ')}</p>
+                <a className="text-link" href={href}>{example} <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
             ))}
           </div>
         </Section>
-        <Section id="experience" className="split-section">
-          <SectionHeading index={4}>Experience</SectionHeading>
-          <div className="history">
-            {employment.map(job => (
-              <article key={job.role} className="prose">
-                <p className="label">{job.when}</p>
-                <h3>{job.role}</h3>
-                <p>{job.company} · {job.where}</p>
-                {job.step && <p className="support">{job.step}</p>}
-                <p>{job.summary}</p>
-                <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
-                <div className="tags">{job.tech.map(t => <TechnologyTag key={t}>{t}</TechnologyTag>)}</div>
-              </article>
-            ))}
-            <article className="prose">
-              <p className="label">{education.when}</p>
-              <h3>{education.degree}</h3>
-              <p>{education.institution} · {education.grade}</p>
-              <p>{education.summary}</p>
-            </article>
-          </div>
-        </Section>
-        <Section id="contact" className="split-section">
-          <SectionHeading index={5}>Contact</SectionHeading>
-          <div className="prose">
-            <p>Email is the best way to reach me.</p>
-            {availability.available && <p>Open to roles including {availability.roles.join(', ')}.</p>}
-            <ContactEmail email={contact.email} />
-            <a href={contact.resume} className="text-link" download>Download résumé <Download size={16} aria-hidden="true" /></a>
+        <About />
+        <Section id="contact">
+          <SectionHeading index={6}>Contact</SectionHeading>
+          <p>Let’s talk software<span>.</span></p>
+          <ContactEmail email={contact.email} />
+          <div className="links">
+            {contact.social.map(link => <a key={link.label} href={link.href}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
+            <a href={contact.resume} download>Resume (PDF) <Download size={16} aria-hidden="true" /></a>
           </div>
         </Section>
       </div>

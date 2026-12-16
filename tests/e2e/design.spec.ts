@@ -7,7 +7,7 @@ const themeControl = (page: Page) => page.getByRole('combobox', { name: 'Color t
 async function geometry(page: Page) {
   return page.evaluate(async () => {
     await document.fonts.ready
-    return Array.from(document.querySelectorAll('header, h1, .portrait-frame, .actions, section, footer'),
+    return Array.from(document.querySelectorAll('header, h1, .portrait-frame, .explorer, .actions, section, footer'),
       element => {
         const { x, y, width, height } = element.getBoundingClientRect()
         return [x, y, width, height]
@@ -91,7 +91,7 @@ for (const mode of ['light', 'dark'] as const) {
       if (path === '/projects') {
         await expect(page.getByRole('heading', { name: 'Project list' })).toHaveCount(1)
       }
-      for (const width of [320, 390, 768, 1024, 1440]) {
+      for (const width of [320, 390, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: 900 })
         const issues = await page.evaluate(() => {
           const problems: string[] = []
@@ -129,9 +129,11 @@ test.describe('without scripting', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } })
   test('mobile navigation and native project details stay available', async ({ page }) => {
     await page.goto('/')
-    const link = page.getByRole('navigation', { name: 'Main' }).getByText('Projects')
+    const link = page.getByRole('navigation', { name: 'Main' }).getByText('Work')
     await expect(link).toBeVisible()
     await link.click()
+    await expect(page.locator("#work")).toBeInViewport()
+    await page.getByRole("link", { name: "Explore all projects" }).click()
     await expect(page).toHaveURL('/projects')
     const project = page.locator('[data-project=atlas-workflow-automation]')
     await project.locator('summary').click()

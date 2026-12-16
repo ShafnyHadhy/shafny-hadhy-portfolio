@@ -4,6 +4,7 @@ const baseURL = 'http://127.0.0.1:3211'
 
 export default defineConfig({
   testDir: './tests/review',
+  testMatch: 'capture.spec.ts',
   use: { baseURL, browserName: 'chromium' },
   timeout: 120_000,
   webServer: {

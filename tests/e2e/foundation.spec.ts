@@ -108,11 +108,13 @@ test('normal motion, responsive reading and fresh navigation', async ({ page }) 
     await page.setViewportSize({ width, height: 800 })
     await checkLayout(page)
   }
-  await page.getByRole('link', { name: 'All projects' }).click()
+  await page.getByRole('link', { name: 'Explore all projects' }).click()
   await page.locator('[data-study=job-board]').click()
   await expect(page.locator('#status')).toContainText('Backend active according to the project owner')
   await expect(page.locator('#status')).toContainText('Oracle Cloud Infrastructure')
-  await page.getByRole('navigation', { name: 'Main' }).getByText('Projects').click()
+  await page.getByRole('navigation', { name: 'Main' }).getByText('Work').click()
+  await expect(page.locator('#work')).toBeInViewport()
+  await page.getByRole('link', { name: 'Explore all projects' }).click()
   await expect(page).toHaveURL('/projects')
   await expect(page.getByRole('heading', { name: 'All projects' })).toBeInViewport()
   await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true')
@@ -127,8 +129,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(page.locator('#about')).toBeInViewport()
       await checkImage(page, '/me-240.webp')
       await checkLayout(page)
-      for (const id of ['main', 'top', 'about', 'work', 'toolkit', 'experience', 'contact']) {
-        if (viewport.width < 960 && id !== 'main' && id !== 'top') {
+      for (const id of ['main', 'top', 'about', 'work', 'lab', 'toolkit', 'experience', 'contact']) {
+        if (viewport.width < 960 && !['main', 'top', 'toolkit', 'experience'].includes(id)) {
           await page.getByRole('button', { name: 'Open navigation' }).click()
         }
         const link = id === 'main' ? page.locator('a[href="#main"]') : page.locator(`nav a[href="/#${id}"]`)
@@ -137,7 +139,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         await expect(page).toHaveURL(new RegExp('#' + id + '$'))
         await expect(page.locator('#' + id)).toBeInViewport()
       }
-      await page.getByRole('link', { name: 'All projects' }).click()
+      await page.getByRole('link', { name: 'Explore all projects' }).click()
       await expect(page.locator('[data-project]')).toHaveCount(13)
       for (const [label, key, count] of [
         ['Automation & AI', 'automation', 2], ['Web App', 'web', 8], ['Mobile App', 'mobile', 3], ['All', '', 13],
@@ -193,7 +195,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(page).toHaveURL('/?category=web')
       await expect(page.getByRole('button', { name: 'Web App' })).toHaveAttribute('aria-pressed', 'true')
       await expect(link).toBeFocused()
-      expect(Math.abs(await page.evaluate(() => scrollY) - before)).toBeLessThanOrEqual(2)
+      const after = await page.evaluate(() => scrollY)
+      console.log({ home: viewport.width, before, after })
+      expect(Math.abs(after - before)).toBeLessThanOrEqual(2)
     })
 
     for (const action of ['explicit', 'Back']) {

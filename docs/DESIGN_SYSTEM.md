@@ -2,7 +2,7 @@
 
 Sprint 03 establishes the shared visual language for Shafny Hadhy’s portfolio. Engineering Studio and Systems Engineer describe the creative direction. The public headline is Software Engineer. Associate Software Engineer is the current employment title.
 
-Use the work itself as evidence. Show original screenshots and scoped contributions. Keep the interface calm, with warm neutral surfaces, crisp alignment, numbered sections, restrained registration marks on the portrait and a single orange accent. Avoid terminal decoration, skill percentages, constant movement and invented product imagery.
+Use the work itself as evidence. Show original screenshots and scoped contributions. Keep the interface calm, with warm neutral surfaces, crisp alignment, numbered sections, restrained registration marks around the System Explorer and a single orange accent. Avoid terminal decoration, skill percentages, constant movement and invented product imagery.
 
 ## Tokens and contrast
 
@@ -70,7 +70,7 @@ Heading tracking runs from −0.055em for display and page headings to −0.045e
 
 - Use `Container` for a centered 1280px maximum with gutters from 16 to 80px. Keep long-form content within 760px.
 - Use `Section` for homepage regions and `SectionHeading` for numbered h2 headings. Preserve fragment IDs and programmatic focus targets. The decorative index is hidden from assistive technology.
-- Use a four-column mobile grid. The introduction changes to twelve columns at 768px. Split content sections and study navigation move into desktop layouts at 960px. Cards flow in one column below 768px and two above it. Size sections by content.
+- Use a four-column mobile grid. The introduction changes to twelve columns at 960px. Split content sections and study navigation move into desktop layouts at 960px. Cards flow in one column below 768px and two above it. Size sections by content.
 - The base unit is 4px, with recurring spaces of 4, 8, 12, 16, 24, 32, 48, 64 and 96px. Section spacing scales from 56 to 96px. Use 8px control and 12px card radii.
 - Use `Button` for actions and `LinkButton` for navigation or downloads. Use native disabled buttons and visible keyboard focus. Keep standalone interactive targets at least 44px tall.
 - `Card`, `ProjectCard`, `TechnologyTag` and `StatusIndicator` organize project records without changing ownership or availability claims. Native details expose supporting information. The study sidebar stays in normal document order on narrow screens.
@@ -96,8 +96,18 @@ Use CSS for these transitions. Reduced motion removes transitions and keyframes,
 
 Run `npm run dev` and visit [the development showcase](http://localhost:3000/#design-system). Switch themes from the header. This fragment selects a development-only component. Production has no showcase page or sitemap entry.
 
-Run `npm run test:e2e -- --config playwright.review.config.ts` with Chromium installed to recreate the ignored screenshots in `review/sprint-03/`. The review server uses loopback port 3211. Production regression tests use port 3210 after a build.
+Run `npm run test:e2e -- --config playwright.review.config.ts` with Chromium installed to capture the current development showcase and route layouts under `review/sprint-03/` (this will overwrite the earlier review images). The review server uses loopback port 3211. Production regression tests use port 3210 after a build.
+
+## Homepage composition
+
+See [the blueprint](HOMEPAGE_BLUEPRINT.md) and [homepage styles](../src/styles/home.css). The portrait belongs only in About, capped at 192px. The hero uses a seven-column introduction and five-column technical drawing from 960px. The name and role open the h1. Set the two headline lines in Geist Sans with −0.055em tracking. The narrow layout uses viewport-relative type so both statements fit. At 640–959px place the inspector beside the drawing below the copy. Phones place the inspector beneath the drawing. Work, Lab, About and Contact occupy the main navigation. About also links to Toolkit and Experience.
+
+Use isometric planes with neutral strokes on the drafting grid. The active plane, connector and underlined label share the accent. Four native buttons provide touch, tab, arrow and activation controls. A request can be started or stopped manually. Animate a single connector for 500ms inside each 900ms step. Keep the deployment path dashed and separate. Under reduced motion present the complete trace immediately. There is no automatic replay.
+
+Follow the opening with a row of capabilities and example links. Reserve the large surface for the first case study. Place the secondary studies on open ground and use horizontal rules for supporting disclosures. Give the planned Lab a full-width elevated ground. Preserve the existing section fragment entrance marker. Lift real project previews by 4px on hover-capable devices. Leave all text visible from first paint.
+
+After a production build run `npm run test:e2e -- --config playwright.home.config.ts` to refresh the ignored homepage review set in `review/sprint-04/` using port 3212. This command checks interaction before capture and verifies theme backgrounds. No production showcase route exists.
 
 ## Deferred design decisions
 
-The profile introduction is a foundation example. Final hero composition, the interactive engineering map, flagship layouts, Lab links and later portfolio experiences remain separate roadmap work. Do not expose unfinished routes. The existing social card still says Full-Stack Developer. Replace it with an owner-reviewed Software Engineer asset during final branding.
+The project archive, detailed studies and future Lab experiments remain separate roadmap work. Do not expose unfinished routes. The existing social card still says Full-Stack Developer. Replace it with an owner-reviewed Software Engineer asset during final branding.
