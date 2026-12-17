@@ -25,3 +25,26 @@ dist-ssr
 *.sw?
 # design checker output
 .taste-skill/
+
+.next/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local visual review (never publish)
+/review/sprint-03/
+/review/sprint-04/
+/review/sprint-04.1/
+/review/sprint-04.2/
+/review/sprint-05/
+/review/sprint-06/
+/review/sprint-06.1/
+
+/review/sprint-07/
+/.vercel/
+.env*
+!.env.example
+/review/sprint-08/
+/review/rc2/
+/review/rc2.2/
