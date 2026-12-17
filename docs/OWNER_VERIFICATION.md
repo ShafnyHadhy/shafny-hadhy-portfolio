@@ -55,3 +55,9 @@ The owner approves the public experience, education, research and project contri
 ## RC2.2 acceptance
 
 The owner approved the RC2.1 fixes and one portfolio-v2 preview push only. Existing résumé and attribution approvals stand. Keep [owner checks](RELEASE_CHECKLIST.md) open until performed. No production approval.
+
+## RC3 hosted preview acceptance
+
+- [x] Owner confirmed all 12 of 12 hosted-preview acceptance checks passed on RC2.2 (39f8b72). This supersedes the earlier pending acceptance status. The confirmation covers the set collectively. No individual test log or device list was supplied.
+
+[Automated results and pending evidence](RC3.md) are recorded separately. Physical hardware, screen-reader output, manual contrast and hosted Lighthouse measurements remain unverified. Production authorization remains separate.

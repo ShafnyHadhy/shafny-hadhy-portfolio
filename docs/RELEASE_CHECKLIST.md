@@ -45,3 +45,12 @@ Use the protected preview while signed in. Record results per device. All physic
 - [ ] Sign in to the existing Vercel project. Match Preview, branch and SHA in [RC2.2](RC2_2.md). Check Next.js detection, Ready status, Standard Protection, alias access and rollback eligibility of production deployment J4yxdpTGbVKaKARXUECZXo6tPmD7.
 - [ ] Follow the [hosted runbook](RELEASE_CANDIDATE.md#protected-preview-runbook) at 1440 and 390 px in both themes. Verify fonts on cold load, headings during rotation, mobile navigation, theme persistence, Explorer, archive count 13, three studies, API and cache simulations, PDF open/download, email and external links. Inspect console, network, social metadata and preview noindex.
 - [ ] Complete the physical and assistive checks above. Repeat the three-run Lighthouse comparison inside an authorized session, excluding login responses. Record results before any production decision.
+
+## RC3 decision record
+
+- [x] All 12 hosted checks accepted by the owner as a group.
+- [x] Remote refs, CI success, preview SHA, résumé, production fingerprint and successful production deployment record rechecked.
+- [ ] Record physical-device, screen-reader, contrast and zoom evidence using the short test pass above. Verify any remaining PDF social redirects.
+- [ ] Collect [hosted medians](RC3.md#hosted-lighthouse-worksheet) and review observed usability.
+- [ ] Confirm live rollback eligibility, aliases, retention, integration tree and passing pre-merge checks. Obtain explicit production authorization before updating remote main. That update triggers production deployment.
+- [ ] Follow the [future release and rollback procedure](RC3.md) only after authorization.

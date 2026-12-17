@@ -23,3 +23,13 @@ Repeat three cold runs per device and route as in [Sprint 08](SPRINT_08.md). Rec
 ## Local validation before push
 
 Passed npm run lint, npm run typecheck, npm test (20), npm run build (12 static outputs), npm run test:e2e (53 Chromium tests), npm audit and npm audit --omit=dev (zero known vulnerabilities), and Git whitespace checks. Tests cover the approved homepage and Explorer, 13 projects, three studies, both simulations, metadata, responsive navigation, restoration and exact résumé downloads at 390 and 1440 px. SHA-256 matches RC1. Local Chromium axe across eight routes and a missing page in both themes reported zero violations in 18 scans. Contrast needs manual review. No unresolved internal links. Evidence under review/rc2/ is excluded. Hosted results are pending at checkpoint time.
+
+## Post-push findings — local addendum only
+
+**Blocked pending release-critical corrections.** Only portfolio-v2 was pushed, at 40390b87a9f94f800addb2319ddab7e4f35ff316. GitHub deployment 8640538965 recorded Preview, production_environment false, 2026-12-17T17:44:36Z. Vercel [deployment dpl_Bq3UeakdDYKZBCAVuY4D6HXDBnhr](https://vercel.com/shafny-hadhys-projects/shafny-hadhy/Bq3UeakdDYKZBCAVuY4D6HXDBnhr) failed. The local Vercel session was rejected. Open the deployment while signed in, check source SHA, creation time and Build Logs, and report the first failing step and error with secrets removed. Confirm the separate Ready production deployment ID. Do not retry or change settings.
+
+The [failed preview URL](https://shafny-hadhy-4hab5aum3-shafny-hadhys-projects.vercel.app) and /resume.pdf each redirected anonymous Chromium to Vercel Login with HTTP 302. This tests the gate only. Branch aliases and dashboard exceptions could not be rechecked. Hosted functionality, device checks and Lighthouse remain blocked. No hosted comparison or performance conclusion.
+
+[GitHub CI](https://github.com/ShafnyHadhy/shafny-hadhy-portfolio/actions/runs/50117357737/job/154530034856) passed install, lint, types, units and build. Chromium passed 50 and failed 3. Font loading reported NetworkError at candidate.spec.ts line 53. Both themes flagged the homepage h1 at 390 px at design.spec.ts line 121. Investigate Linux font decoding and delivery and heading bounds under separately authorized corrections. No common cause with Vercel established.
+
+Remote main still matched the recorded SHA. Public www returned 200 with identical homepage SHA-256 99cc6f53b7e2c2363e9c34bf67bb0a0c5c9118148db303d48b99e352a44f955b before and after. No production deployment, promotion, domain reassignment, settings edits or retry performed. Ignored evidence includes anonymous.json, ci.json, links.json and axe.json.
