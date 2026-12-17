@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Container, LinkButton } from '../ui'
@@ -13,6 +14,7 @@ const destinations = [
 ]
 
 export function Header({ resume }: { resume: string }) {
+  const home = usePathname() === '/'
   const { active, scrolled, inLab } = useNavigation()
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -62,7 +64,12 @@ export function Header({ resume }: { resume: string }) {
         }} onBlur={event => {
           if (!menu.current?.contains(event.relatedTarget) && event.relatedTarget !== trigger.current) setOpen(false)
         }}>
-          <Link className="wordmark" href="/#top" aria-label="Shafny Hadhy home">
+          <Link className="wordmark" href="/#top" aria-label="Shafny Hadhy home"
+            onClick={event => {
+              if (!home || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+              // End an in-flight section scroll before the router handles the top fragment.
+              window.scrollTo({ top: 0, behavior: 'instant' })
+            }}>
             shafny<span>.</span>
           </Link>
           <button ref={trigger} type="button" className="menu-trigger" aria-expanded={open}

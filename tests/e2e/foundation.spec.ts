@@ -23,7 +23,7 @@ test('404 responses and keyboard recovery', async ({ page }) => {
 })
 
 test('public files and generated crawler endpoints', async ({ request }) => {
-  for (const file of ['me-240.webp', 'me2.png', 'resume.pdf', 's-logo.svg', 'social-preview.jpg',
+  for (const file of ['me-240.webp', 'me2.png', 'resume.pdf', 's-logo.svg', 'social-preview.jpg', 'studio-share.png', 'apple-touch-icon.png',
     'work/cocosmart.webp', 'work/job-board.png', 'work/revolve.webp']) {
     const response = await request.get('/' + file)
     expect(response.status(), file).toBe(200)
@@ -54,7 +54,7 @@ test.describe('HTML without JavaScript', () => {
       for (const [key, value] of Object.entries({
         description: seo.description, robots: 'index, follow',
         'og:title': seo.title, 'og:description': seo.description, 'og:url': canonical,
-        'og:image': origin + '/social-preview.jpg', 'twitter:image': origin + '/social-preview.jpg',
+        'og:image': origin + '/studio-share.png', 'twitter:image': origin + '/studio-share.png',
         'twitter:card': 'summary_large_image', 'twitter:description': seo.description, 'twitter:title': seo.title,
       })) {
         const attr = key.startsWith('og:') ? 'property' : 'name'
@@ -112,7 +112,13 @@ test('normal motion, responsive reading and fresh navigation', async ({ page }) 
   await expect(page.locator('[data-project]')).toHaveCount(6)
   for (const width of [320, 768, 1024]) {
     await page.setViewportSize({ width, height: 800 })
-    await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
+    // Resizing can queue an intersection reveal after the first idle frame.
+    // Require two consecutive idle paints before checking the layout again.
+    await expect.poll(() => page.evaluate(async () => {
+      const frame = () => new Promise<number>(resolve =>
+        requestAnimationFrame(() => resolve(document.getAnimations().length)))
+      return [await frame(), await frame()]
+    })).toEqual([0, 0])
     await checkLayout(page)
   }
   await page.getByRole('link', { name: 'Explore all projects' }).click()

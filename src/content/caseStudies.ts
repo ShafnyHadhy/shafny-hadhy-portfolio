@@ -133,10 +133,10 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "job-board",
     projectId: 10,
-    title: "Jobboard SaaS Platform",
+    title: "Job Board SaaS Platform",
     summary: "A REST API and React frontend for a job board, where employers publish jobs and job seekers apply.",
     meta: {
-      title: `Jobboard SaaS Platform Case Study | ${profile.name}`,
+      title: `Job Board SaaS Platform Case Study | ${profile.name}`,
       description: `A Node.js and Express job board API with PostgreSQL full-text search, Prisma, Redis caching, rate limiting and Docker, built by ${profile.name}.`
     },
     sections: [

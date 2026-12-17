@@ -14,7 +14,7 @@ import '../styles/pages.css'
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   authors: [{ name: profile.name }],
-  icons: { icon: '/s-logo.svg' },
+  icons: { icon: '/s-logo.svg', apple: '/apple-touch-icon.png' },
   keywords: [profile.name, currentRole, profile.headline, 'Full-Stack Developer', 'React Developer',
     'Laravel Developer', 'Node.js Developer', 'Software Engineer Sri Lanka', 'Software Engineering Portfolio', 'SLIIT'],
 }

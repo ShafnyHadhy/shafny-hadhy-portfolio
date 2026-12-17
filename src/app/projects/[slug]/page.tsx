@@ -5,7 +5,7 @@ import { Container, SectionHeading } from '../../../components/ui'
 import { notFound } from 'next/navigation'
 import { caseStudies } from '../../../content/caseStudies'
 import { projects } from '../../../content/projects'
-import { pageMetadata, studyPath } from '../../../content/seo'
+import { origin, pageMetadata, studyPath } from '../../../content/seo'
 import { DeploymentNote, ProjectLinks, Shot } from '../../../features/projects/ProjectMedia'
 import { ReturnLink } from '../../../features/projects/ReturnLink'
 
@@ -33,6 +33,16 @@ export default async function Study({ params }: Props) {
   return (
     <Container className={'study ' + study.slug}>
       <article>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'TechArticle',
+            headline: study.title,
+            description: study.summary,
+            url: origin + studyPath(study.slug),
+            about: { '@type': 'SoftwareApplication', name: project.title },
+          }).replace(/</g, '\\u003c'),
+        }} />
         <ReturnLink />
         <header className="study-lead">
           <div className="page-intro">

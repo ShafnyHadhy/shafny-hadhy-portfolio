@@ -6,11 +6,11 @@ import { currentRole, location, profile, toolkit } from './profile'
 
 export const origin = 'https://www.shafnyhadhy.me'
 export const preview = {
-  url: '/social-preview.jpg',
-  type: 'image/jpeg',
+  url: '/studio-share.png',
+  type: 'image/png',
   width: 1200,
   height: 630,
-  alt: `${profile.name} portfolio`,
+  alt: `${profile.name} — ${profile.headline}. Building software. Connecting systems.`,
 }
 export const homeSEO: SEO = {
   title: `${profile.name} | ${profile.headline}`,
@@ -28,7 +28,7 @@ export function pageMetadata(path: string, seo: SEO): Metadata {
   return {
     ...seo,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       ...seo, url, type: 'website', locale: 'en_US', siteName: profile.name, images: [preview],
     },

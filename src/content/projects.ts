@@ -122,7 +122,7 @@ export const projects: Project[] = [
   {
     id: 10,
     slug: "job-board",
-    title: "Jobboard SaaS Platform",
+    title: "Job Board SaaS Platform",
     context: "Solo project",
     popupContext: "Solo project · Backend API",
     does: "Multi-role job board REST API with PostgreSQL full-text search, Redis caching, and Docker Compose.",
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     links: [
       {
         label: "Source code",
-        href: "https://github.com/ShafnyHadhy/health_care_appointment-microservices.git",
+        href: "https://github.com/ShafnyHadhy/health_care_appointment-microservices",
         kind: "github"
       }
     ],

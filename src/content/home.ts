@@ -19,7 +19,7 @@ export const highlights = {
   'job-board': {
     title: 'Job Board SaaS Platform', role: 'Solo development',
     summary: 'I built a REST API that lets employers publish openings and job seekers search and apply. JWT authentication and role checks keep their permissions separate.',
-    evidence: 'PostgreSQL full-text search finds relevant openings. Redis caches repeated searches and clears stale results after writes.',
+    evidence: 'PostgreSQL full-text search finds relevant openings. Redis caches repeat searches. Job updates trigger a scan to clear cached listings.',
     delivery: 'Docker packaging, CI/CD and automated deployments to Oracle Cloud Infrastructure (OCI).',
   },
   carebridge: {

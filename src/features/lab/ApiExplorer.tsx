@@ -26,7 +26,7 @@ function Inspector({result}:{result:Result}){
         <Button variant="outline" onClick={copy}><Copy size={15} aria-hidden/>Copy JSON</Button>
       </div>
       <span role="status">{feedback}</span>
-      <pre tabIndex={0} aria-label="Response JSON"><code>{result.json.split(/("(?:[^"\\]|\\.)*":?|true|false|\d+)/g)
+      <pre role="region" tabIndex={0} aria-label="Response JSON"><code>{result.json.split(/("(?:[^"\\]|\\.)*":?|true|false|\d+)/g)
         .map((part,i)=><span key={i} className={i%2===0?'':part.endsWith(':')?'property':'literal'}>{part}</span>)}</code></pre>
     </div>
   </>

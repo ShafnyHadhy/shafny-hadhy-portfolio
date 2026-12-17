@@ -112,7 +112,7 @@ function About() {
       <SectionHeading index={5}>About me</SectionHeading>
       <div className="about-grid">
         <div data-reveal="image" className="portrait-frame">
-          <Image unoptimized src={portrait.src} alt={portrait.alt} width={240} height={240} />
+          <Image overrideSrc={portrait.src} sizes="240px" src={portrait.src} alt={portrait.alt} width={240} height={240} />
         </div>
         <div className="prose">
           <p data-reveal>{profile.bio[0]}</p>

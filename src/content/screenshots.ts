@@ -3,7 +3,7 @@ import type { Screenshot } from './models'
 export const screenshots = {
   "job-board": {
     src: "/work/job-board.png",
-    alt: "Jobboard SaaS Platform browse jobs page with job title and location search, work-type filters, and opening cards",
+    alt: "Job Board SaaS Platform browse jobs page with job title and location search, work-type filters, and opening cards",
     caption: "Browse jobs",
     width: 1366,
     height: 768

@@ -40,3 +40,8 @@ test-results/
 /review/sprint-05/
 /review/sprint-06/
 /review/sprint-06.1/
+
+/review/sprint-07/
+/.vercel/
+.env*
+!.env.example

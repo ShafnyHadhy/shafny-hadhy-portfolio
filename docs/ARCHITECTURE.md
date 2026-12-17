@@ -1,7 +1,7 @@
 # Architecture
 
 ## Decisions
-Next.js App Router, strict TypeScript, Tailwind CSS, next-themes, selective Motion and Lucide, npm, Vitest, Playwright, GitHub Actions, Vercel. Select compatible versions and record them before installation. No database, auth or persistent backend for the portfolio. Use static rendering by default; optional sandbox route handlers only when justified. Do not use static export if server endpoints are needed.
+Next.js App Router, strict TypeScript, Tailwind CSS, next-themes, native motion primitives and Lucide, npm, Vitest, Playwright, GitHub Actions, Vercel. Select compatible versions and record them before installation. No database, auth or persistent backend for the portfolio. Use static rendering by default; optional sandbox route handlers only when justified. Do not use static export if server endpoints are needed.
 
 ## Proposed structure
 ```
@@ -28,7 +28,7 @@ Preserve /, /projects, /projects/cocosmart, /projects/job-board, /projects/careb
 Use shareable filter query parameters and a client restoration mechanism keyed by archive URL; test back navigation and explicit return links. Preserve focus and scroll behavior, accessible reduced-motion alternatives. Unit-test content integrity and pure logic; browser-test direct routes, filters (13/2/8/3), return restoration, mobile navigation, themes, metadata, 404 and keyboard paths. Verify actual rendered HTML contains meaningful content. CI should run npm ci, lint, typecheck, unit tests, build and browser tests; no production deployment in CI without approval.
 
 ## Baseline
-V5 build 33.01s; JS 154.95 KB gzip, CSS 8.72 KB gzip. These are build artifacts, not full network transfer. One inherited conditional Hook lint error. No Lighthouse baseline. Compare equivalent production route measurements rather than aggregate chunk sizes. Next.js compatibility is not yet validated.
+V5 build 33.01s; JS 154.95 KB gzip, CSS 8.72 KB gzip. These are build artifacts, not full network transfer. One inherited conditional Hook lint error. No Lighthouse baseline. Compare equivalent production route measurements rather than aggregate chunk sizes. See the sprint reports for subsequent Next.js validation.
 
 ## Engineering studies · Sprint 05
 

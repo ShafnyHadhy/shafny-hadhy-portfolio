@@ -53,7 +53,7 @@ export function CodePanel({ title, children }: { title: string; children: string
   return (
     <figure className="panel">
       <figcaption><CodeXml aria-hidden="true" size={18} />{title}</figcaption>
-      <pre tabIndex={0} aria-label={title}><code>{children}</code></pre>
+      <pre role="region" tabIndex={0} aria-label={title}><code>{children}</code></pre>
     </figure>
   )
 }
