@@ -46,3 +46,4 @@ test-results/
 .env*
 !.env.example
 /review/sprint-08/
+/review/rc2/

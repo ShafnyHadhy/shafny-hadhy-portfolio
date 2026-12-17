@@ -1,8 +1,12 @@
 # Portfolio V2 release checklist
 
-Follow [the candidate procedure](RELEASE_CANDIDATE.md). The supplied résumé requires an owner correction before publication. Verify its embedded XML as well as its visible pages. Check the final filename, inline opening and keyboard download against the owner-approved bytes.
+Follow [the candidate procedure](RELEASE_CANDIDATE.md). The owner chose the existing résumé. Record acceptance of the date discrepancy and separate sharing permissions in [owner verification](OWNER_VERIFICATION.md). Verify its embedded XML as well as its visible pages. Check the final filename, inline opening and keyboard download against the owner-approved bytes.
 
 ## Short owner test pass
+
+Use the protected preview while signed in. Record results per device. All physical checks remain open.
+
+- [ ] On Windows, Android Chrome and iOS Safari if available, check first load, both themes, readable text, overflow and menu. Run System Explorer, open toolkit items, filter and expand projects, try all three studies and diagrams. Run API success and errors, cache miss, hit and expiry. Test touch or keyboard, résumé download, contact links, LinkedIn and PDF social links.
 
 - [ ] Android Chrome on a real phone. Open the mobile menu, switch themes, rotate, return to the top during scrolling, follow a filtered project and use Back. Check PDF opening, filename and offline readability.
 - [ ] iOS Safari on a real phone. Check the sticky bar with browser chrome expanded and collapsed, tap targets, swipe Back, PDF viewer and Save to Files. Try both Lab workspaces and reduced motion.
@@ -10,16 +14,19 @@ Follow [the candidate procedure](RELEASE_CANDIDATE.md). The supplied résumé re
 - [ ] Desktop Firefox. Repeat the keyboard pass and text-only enlargement. Confirm no clipped controls, missing glyphs or broken archive history.
 - [ ] VoiceOver, TalkBack or NVDA where available. Check heading navigation, button names, disabled controls, API error announcements, JSON region, stale cache and expiry announcements. Confirm that results remain understandable without colour or motion.
 
+- [ ] In both themes, check reading contrast, input borders and keyboard focus against neighbouring colours. Use system high contrast if available. Enable reduced motion, reload and confirm that diagrams, errors and responses are still legible without animation.
+- [ ] Record device, OS, browser, assistive technology, result and reproduction steps. Automated browser runs in [RC1](RC1.md) leave these physical checks open.
+
 ## Approval and content
 
 - [ ] Complete [owner verification](OWNER_VERIFICATION.md). Resolve résumé privacy before any public preview. Record approval of public assets, links, employer disclosures and the new social card.
-- [ ] Record the approved commit, current production commit, known-good Vercel deployment URL, domain aliases, project settings and previous build settings. Confirm the real production branch with the owner. Leave `v5` alone.
+- [ ] Record the approved commit, current production commit, known-good Vercel deployment URL, domain aliases, project settings and previous build settings. Owner confirmed main as production. Verify the deployment ID before any future rollout. Leave `v5` alone.
 - [ ] Confirm a clean checkout with Node 22.22.0 and npm 10.9.4. Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install --with-deps chromium`, `npm run test:e2e`, `git diff --check`, `npm audit` and `npm audit --omit=dev`. Review any advisory before changing dependencies.
 - [ ] Require GitHub Actions checks for the exact candidate. The workflow validates pushes and pull requests. Check Vercel Git integration separately before any push. Verify which branches automatically publish.
 
 ## Preview and devices
 
-- [ ] Only with separate authorization, use an access-controlled Vercel preview. Select the existing project, repository root and Next.js preset. Use Node 22.x, npm ci, npm run build and the framework default output. Remove dashboard overrides for Vite, dist and SPA fallback rewrites. No app secrets, backend URLs or analytics configuration are required.
+- [ ] Only with separate authorization, use an access-controlled Vercel preview. Select the existing project, repository root and Next.js preset. Use Node 22.x, npm ci, npm run build and the framework default output. Flag Vite, dist or SPA overrides and obtain approval before changing any shared setting. No app secrets, backend URLs or analytics configuration are required.
 - [ ] Verify Vercel supplies VERCEL_ENV=preview at build time. Inspect the actual X-Robots-Tag response and page robots metadata for noindex. Keep canonical URLs on https://www.shafnyhadhy.me. Never rely on crawler instructions for confidentiality.
 - [ ] Check eight pages, an invalid project slug, direct fragments, filters, Back, Forward, explicit return, position and keyboard focus. Check PDF, social image, icons, robots, sitemap, project images, clipboard and external links. Compare visual captures and browser console with the candidate. Verify both experiments use only fictional local data.
 - [ ] Test real iOS Safari and Android Chrome in portrait and landscape, touch, browser chrome changes, Android Back and iOS swipe history. Include low-power and reduced-motion modes, both themes, system changes, sticky header offsets and repeated mobile wordmark activation from Contact.

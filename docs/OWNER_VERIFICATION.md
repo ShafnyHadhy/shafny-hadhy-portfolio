@@ -1,15 +1,53 @@
-# Owner verification before publication
+# RC2 owner verification
 
-## Required résumé decision
+Keep the existing résumé unchanged as requested. No replacement is pending. The choices below concern publication and accuracy.
 
-- [ ] Supply a corrected PDF. The local file supplied for Sprint 08 ends the IT Starter Pvt Ltd Associate Software Engineer position on 30 November 2026. You confirmed the role is ongoing. The site retains March 2026 to present. Verify the replacement and approve the exact file for public distribution before any preview.
-- [ ] Confirm public sharing of phone, personal email, home city and the embedded Europass XML record. No referee contact block was detected in the new two-page PDF. Consider an export without embedded data if preferred. Confirm LinkedIn and GitHub redirects work in a browser.
-- [ ] Clarify the hosting timeline in the next PDF if appropriate. Render was earlier and OCI is current. The site already describes current OCI delivery. Check that the earlier host is not mistaken for the current one.
+## Public profile
 
-## Copy and evidence
+| Field | Current public value |
+| --- | --- |
+| Name | Shafny Hadhy |
+| Headline | Software Engineer |
+| Employer | IT Starter Pvt Ltd |
+| Current role | Associate Software Engineer · 03/2026 — Present |
+| Previous role | Software Engineer Intern · 09/2025 — 02/2026 |
+| Education | BSc (Hons) in IT, Software Engineering · SLIIT · 2023 — Present · CGPA 3.6+ |
+| Academic status | Software Engineering undergraduate · Final-year research · Ongoing |
+| Research topic | An Uncertainty-Aware, Multilingual and Multimodal Civic Issue Reporting and Triage System for Local Authorities in Sri Lanka |
+| My focus | Evidence Reliability-Aware Civic Issue Prioritization Under Uncertainty |
+| Location | Colombo, Sri Lanka |
+| Availability | Available for new opportunities |
+| Email | shafnyhadhy@gmail.com |
+| LinkedIn | https://www.linkedin.com/in/shafnyhadhy |
+| GitHub | https://github.com/ShafnyHadhy |
 
-- [ ] Confirm the internship title order. The résumé uses “Intern Software Engineer” and the site uses “Software Engineer Intern”. Both describe September 2025 through February 2026 at IT Starter Pvt Ltd.
-- [ ] Confirm November 2023 SLIIT enrollment, ongoing degree, CGPA 3.6+, current availability, final-year status, civic reporting research and individual prioritization focus. The PDF omits several of these details. Omission is not evidence of a change.
-- [ ] Verify which professional examples can be shared. The PDF emphasizes administration and exam features. The site emphasizes document processing and integrations. No new employer examples were copied.
-- [ ] Check the 21 listed capabilities and any differences in emphasis. The PDF lists additional tools such as GitLab and Python. The site includes named AI services. Check the Job Board, Atlas, CareBridge and CocoSmart contribution summaries. Keep shared appointment work and teammate authentication attribution intact. Confirm other team and academic project contexts.
-- [ ] Complete the device checks and verify hosting access, deployment controls and mobile performance acceptance in [the release checklist](RELEASE_CHECKLIST.md).
+## Project attribution
+
+Current contribution fields from src/content/projects.ts. Team-only records have no individual attribution.
+
+| Project | Ownership and contribution |
+| --- | --- |
+| Atlas Workflow Automation | Solo · in development |
+| Solar Link Co-op | Team only |
+| Invoice Reader | Solo |
+| Job Board SaaS Platform | Solo |
+| CareBridge | Team · Developed the telemedicine service and implemented most of the appointment service. A teammate also contributed to its controller. The services communicate through REST APIs. |
+| FinFlow | Team only |
+| Revolve | Team · Developed repairer-facing workflows and screens. Implemented map-related functionality. Contributed to the MERN-stack application. |
+| CocoSmart | Team · Led the five-member team through coordination, pull request reviews, merge conflicts and integration. Aligned the system architecture and database schema across team modules. Set up the initial authentication. A teammate later wrote or extended most of the current implementation. Built backend validation connected to RESTful APIs. Developed marketplace features and the finance module. |
+| BillOut | Team · User account management, authentication, database operations and integration |
+| iBank | Team · User management and authentication, account management functionality, Java, JSP and MySQL implementation |
+| Taskify | Solo |
+| Mindly | Solo |
+| TrekkieMate | Solo |
+
+## RC2 decisions
+
+The owner approves the public experience, education, research and project contributions and explicitly permits distribution of the unchanged résumé including personal contacts, embedded Europass XML and the documented discrepancies. The current role continues. Render was earlier and OCI is current. Only a portfolio-v2 push for a protected preview is authorized.
+
+- [x] Keep the existing file. You confirmed ongoing employment and the earlier Render deployment followed by OCI. The site reflects both current facts.
+- [x] Acknowledge that the retained PDF ends the role on 30 November 2026 and mentions Render. Recruiters may interpret these as current. Confirm the internship wording (“Intern Software Engineer” in the PDF) and the public values above.
+- [x] Check availability, enrollment (November 2023 in PDF), CGPA, research status and focus directly. The résumé omits some of these details. Confirm employer permission for document processing and integration examples. The PDF emphasizes administration and exams and includes additional tools such as GitLab and Python. Review the 21 capabilities and team boundaries above.
+- [ ] Open LinkedIn manually and verify the résumé’s Europass social redirects. Confirm that email opens a draft to the address above.
+- [x] Decide separately whether the exact [RC1 file](RC1.md) may be shared with named preview reviewers and whether it may be publicly distributed, including through Git history. It includes phone, email, location and embedded Europass XML. No referee block was found. Record scope, date and digest before distribution.
+- [ ] Complete remaining [release checks](RELEASE_CHECKLIST.md). Public production release needs a separate decision.
