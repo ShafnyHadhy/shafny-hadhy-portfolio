@@ -13,7 +13,7 @@ export const projects: Project[] = [
     category: "Automation & AI",
     eyebrow: "In active development",
     problem: "Teams need repeatable business automations where each organization's workflows, documents, and execution records stay strictly scoped to its own workspace.",
-    solution: "Developing a multi-tenant web application in Laravel 13, Inertia.js, React, and PostgreSQL, starting with authentication and workspace boundaries before implementing the visual builder and execution engine.",
+    solution: "I’m building a workspace editor where teams can change a workflow draft without replacing the published version. Execution is still planned.",
     tech: ["Laravel", "React", "TypeScript", "Inertia.js", "PostgreSQL", "Docker"],
     implementation: "in-development",
     deployment: {
@@ -35,13 +35,14 @@ export const projects: Project[] = [
         items: [
           "Configured the Laravel 13, Inertia.js, and React (TypeScript) application backed by PostgreSQL in Docker Compose.",
           "Set up authentication along with two-factor authentication and passkey schema support.",
-          "Built workspace creation, active-workspace selection, and route-level access checks through workspace.access middleware."
+          "Built workspace creation, active-workspace selection, and route-level access checks through workspace.access middleware.",
+          "Connected a React Flow editor to Laravel through Inertia. The editor supports graph changes, saving drafts and publishing versions."
         ]
       },
       {
         heading: "Planned next",
         items: [
-          "Workflow definitions, a React Flow visual node editor, queued execution workers, execution history, and AI/OCR nodes."
+          "The initial execution design calls for a linear, synchronous run. Execution history, queued workers and AI/OCR nodes remain future work."
         ]
       }
     ]
@@ -139,6 +140,7 @@ export const projects: Project[] = [
       {
         label: "Open frontend",
         href: "https://jobboard-api-navy.vercel.app/",
+        frontendCheckedOn: "2026-12-16",
         kind: "site"
       },
       {
@@ -289,11 +291,17 @@ export const projects: Project[] = [
       {
         label: "Open frontend",
         href: "https://cocosmart.vercel.app/",
+        frontendCheckedOn: "2026-12-16",
         kind: "site"
       },
       {
         label: "Frontend source",
         href: "https://github.com/ShafnyHadhy/cocosmart-frontend",
+        kind: "github"
+      },
+      {
+        label: "Backend source",
+        href: "https://github.com/ShafnyHadhy/cocosmart-backend",
         kind: "github"
       }
     ],

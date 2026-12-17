@@ -82,7 +82,7 @@ export const caseStudies: CaseStudy[] = [
         id: "engineering",
         label: "Engineering decisions",
         text: [
-          "How the parts I worked on behave."
+          "The checkout crosses two modules. I had to keep the order total and the income calculation consistent while the team integrated its work."
         ],
         groups: [
           {
@@ -123,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
             items: [
               "Saving an order and reducing stock are separate writes, not one database transaction. The same applies to an expense and its finance record.",
               "The income entry for an order is a second request from the checkout page, so an order can be saved without it.",
-              "There are no automated tests."
+              "I would prioritize a checkout integration test that interrupts the second request, then verify that a retry cannot duplicate income."
             ]
           }
         ]
@@ -159,7 +159,7 @@ export const caseStudies: CaseStudy[] = [
         groups: [
           {
             heading: "Anyone",
-            text: "Browses open jobs page by page, reads their details and searches titles and descriptions. The API can also filter the listing by location and job type."
+            text: "Browses open jobs page by page, reads their details and searches titles and descriptions. Without a search term, the API also filters by location and job type."
           },
           {
             heading: "Employers",
@@ -194,18 +194,18 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             heading: "Data model",
-            items: ["The database itself enforces one application per user per job and one company per employer, so a repeat application returns 409.", "Job title, location, status and company each have an index."]
+            items: ["The database itself enforces one application per user per job and one company per employer, so a repeat application returns 409.", "Indexes on title, location, status and company give the database alternatives to scanning every listing for a filter. The planner decides when to use them."]
           },
           {
             heading: "Full-text search",
-            items: ["Parameterised SQL matches open jobs containing every search word, ranked with ts_rank and backed by a GIN index.", "The query returns ranked IDs; Prisma then loads the jobs with their companies, and the ranking order is restored."]
+            items: ["Parameterised SQL matches open jobs containing every search word, ranked with ts_rank and backed by a GIN index.", "The GIN index covers the same English text expression used in the query. SQL sorts matches by relevance before applying limit and offset. Prisma loads jobs and companies by ID, then the controller restores that order."]
           },
           {
             heading: "Caching",
             items: [
               "Redis keeps job list responses for five minutes, keyed by the full request URL.",
-              "Creating, updating or deleting a job clears every cached list, using a key scan.",
-              "If reading the cache fails, the request continues to the database."
+              "Job writes start a scan for cached listings. Deletion runs at the end of the scan, so invalidation can finish after the response.",
+              "A failed cache read passes through to the controller. A failed cache write is logged without preventing a response."
             ]
           },
           {
@@ -221,7 +221,7 @@ export const caseStudies: CaseStudy[] = [
             heading: "Running it",
             items: [
               "A multi-stage Dockerfile, and Docker Compose for the API, PostgreSQL 16 and Redis 7.",
-              "Database migrations run when the API starts.",
+              "The container starts the Node server. The repository supplies migrations, but the deployed migration procedure is unverified.",
               "Helmet sets security headers, and each request is logged as one JSON entry with its ID, status and duration."
             ]
           }
@@ -232,22 +232,22 @@ export const caseStudies: CaseStudy[] = [
         label: "Current status",
         facts: [
           ["Frontend", "Deployed on Vercel"],
-          ["Infrastructure", "The project owner confirms CI/CD and automated deployments on Oracle Cloud Infrastructure (OCI)."]
+          ["Infrastructure", "The owner confirms CI/CD and automated deployments on Oracle Cloud Infrastructure (OCI). The frontend and API health endpoint returned HTTP 200 on 16 December 2026."]
         ],
         groups: [
           {
             heading: "Known limitations",
             items: [
-              "There are no automated tests.",
-              "Search input is not cleaned of query operator characters, so some searches fail.",
+              "CI checks schema and syntax. I would add behavioral tests for duplicate submissions, permissions and search before extending the release pipeline.",
+              "Joining words with AND works for simple terms. PostgreSQL query punctuation can still cause a parse error, so I would use a plain-text parser for ordinary searches.",
               "Location and job type filters are ignored when a search term is given.",
-              "Deleting a job that already has applications fails.",
+              "The foreign key restricts deletion of jobs with applications. Closing the listing preserves those records.",
               "Company profile changes do not clear cached job lists, which can show old details for up to five minutes.",
-              "The notification model has no endpoints that use it."
+              "The health response confirms a running API process. Database and Redis readiness, rollback and release monitoring need separate checks."
             ]
           }
         ],
-        note: "The repository also has a design note on scaling, covering read replicas, a search service and background workers. None of that is implemented."
+        note: "The notification model has no dedicated route. Read replicas, a separate search service and background workers appear in scaling notes only."
       }
     ]
   },
@@ -314,15 +314,15 @@ export const caseStudies: CaseStudy[] = [
         groups: [
           {
             heading: "Service communication",
-            text: "The Express gateway proxies each API path to a separately configured service. The appointment service also uses REST requests to fetch doctor and patient details and to notify the notification service."
+            text: "The Express gateway proxies configured paths to services. For a booking, the appointment controller calls doctor and patient APIs and posts to notifications over HTTP. Those direct calls simplify coordination but introduce a dependency on upstream response times."
           },
           {
             heading: "Appointment records",
-            text: "Mongoose stores appointment records in MongoDB, including the patient, doctor, date, time slot, status, and payment state."
+            text: "Mongoose stores appointment records in MongoDB, including the patient, doctor, date, time slot, status, and payment state. Compose declares one MongoDB service. Separate models describe each service’s records without establishing physical database isolation."
           },
           {
             heading: "Jitsi sessions",
-            text: "Each session is stored against a unique appointment ID. The service generates a Jitsi URL with a random suffix and sets a two-hour expiry by default."
+            text: "Each session is stored against a unique appointment ID. The service generates a Jitsi URL with a random suffix and records an expiry two hours later. A unique appointment reference prevents duplicate sessions. Retrieval checks for a matching doctor, patient or administrator. The timestamp alone cannot end a Jitsi meeting."
           }
         ]
       },

@@ -1,3 +1,6 @@
+import { circuits } from '../../../content/engineering'
+import { Architecture, RequestFlow, Delivery, DataModel } from '../../../features/projects/Engineering'
+import '../../../styles/studies.css'
 import { Container, SectionHeading } from '../../../components/ui'
 import { notFound } from 'next/navigation'
 import { caseStudies } from '../../../content/caseStudies'
@@ -25,18 +28,26 @@ export async function generateMetadata({ params }: Props) {
 export default async function Study({ params }: Props) {
   const study = findStudy((await params).slug)
   const project = projects.find(item => item.id === study.projectId) ?? notFound()
+  const circuit = circuits[study.slug]
+  const flagship = study.slug === 'job-board'
   return (
-    <Container className="study">
+    <Container className={'study ' + study.slug}>
       <article>
-        <header className="page-intro">
-          <ReturnLink />
-          <h1>{study.title}</h1>
-          <p>{study.summary}</p>
-          <ProjectLinks project={project} source={study.source} />
+        <ReturnLink />
+        <header className="study-lead">
+          <div className="page-intro">
+            <div className="label">{project.contribution.kind === 'solo' ? 'Solo' : 'Team'} project / {circuit.focus}</div>
+            <h1>{study.title}</h1>
+            <p>{study.summary}</p>
+            <ProjectLinks project={project} source={study.source} />
+          </div>
+          <Architecture circuit={circuit} />
         </header>
         <div className="study-layout">
           <nav className="study-nav" aria-label="Case study">
+            <span className="label">In this study</span>
             {study.sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
+            {flagship && <a href="#delivery">Deployment pipeline</a>}
           </nav>
           <div className="study-copy">
             {study.sections.map((section, index) => (
@@ -57,8 +68,11 @@ export default async function Study({ params }: Props) {
                     {'text' in group ? <p>{group.text}</p> : (
                       <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
                     )}
+                    {flagship && group.heading === 'Data model' && <DataModel />}
                   </div>
                 ))}
+                {flagship && section.id === 'features' && <RequestFlow />}
+                {flagship && section.id === 'engineering' && <Delivery />}
                 {section.note && <p>{section.note}</p>}
                 {section.screenshots?.map(shot => (
                   <Shot key={shot.src} shot={shot} eager={section.id === 'overview'} />

@@ -134,3 +134,11 @@ Use `npm run test:e2e -- --config playwright.creative.config.ts` after a product
 ## Deferred design decisions
 
 The project archive, detailed studies and future Lab experiments remain separate roadmap work. Do not expose unfinished routes. The existing social card still says Full-Stack Developer. Replace it with an owner-reviewed Software Engineer asset during final branding.
+
+## Engineering documents · Sprint 05
+
+A split introduction pairs the project question and actions with a dotted schematic. Job Board follows the API layers, CareBridge branches into services and CocoSmart splits checkout into two writes. These are logical views. Service boundaries do not establish hosting boundaries. At narrow widths the diagram follows the introduction and the stage selector moves above its explanation.
+
+Use semantic ink and surface inversion for a selected node, a separate focus outline and a short path draw. The inspector reserves the tallest explanation in its grid cell. Use the existing reduced-motion reset. Keep the wide reading column, numbered headings and sticky index on desktop. In the archive an accent edge distinguishes the three studies. Ownership and implementation labels remain distinct from hosting status.
+
+The homepage introduction uses a 32em maximum paragraph measure so font substitution cannot change the width through the zero glyph.

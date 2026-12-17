@@ -29,3 +29,9 @@ Use shareable filter query parameters and a client restoration mechanism keyed b
 
 ## Baseline
 V5 build 33.01s; JS 154.95 KB gzip, CSS 8.72 KB gzip. These are build artifacts, not full network transfer. One inherited conditional Hook lint error. No Lighthouse baseline. Compare equivalent production route measurements rather than aggregate chunk sizes. Next.js compatibility is not yet validated.
+
+## Engineering studies · Sprint 05
+
+The three static project pages retain their canonical slugs, metadata and return behavior. The CaseStudy slug union keys the logical diagrams in src/content/engineering.ts. Each diagram defines stations on a three-column grid plus SVG connections. The HTML labels and paths share coordinates. The request and delivery sequences use typed name and explanation pairs.
+
+Engineering.tsx renders on the server. Native radio groups own selection, CSS exposes the associated inspector and the browser supplies arrow-key behavior. No project backend, GitHub calls, timers or client state are needed at render time. Only the existing return link and site shell require hydration. Keep audit links pinned when updating this content.

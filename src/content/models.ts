@@ -58,6 +58,7 @@ export type Deployment =
   | { state: 'owner-confirmed'; backend: 'active' }
   | { state: 'verified'; checkedOn: string }
 export type ProjectLink = {
+  frontendCheckedOn?: string
   kind: 'github' | 'site'
   href: `https://${string}`
   label: string
@@ -103,7 +104,7 @@ export interface StudySection {
 export interface CaseStudy {
   source?: ProjectLink
   projectId: number
-  slug: string
+  slug: 'job-board' | 'cocosmart' | 'carebridge'
   title: string
   summary: string
   meta: SEO

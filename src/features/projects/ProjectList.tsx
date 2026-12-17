@@ -14,7 +14,12 @@ export function ProjectCard({ project }: { project: Project }) {
   const Icon = project.category === 'Mobile App' ? Smartphone : project.category === 'Web App' ? Layers : Workflow
   return (
     <Card data-project={project.slug} className="project-card">
-      <div className="project-meta label"><Icon aria-hidden="true" size={18} />{project.category}</div>
+      <div className="project-meta label">
+        <Icon aria-hidden="true" size={18} />{project.category}
+        <span>{project.contribution.kind === 'solo' ? 'Solo' : 'Team'} · {{
+          implemented: 'Implemented', interface: 'Interface', 'in-development': 'In development',
+        }[project.implementation]}</span>
+      </div>
       <h3>{project.title}</h3>
       <p className="summary">{project.does}</p>
       <div className="tags">{project.tech.map(tech => <TechnologyTag key={tech}>{tech}</TechnologyTag>)}</div>

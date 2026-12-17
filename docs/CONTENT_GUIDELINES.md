@@ -14,3 +14,7 @@ Problem; project context and role; architecture; technical decisions and tradeof
 
 ## Lab
 API Explorer: verify real API contract and use safe sample data or a read-only sandbox. Never expose credentials or privileged endpoints. Caching Lab: deterministic browser simulation, explicitly labeled. CI/CD visualizer: later, based on verified workflow. Invoice extraction: synthetic documents and clear human confirmation. Civic triage: ongoing research, not a completed production system.
+
+## Evidence maintenance · Sprint 05
+
+Consult [the pinned project evidence](PROJECT_EVIDENCE_AUDIT.md) before revising a technical claim. Recheck implementation against source when a README or roadmap lags behind. Label the difference between a configured release step, a successful run, a responding HTTP endpoint and working application behavior. A frontendCheckedOn date applies only to the linked frontend. Retain owner attribution for team work unless authorship is independently established. Keep private server identifiers and credentials out of visualizations, examples and documentation.

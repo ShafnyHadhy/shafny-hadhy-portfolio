@@ -42,6 +42,7 @@
 .links a, .prose .text-link { text-decoration: underline; text-underline-offset: .3em; }
 .archive, .study { padding-bottom: var(--section-space); }
 .archive .page-intro { padding-bottom: 1rem; }
+.archive .page-intro > p { max-width: 44em; }
 .study-layout { border-top: 1px solid var(--border); }
 .study-nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-top: 1rem; }
 .study-nav a { text-decoration: underline; text-underline-offset: .3em; }
@@ -82,3 +83,18 @@
 .swatch { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; }
 .swatch i { border-radius: var(--control-radius); border: 1px solid var(--interactive); width: 2rem; height: 2rem; }
 .focus-example { outline: 3px solid var(--focus); outline-offset: 4px; }
+.project-meta { flex-wrap:wrap; }
+.project-meta span { margin-left:auto; font-size:.7rem; }
+.archive .project-card:has(.study-link) {
+  border-top:3px solid var(--accent);
+  background-image:radial-gradient(circle at 1px 1px,var(--border) 1px,transparent 1px);
+  background-size:10px 10px;
+  background-repeat:repeat-x;
+  background-position:0 4px;
+}
+.archive .project-card:has(.study-link) h3 { font-size:clamp(1.6rem,2.4vw,2.2rem); }
+.archive .study-link { font-weight:600; }
+.archive .project-card[data-project="atlas-workflow-automation"] .project-meta span { color:var(--warning); }
+@media(max-width:35rem) {
+  .project-meta span { margin-left:0; width:100%; }
+}
