@@ -65,7 +65,7 @@ test('one request traverses the stack and can be interrupted', async ({ page }) 
 
 test.describe('touch and reduced motion', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' })
-  test('tap through the explorer and navigate to the planned lab', async ({ page }) => {
+  test('tap through the explorer and navigate to the active lab', async ({ page }) => {
     await page.goto('/')
     for (const button of await page.locator('.layer-options button').all()) {
       expect(await button.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)
@@ -78,10 +78,13 @@ test.describe('touch and reduced motion', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
     await page.getByRole('button', { name: 'Open navigation' }).tap()
     await page.getByRole('link', { name: 'Lab', exact: true }).tap()
+    await expect(page).toHaveURL('/lab')
+    await expect(page.locator('.lab-story')).toHaveCount(2)
+    await page.goto('/#lab')
     await expect(page.locator('#lab')).toBeInViewport()
     await expect(page.locator('#lab h3')).toHaveText(['API Explorer', 'Redis Caching Simulator'])
-    await expect(page.locator('#lab article .label')).toHaveText(['Planned', 'Planned'])
-    await expect(page.locator('#lab a, #lab button')).toHaveCount(0)
+    await expect(page.locator('#lab article .label')).toHaveText(['Open', 'Open'])
+    await expect(page.locator('#lab a')).toHaveCount(3)
   })
 })
 

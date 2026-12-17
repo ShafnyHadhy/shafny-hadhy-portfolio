@@ -1,3 +1,4 @@
+import { labPages } from '../../src/content/lab'
 import { existsSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { caseStudies } from '../../src/content/caseStudies'
@@ -92,11 +93,11 @@ test('contact, education and professional facts agree', () => {
 
 test('metadata and crawlers cover only real page URLs', () => {
   expect(origin).toBe('https://www.shafnyhadhy.me')
-  expect(publicPaths).toEqual(['/', '/projects', '/projects/cocosmart', '/projects/job-board', '/projects/carebridge'])
+  expect(publicPaths).toEqual(['/', '/projects', '/projects/cocosmart', '/projects/job-board', '/projects/carebridge', '/lab', '/lab/api-explorer', '/lab/caching-simulator'])
   expect(sitemap().map(item => item.url)).toEqual(publicPaths.map(path => origin + path))
   expect(robots().sitemap).toBe(origin + '/sitemap.xml')
-  const records = [homeSEO, archiveSEO, ...caseStudies.map(s => s.meta)]
-  expect(new Set(records.map(record => record.title)).size).toBe(5)
+  const records = [homeSEO, archiveSEO, ...caseStudies.map(s => s.meta), ...labPages.map(p => p.meta)]
+  expect(new Set(records.map(record => record.title)).size).toBe(8)
   records.forEach((seo, index) => {
     expect(seo.title).toContain(profile.name)
     expect(seo.description.trim()).not.toBe('')

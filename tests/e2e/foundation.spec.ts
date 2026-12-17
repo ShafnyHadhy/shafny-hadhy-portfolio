@@ -1,3 +1,4 @@
+import { labPages } from '../../src/content/lab'
 import { expect, type Page } from '@playwright/test'
 import { test, missingPaths } from './fixture'
 import { readFile } from 'node:fs/promises'
@@ -41,7 +42,7 @@ test('public files and generated crawler endpoints', async ({ request }) => {
 test.describe('HTML without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
   test('content and metadata are present on every direct route', async ({ page }) => {
-    const records = [homeSEO, archiveSEO, ...caseStudies.map(s => s.meta)]
+    const records = [homeSEO, archiveSEO, ...caseStudies.map(s => s.meta), ...labPages.map(p => p.meta)]
     for (const [index, path] of publicPaths.entries()) {
       expect((await page.goto(path))?.status(), path).toBe(200)
       const seo = records[index]
@@ -76,6 +77,11 @@ test.describe('HTML without JavaScript', () => {
           await expect(main).toContainText(project.solution)
         }
       } else {
+        if (path.startsWith('/lab')) {
+          await expect(main.locator('h1')).toContainText(path === '/lab' ? 'Explore how' : labPages[index-2-caseStudies.length].name)
+          await expect(main).toContainText(/fictional/i)
+          continue
+        }
         const study = caseStudies[index - 2]
         await expect(main).toContainText(study.summary)
         for (const section of study.sections) {
@@ -131,7 +137,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await checkImage(page, '/me-240.webp')
       await checkLayout(page)
       for (const id of ['main', 'top', 'about', 'work', 'lab', 'toolkit', 'experience', 'contact']) {
-        if (viewport.width < 960 && !['main', 'top', 'toolkit', 'experience'].includes(id)) {
+        if (viewport.width < 960 && !['main', 'top', 'toolkit', 'experience', 'lab'].includes(id)) {
           await page.getByRole('button', { name: 'Open navigation' }).click()
         }
         const link = id === 'main' ? page.locator('a[href="#main"]') : page.locator(`nav a[href="/#${id}"]`)

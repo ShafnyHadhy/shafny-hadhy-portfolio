@@ -125,7 +125,7 @@ html:not(.dark) .light-icon, .dark .dark-icon { opacity: 0; transform: rotate(-9
 .diagram:hover { border-color: var(--accent); }
 @media (max-width: 59.999rem) {
   :root { --header-height: calc(4.5rem + 1px); }
-  .destinations a::after { width: 2.25rem; bottom: 5px; }
+  .destinations a::after { width: min(100%, 2.25rem); bottom: 5px; }
   .navigation { min-height: 4.5rem; gap: .5rem; flex-wrap: wrap; }
   .wordmark { font-size: 1.6rem; }
   .nav-tools { margin-left: auto; gap: .5rem; }

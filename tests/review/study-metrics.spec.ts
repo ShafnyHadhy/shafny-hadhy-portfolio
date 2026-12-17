@@ -1,7 +1,7 @@
 import { test } from '@playwright/test'
 import { gzipSync } from 'node:zlib'
 
-for (const [index,path] of ['/', '/', '/projects/job-board','/projects/carebridge','/projects/cocosmart','/projects'].entries()) {
+for (const [index,path] of ['/', '/', '/projects/job-board','/projects/carebridge','/projects/cocosmart','/projects','/lab','/lab/api-explorer','/lab/caching-simulator'].entries()) {
   test('measure '+path+' '+index, async ({page})=>{
     await page.setViewportSize({width:1440,height:900})
     const assets = new Map<string,Promise<number>>()

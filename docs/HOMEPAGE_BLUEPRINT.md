@@ -14,7 +14,7 @@ Sprint 03’s light and dark captures show the same centered portrait, name and 
 
 1. The four header destinations lead to Work, Lab, About and Contact. A compact strip connects backend, full-stack, automation and delivery to concrete examples.
 2. Lead Work with the solo Job Board API, real browse screenshot, search, caching, access controls and owner-confirmed delivery. Pair a contribution diagram for CareBridge with a real CocoSmart preview. CareBridge has no supplied screenshot. Show only the documented service responsibilities. Keep Atlas, Invoice Reader and Solar Link as compact disclosures. Keep the archive link, category URLs, focused returns and original featured IDs. Separate homepage ranking from source order.
-3. Introduce two planned Lab experiments without links to unfinished pages. Show work problems and contributions by role, then a six-area toolkit tied to projects. Keep About personal with a small portrait, education and ongoing research. Close with direct contact options and a résumé download.
+3. Keep #lab as the homepage overview with direct links to both experiments. The main Lab destination opens /lab. Show work problems and contributions by role, then a six-area toolkit tied to projects. Keep About personal with a small portrait, education and ongoing research. Close with direct contact options and a résumé download.
 4. Use profile, project, screenshot and case-study records under src/content. Use the owner’s supplied research titles verbatim and limit delivery claims to confirmed scope. No new employer assets, external data, live metrics or fictional product views.
 
 ## Interaction and access

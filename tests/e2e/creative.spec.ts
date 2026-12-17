@@ -12,8 +12,8 @@ test('single semantic headline, independent masks and navigation marker', async 
   await expect(page.locator('.identity .word-mask')).toHaveCount(4)
   const nav = page.locator('#destinations')
   for (const id of ['work', 'lab']) {
-    await nav.locator('[href="/#' + id + '"]').click()
-    await expect(nav.locator('[aria-current]')).toHaveAttribute('href', '/#' + id)
+    await page.locator('nav a[href="/#' + id + '"]').click()
+    await expect(nav.locator('[aria-current]')).toHaveAttribute('href', id === 'lab' ? '/lab' : '/#' + id)
     await expect.poll(() => nav.evaluate(el => {
       const marker = getComputedStyle(el, '::after')
       const link = el.querySelector<HTMLElement>('[aria-current]')

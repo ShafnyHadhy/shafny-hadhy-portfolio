@@ -34,11 +34,6 @@ export const highlights = {
   },
 }
 
-export const experiments = [
-  ['API Explorer', 'Follow a sample API request from its inputs to a structured response.'],
-  ['Redis Caching Simulator', 'Compare a cache hit with a miss and see when cached data expires.'],
-]
-
 export const research = {
   topic: 'An Uncertainty-Aware, Multilingual and Multimodal Civic Issue Reporting and Triage System for Local Authorities in Sri Lanka',
   focus: 'Evidence Reliability-Aware Civic Issue Prioritization Under Uncertainty',

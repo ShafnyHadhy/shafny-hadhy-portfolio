@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Download, MapPin, PanelsTopLeft, Server, Workflow, Cloud } from 'lucide-react'
 import { education, employment, location, profile } from '../content/profile'
 import { homeSEO, pageMetadata, person } from '../content/seo'
-import { capabilities, experiments, introduction, research, workExamples } from '../content/home'
+import { api, cache } from '../content/lab'
+import { capabilities, introduction, research, workExamples } from '../content/home'
 import { Container, LinkButton, Section, SectionHeading, StatusIndicator } from '../components/ui'
 import { Toolkit } from '../features/home/Toolkit'
 import { HomeMotion } from '../features/home/HomeMotion'
@@ -67,14 +68,14 @@ function EngineeringLab() {
       <div>
         <SectionHeading index={2}>Engineering Lab</SectionHeading>
         <p data-reveal>What happens between sending a request and getting a response?</p>
-        <p data-reveal className="support">Two interactive experiments are planned to explore that question.</p>
+        <p data-reveal className="support"><Link className="text-link" prefetch={false} href="/lab">Explore the Lab <ArrowRight size={16} aria-hidden /></Link></p>
       </div>
       <div>
-        {experiments.map(([name, purpose]) => (
+        {[api, cache].map(({name, path, meta}) => (
           <article key={name} data-reveal="experiment">
             <h3><Braces aria-hidden="true" />{name}</h3>
-            <span className="label">Planned</span>
-            <p>{purpose}</p>
+            <a className="label text-link" href={path} aria-label={'Open '+name}>Open <ArrowUpRight size={16} aria-hidden /></a>
+            <p>{meta.description}</p>
           </article>
         ))}
       </div>
@@ -118,6 +119,7 @@ function About() {
           <h3 data-reveal>{education.degree}</h3>
           <p data-reveal className="support">{education.institution} · {education.when} · {education.grade}</p>
           <nav aria-label="More sections" className="links">
+            <Link href="/#lab">Lab overview</Link>
             <Link href="/#toolkit">Toolkit</Link>
             <Link href="/#experience">Experience</Link>
           </nav>

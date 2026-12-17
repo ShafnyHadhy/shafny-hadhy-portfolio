@@ -11,10 +11,10 @@ for (const width of [390, 1440]) {
     await expect(current(page)).toHaveCount(0)
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth')
     for (const id of ['work', 'lab', 'about', 'contact']) {
-      if (width === 390) await page.getByRole('button', { name: 'Open navigation' }).click()
-      await page.locator('#destinations a[href="/#' + id + '"]').click()
+      if (width === 390 && id !== 'lab') await page.getByRole('button', { name: 'Open navigation' }).click()
+      await page.locator('nav a[href="/#' + id + '"]').click()
       await expect(page).toHaveURL('/#' + id)
-      await expect(current(page)).toHaveAttribute('href', '/#' + id)
+      await expect(current(page)).toHaveAttribute('href', id === 'lab' ? '/lab' : '/#' + id)
       await expect(page.locator('header')).toHaveAttribute('data-scrolled', 'true')
       await expect.poll(() => page.locator('#' + id + ' h2').evaluate(el => {
         const rect = el.getBoundingClientRect()
@@ -87,7 +87,7 @@ test('reduced motion skips entrances and scrolling transitions', async ({ page }
   await expect(page.locator('.theme-toggle')).toBeEnabled()
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
   for (const id of ['work', 'lab', 'about', 'contact']) {
-    await page.locator('#destinations a[href="/#' + id + '"]').click()
+    await page.locator('nav a[href="/#' + id + '"]').click()
     await expect(page.locator('#' + id + ' h2')).toBeInViewport()
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   }

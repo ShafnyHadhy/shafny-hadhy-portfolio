@@ -8,7 +8,7 @@ import { useNavigation } from './useNavigation'
 import { ThemeToggle } from './ThemeToggle'
 
 const destinations = [
-  ['Work', '/#work'], ['Lab', '/#lab'], ['About', '/#about'],
+  ['Work', '/#work'], ['Lab', '/lab'], ['About', '/#about'],
   ['Contact', '/#contact'],
 ]
 
@@ -71,7 +71,7 @@ export function Header({ resume }: { resume: string }) {
           </button>
           <div id="destinations" ref={menu} className="destinations" data-open={open}>
             {destinations.map(([title, href]) => (
-              <a key={href} href={href} aria-current={active === href.slice(2) ? 'location' : undefined}
+              <a key={href} href={href} aria-current={active === title.toLowerCase() ? 'location' : undefined}
                 onClick={() => setOpen(false)}>{title}</a>
             ))}
           </div>

@@ -123,7 +123,7 @@ See [the blueprint](HOMEPAGE_BLUEPRINT.md) and [homepage styles](../src/styles/h
 
 Use isometric planes with neutral strokes on the drafting grid. The active plane, connector and underlined label share the accent. Four native buttons provide touch, tab, arrow and activation controls. A request can be started or stopped manually. Animate a single connector for 500ms inside each 900ms step. Keep the deployment path dashed and separate. Under reduced motion present the complete trace immediately. A one-time illustrative pulse follows the two synchronous connectors out and back on entry. Occasional packets can follow after 6.5 seconds of inactivity. Pause them with the drawing control. Scheduling is disabled during manual simulation, below 30% drawing visibility, while the document is hidden and under reduced motion. It never changes the selected layer, inspector text or manual playback state. Focus, pointer or keyboard interaction dismisses the introduction. The dashed infrastructure link carries no request indicator. The manual simulation never automatically replays.
 
-Follow the opening with a row of capabilities and example links. Reserve the large surface for the first case study. Place the secondary studies on open ground and use horizontal rules for supporting disclosures. Give the planned Lab a full-width elevated ground. Preserve the existing section fragment entrance marker. Use six expandable capability panels with technical icons, technology references, practical context and evidence links. Keep the contact accent separate from the email copy status.
+Follow the opening with a row of capabilities and example links. Reserve the large surface for the first case study. Place the secondary studies on open ground and use horizontal rules for supporting disclosures. Give the Lab introduction a full-width elevated ground. Preserve the existing section fragment entrance marker. Use six expandable capability panels with technical icons, technology references, practical context and evidence links. Keep the contact accent separate from the email copy status.
 
 After a production build run `npm run test:e2e -- --config playwright.home.config.ts` to refresh the ignored homepage review set in `review/sprint-04/` using port 3212. This command checks interaction before capture and verifies theme backgrounds. No production showcase route exists.
 
@@ -133,7 +133,7 @@ Use `npm run test:e2e -- --config playwright.creative.config.ts` after a product
 
 ## Deferred design decisions
 
-The project archive, detailed studies and future Lab experiments remain separate roadmap work. Do not expose unfinished routes. The existing social card still says Full-Stack Developer. Replace it with an owner-reviewed Software Engineer asset during final branding.
+Do not expose unfinished routes. The existing social card still says Full-Stack Developer. Replace it with an owner-reviewed Software Engineer asset during final branding.
 
 ## Engineering documents · Sprint 05
 
@@ -142,3 +142,11 @@ A split introduction pairs the project question and actions with a dotted schema
 Use semantic ink and surface inversion for a selected node, a separate focus outline and a short path draw. The inspector reserves the tallest explanation in its grid cell. Use the existing reduced-motion reset. Keep the wide reading column, numbered headings and sticky index on desktop. In the archive an accent edge distinguishes the three studies. Ownership and implementation labels remain distinct from hosting status.
 
 The homepage introduction uses a 32em maximum paragraph measure so font substitution cannot change the width through the zero glyph.
+
+
+
+## Engineering Lab · Sprint 06
+
+The landing page uses open editorial rows, numbered experiments and dotted preview surfaces. Native questions reveal the consequence of a missing token or a cache hit. In the workspaces a single dividing rule separates input from inspection. At 55rem or below, controls precede results and an inline link points to the latest output.
+
+Use the existing Studio tokens, Geist Sans controls and Geist Mono for URLs, data and counts. The request trace highlights stages in order and names any rejected operation. Only a read produces a cache packet. Every path has a text equivalent. Finite CSS effects are keyed to the current operation. Repeated actions replace pending motion. Reduced motion keeps the final path and all results visible immediately.

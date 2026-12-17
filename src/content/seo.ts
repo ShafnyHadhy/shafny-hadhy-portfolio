@@ -1,3 +1,4 @@
+import { labPages } from './lab'
 import type { Metadata } from 'next'
 import { caseStudies } from './caseStudies'
 import type { SEO } from './models'
@@ -20,7 +21,7 @@ export const archiveSEO: SEO = {
   description: `Projects built by ${profile.name} across React, Next.js, Laravel, Node.js, PostgreSQL, MySQL, and mobile development.`,
 }
 export const studyPath = (slug: string) => `/projects/${slug}`
-export const publicPaths = ['/', '/projects', ...caseStudies.map(({ slug }) => studyPath(slug))]
+export const publicPaths = ['/', '/projects', ...caseStudies.map(({ slug }) => studyPath(slug)), ...labPages.map(item => item.path)]
 
 export function pageMetadata(path: string, seo: SEO): Metadata {
   const url = new URL(path, origin).href
