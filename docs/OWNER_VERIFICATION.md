@@ -51,3 +51,7 @@ The owner approves the public experience, education, research and project contri
 - [ ] Open LinkedIn manually and verify the résumé’s Europass social redirects. Confirm that email opens a draft to the address above.
 - [x] Decide separately whether the exact [RC1 file](RC1.md) may be shared with named preview reviewers and whether it may be publicly distributed, including through Git history. It includes phone, email, location and embedded Europass XML. No referee block was found. Record scope, date and digest before distribution.
 - [ ] Complete remaining [release checks](RELEASE_CHECKLIST.md). Public production release needs a separate decision.
+
+## RC2.2 acceptance
+
+The owner approved the RC2.1 fixes and one portfolio-v2 preview push only. Existing résumé and attribution approvals stand. Keep [owner checks](RELEASE_CHECKLIST.md) open until performed. No production approval.

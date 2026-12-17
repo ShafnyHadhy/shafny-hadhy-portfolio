@@ -193,7 +193,8 @@
 @keyframes fan { from { transform: translateX(-18px) rotate(-18deg); opacity: .4; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .line-mask > span { transform-origin: left bottom; }
+  /* The positive lift rotation must not push the upper-right corner past the heading. */
+  .line-mask > span { transform-origin: left top; }
   .identity .label { animation: cut-title 540ms var(--ease); }
   .identity .line-mask > span { animation: lift-line 720ms var(--ease) var(--beat, 40ms) backwards; }
   .identity .line-mask:last-child { --beat: 145ms; }

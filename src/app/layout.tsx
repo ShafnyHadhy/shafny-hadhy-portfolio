@@ -14,6 +14,9 @@ const GeistSans = localFont({
   src: '../fonts/Geist-Latin.woff2',
   variable: '--font-geist-sans',
   weight: '100 900',
+  // Keep Arial optional on systems without it rather than registering a local-only face.
+  adjustFontFallback: false,
+  fallback: ['Arial', 'sans-serif'],
 })
 
 const GeistMono = localFont({
