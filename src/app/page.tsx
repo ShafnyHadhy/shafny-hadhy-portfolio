@@ -28,7 +28,7 @@ function Introduction() {
         </h1>
         <p>{introduction.summary.map(group => <span className="word-mask" key={group}>{group} </span>)}</p>
         <div className="actions">
-          <LinkButton href="#work">Explore my work <ArrowDown size={17} aria-hidden="true" /></LinkButton>
+          <LinkButton prefetch={false} href="#work">Explore my work <ArrowDown size={17} aria-hidden="true" /></LinkButton>
           {contact.social.filter(link => link.label === 'GitHub').map(link => (
             <a key={link.label} className="action variant-outline" href={link.href}>
               {link.label} <ArrowUpRight size={17} aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function Home() {
         <Section id="work">
           <div className="section-bar">
             <SectionHeading index={1}>Selected engineering work</SectionHeading>
-            <Link className="text-link" href="/projects">Explore all projects <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link prefetch={false} className="text-link" href="/projects">Explore all projects <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
           <ProjectList home />
         </Section>
@@ -162,7 +162,7 @@ export default function Home() {
           <ContactEmail email={contact.email} />
           <div data-reveal="links" className="links">
             {contact.social.map(link => <a key={link.label} href={link.href}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
-            <a href={contact.resume} download>Resume (PDF) <Download size={16} aria-hidden="true" /></a>
+            <a href={contact.resume} download="Shafny_Hadhy_Resume.pdf">Resume (PDF) <Download size={16} aria-hidden="true" /></a>
           </div>
         </Section>
       </div>

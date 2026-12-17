@@ -14,7 +14,13 @@ const config: NextConfig = {
     if (process.env.VERCEL_ENV === 'preview') {
       headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })
     }
-    return [{ source: '/:path*', headers }]
+    return [
+      { source: '/:path*', headers },
+      {
+        source: '/resume.pdf',
+        headers: [{ key: 'Content-Disposition', value: 'inline; filename="Shafny_Hadhy_Resume.pdf"' }],
+      },
+    ]
   },
 }
 export default config

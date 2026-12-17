@@ -64,7 +64,7 @@ export function Header({ resume }: { resume: string }) {
         }} onBlur={event => {
           if (!menu.current?.contains(event.relatedTarget) && event.relatedTarget !== trigger.current) setOpen(false)
         }}>
-          <Link className="wordmark" href="/#top" aria-label="Shafny Hadhy home"
+          <Link prefetch={false} className="wordmark" href="/#top" aria-label="Shafny Hadhy home"
             onClick={event => {
               if (!home || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
               // End an in-flight section scroll before the router handles the top fragment.

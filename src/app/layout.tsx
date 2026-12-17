@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
+import localFont from 'next/font/local'
 import { ThemeProvider } from 'next-themes'
 import { profile, currentRole } from '../content/profile'
 import { origin } from '../content/seo'
@@ -10,6 +9,20 @@ import { Footer } from '../components/layout/Footer'
 import './globals.css'
 import '../styles/components.css'
 import '../styles/pages.css'
+
+const GeistSans = localFont({
+  src: '../fonts/Geist-Latin.woff2',
+  variable: '--font-geist-sans',
+  weight: '100 900',
+})
+
+const GeistMono = localFont({
+  src: '../fonts/GeistMono-Latin.woff2',
+  variable: '--font-geist-mono',
+  weight: '100 900',
+  adjustFontFallback: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),

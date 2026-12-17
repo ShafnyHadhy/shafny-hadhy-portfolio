@@ -172,6 +172,7 @@
   0% { translate: -.3em -.55em; scale: .3; }
   65% { translate: 0 .04em; scale: 1.18; }
 }
+@keyframes intro-words { from { opacity: .55; } }
 @keyframes words { from { opacity: .22; filter: blur(3px); } }
 @keyframes counter { from { rotate: -12deg; translate: -.8em 0; opacity: .25; } }
 @keyframes iris { from { clip-path: inset(45% 50% 45% 50% round 8px); } to { clip-path: inset(0 round 8px); } }
@@ -197,7 +198,7 @@
   .identity .line-mask > span { animation: lift-line 720ms var(--ease) var(--beat, 40ms) backwards; }
   .identity .line-mask:last-child { --beat: 145ms; }
   .identity .line-mask i { animation: accent-stop 440ms var(--ease) calc(440ms + var(--beat, 40ms)) backwards; }
-  .identity .word-mask { animation: words 490ms ease-out var(--beat, 270ms) backwards; }
+  .identity .word-mask { animation: intro-words 490ms ease-out var(--beat, 270ms) backwards; }
   .word-mask:nth-child(2) { --beat: 350ms; }
   .word-mask:nth-child(3) { --beat: 430ms; }
   .word-mask:nth-child(4) { --beat: 510ms; }

@@ -1,5 +1,15 @@
 # Portfolio V2 release checklist
 
+Follow [the candidate procedure](RELEASE_CANDIDATE.md). The supplied résumé requires an owner correction before publication. Verify its embedded XML as well as its visible pages. Check the final filename, inline opening and keyboard download against the owner-approved bytes.
+
+## Short owner test pass
+
+- [ ] Android Chrome on a real phone. Open the mobile menu, switch themes, rotate, return to the top during scrolling, follow a filtered project and use Back. Check PDF opening, filename and offline readability.
+- [ ] iOS Safari on a real phone. Check the sticky bar with browser chrome expanded and collapsed, tap targets, swipe Back, PDF viewer and Save to Files. Try both Lab workspaces and reduced motion.
+- [ ] Desktop Chrome or Edge. Use Tab, Shift+Tab, Enter, arrow keys and Escape without a mouse. Check the skip link, focus rings, diagram controls, return focus, résumé download and browser zoom at 200% and 400%.
+- [ ] Desktop Firefox. Repeat the keyboard pass and text-only enlargement. Confirm no clipped controls, missing glyphs or broken archive history.
+- [ ] VoiceOver, TalkBack or NVDA where available. Check heading navigation, button names, disabled controls, API error announcements, JSON region, stale cache and expiry announcements. Confirm that results remain understandable without colour or motion.
+
 ## Approval and content
 
 - [ ] Complete [owner verification](OWNER_VERIFICATION.md). Resolve résumé privacy before any public preview. Record approval of public assets, links, employer disclosures and the new social card.

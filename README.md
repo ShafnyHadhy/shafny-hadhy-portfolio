@@ -13,6 +13,12 @@ npm run dev
 
 Open http://localhost:3000. For a production server, run `npm run build` followed by `npm start`.
 
+## Release candidate
+
+See [Sprint 08](docs/SPRINT_08.md) and the [release procedure](docs/RELEASE_CANDIDATE.md). Do not publish the candidate until the corrected résumé is approved. Serve the approved bytes at `public/resume.pdf`. The response and contact download use `Shafny_Hadhy_Resume.pdf`.
+
+Next loads two local variable WOFF2 subsets from `src/fonts`. The source is the locked Geist package, with its license in `public/geist-license.txt`. Normal builds need no font download or generation tool. Revisit glyph coverage before adding new languages. See the sprint report for the regeneration recipe.
+
 ## Validation
 
 ```sh
@@ -50,6 +56,6 @@ The archive accepts one optional `category` query value. Use `?category=automati
 
 Case-study links use native navigation. Same-origin referrers identify the source list, and session storage keyed by list URL retains position, focus and open details. A direct visit defaults to the archive. Storage restrictions can limit restoration.
 
-See [architecture](docs/ARCHITECTURE.md), [content guidelines](docs/CONTENT_GUIDELINES.md) and [roadmap](docs/ROADMAP.md) before changing publication or deployment settings. Production release requires owner approval. See the [quality report](docs/SPRINT_07.md), [owner verification](docs/OWNER_VERIFICATION.md) and [release checklist](docs/RELEASE_CHECKLIST.md).
+See [architecture](docs/ARCHITECTURE.md), [content guidelines](docs/CONTENT_GUIDELINES.md) and [roadmap](docs/ROADMAP.md) before changing publication or deployment settings. Production release requires owner approval. See the [Sprint 07 audit](docs/SPRINT_07.md), [owner verification](docs/OWNER_VERIFICATION.md) and [release checklist](docs/RELEASE_CHECKLIST.md).
 
 Use a standard production build for browser tests. For optional checks install the corresponding engines with `npx playwright install firefox webkit`. The main regression suite targets Chromium. `npx playwright test --config playwright.lab.config.ts` captures the dedicated Lab review. Local review artifacts are excluded from version control. Preview builds use Vercel's build-time `VERCEL_ENV=preview` for indexing controls. Never put private material in `public/`.

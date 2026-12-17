@@ -45,3 +45,4 @@ test-results/
 /.vercel/
 .env*
 !.env.example
+/review/sprint-08/
