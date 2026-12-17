@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Container, LinkButton } from '../ui'
 import { useNavigation } from './useNavigation'
@@ -13,12 +13,12 @@ const destinations = [
 ]
 
 export function Header({ resume }: { resume: string }) {
-  const { active, scrolled } = useNavigation()
+  const { active, scrolled, inLab } = useNavigation()
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const bar = menu.current
     if (!bar) return
     const move = () => {
@@ -30,8 +30,9 @@ export function Header({ resume }: { resume: string }) {
     move()
     const resize = new ResizeObserver(move)
     resize.observe(bar)
+    for (const link of bar.querySelectorAll('a')) resize.observe(link)
     return () => resize.disconnect()
-  }, [active])
+  }, [active, inLab])
 
   useEffect(() => {
     if (!open) return
@@ -69,7 +70,7 @@ export function Header({ resume }: { resume: string }) {
             onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
-          <div id="destinations" ref={menu} className="destinations" data-open={open}>
+          <div id="destinations" data-lab={inLab} ref={menu} className="destinations" data-open={open}>
             {destinations.map(([title, href]) => (
               <a key={href} href={href} aria-current={active === title.toLowerCase() ? 'location' : undefined}
                 onClick={() => setOpen(false)}>{title}</a>

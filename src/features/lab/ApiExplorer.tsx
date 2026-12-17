@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { RouteMap } from './RouteMap'
 import { Copy, RotateCcw, Send } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { actors, address, execute, initialStore, preset, routes, scenarios, statusText, type Draft, type Result } from './api'
@@ -12,9 +13,10 @@ function Inspector({result}:{result:Result}){
     catch { setFeedback('Select the JSON to copy manually.') }
   }
   return <>
+    <RouteMap result={result}/>
     <ol className="flight">
       {result.trace.map(({stage,detail,failed},i)=>
-        <li key={i} data-error={failed} style={{animationDelay:i*100+'ms'}}>
+        <li key={i} data-error={failed} style={{animationDelay:i*160+'ms'}}>
           <strong>{failed?'Stopped · ':''}{stage}</strong><span>{detail}</span>
         </li>)}
     </ol>
@@ -74,7 +76,7 @@ export function ApiExplorer(){
             const next=routes[Number(e.target.value)]
             if(next) change({route:next,body:preset(next.method==='PATCH'?7:3).body})
           }}>
-            {routes.map((item,i)=><option key={i} value={i}>{item.method} {item.path}</option>)}
+            {routes.map((item,i)=>item.method===route.method && <option key={i} value={i}>{item.path}</option>)}
           </select></label>
         </div>
         {list?<div className="two-fields">
@@ -97,9 +99,9 @@ export function ApiExplorer(){
       </div>
       <div className="output" id="output" tabIndex={-1}>
         <div className="lab-row"><h2>Execution trace</h2>
-          <span className="result" data-error={result && result.status>=400}>{result?result.status+' '+statusText[result.status]:'Ready'}</span>
+          <span className="result" data-tone={result && result.status<400?'Success':undefined} data-error={result && result.status>=400}>{result?result.status+' '+statusText[result.status]:'Ready'}</span>
         </div>
-        <p role="status" aria-atomic="true">{result?result.status+' · '+result.explanation:'Send a request to inspect the path and JSON response.'}</p>
+        <p role="status" aria-atomic="true">{result?result.status+' · '+result.explanation:'Send a request, then change the identity or request data and send it again.'}</p>
         {result?<Inspector key={run} result={result}/>:<div className="seed">
           <h3 className="label">Local database / Jobs</h3>
           {store.jobs.map(job=><div key={job.id}><code>0{job.id}</code><strong>{job.title}</strong><span>{job.owner} · {job.open?'Open':'Closed'}</span></div>)}

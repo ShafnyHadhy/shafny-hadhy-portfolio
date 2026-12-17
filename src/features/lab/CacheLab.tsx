@@ -3,30 +3,9 @@
 import { useState } from 'react'
 import { RotateCcw, Send } from 'lucide-react'
 import { Button } from '@/components/ui'
-import { entryState, guides, hitRate, keys, prepare, transition, type Action, type Key, type NodeName } from './cache'
+import { entryState, guides, hitRate, keys, prepare, transition, type Action, type Key} from './cache'
+import { Network } from './Network'
 
-const nodes:Record<NodeName,[number,number]>={Client:[75,48],Application:[325,48],Redis:[325,172],PostgreSQL:[75,172]}
-function Network({path}:{path:NodeName[]}){
-  const line=path.map(name=>nodes[name].join(',')).join(' L')
-  return <div className="network">
-    <svg viewBox="0 0 400 220" aria-hidden="true">
-      <path d="M75 48H325V172H75" className="idle-wire"/>
-      {line && <path className="travel" d={'M'+line} pathLength={1}/>}
-      {path.map((name,i)=>{
-        if(!i) return null
-        const [x,y]=nodes[path[i-1]]
-        const [tx,ty]=nodes[name]
-        return <circle key={i} cx={x} cy={y} r="6" style={{animationDelay:(i-1)*340+'ms',transform:'translate('+(tx-x)+'px,'+(ty-y)+'px)'}}/>
-      })}
-      {Object.entries(nodes).map(([name,[x,y]])=>
-        <g key={name} transform={'translate('+x+' '+y+')'} data-used={path.some(n=>n===name)}>
-          <rect x="-68" y="-26" width="136" height="52" rx="7"/>
-          <text textAnchor="middle" y="5">{name}</text>
-        </g>)}
-    </svg>
-    <p>{path.length?path.join(' → '):'Client · Application · Redis · PostgreSQL'}</p>
-  </div>
-}
 const metrics={requests:'Requests',hits:'Hits',misses:'Misses',reads:'DB reads',writes:'Cache writes',invalidations:'Invalidations',expirations:'Expirations'}
 
 export function CacheLab(){
@@ -85,9 +64,14 @@ export function CacheLab(){
       </div>
       <div className="output" id="output" tabIndex={-1}>
         <div className="lab-row"><h2>Cache aside</h2><span className="label">Clock / {state.now}s</span></div>
-        <div role="status" aria-atomic="true"><strong className="result">{state.event}</strong> {state.message}</div>
+        <div role="status" aria-atomic="true"><strong className="result" data-tone={state.event}>{state.event}</strong> {state.message}</div>
         <Network key={run} path={state.path}/>
-        <div className="lab-row"><h3>{key}</h3><strong key={freshness} className="result" data-error={freshness==='Stale'||freshness==='Expired'}>{freshness}</strong></div>
+        <div className="lab-row"><h3>{key}</h3><strong key={freshness} className="result" data-tone={freshness}>{freshness}</strong></div>
+        <div className="ttl">
+          <progress aria-label="Remaining cache lifetime" max={entry?entry.expires-entry.created:1}
+            value={entry?entry.expires-state.now:0}/>
+          <span>{entry?`${entry.expires-state.now}s of ${entry.expires-entry.created}s remaining`:'No active TTL'}</span>
+        </div>
         <dl className="values">
           <div><dt>Redis value</dt><dd key={entry?.value}>{entry?.value??'—'}</dd></div>
           <div><dt>Database value</dt><dd>{state.db[key]}</dd></div>
@@ -99,9 +83,9 @@ export function CacheLab(){
     <h2 className="stats-title">Events across both keys</h2>
     <dl className="counters">
       {Object.entries(state.metrics).map(([metric,value])=><div key={metric}>
-        <dt>{Object.entries(metrics).find(([k])=>k===metric)?.[1]}</dt><dd key={value}>{value}</dd>
+        <dt>{Object.entries(metrics).find(([k])=>k===metric)?.[1]}</dt><dd key={value} className="count-change">{value}</dd>
       </div>)}
-      <div><dt>Hit rate</dt><dd key={state.metrics.requests}>{hitRate(state.metrics)}</dd></div>
+      <div><dt>Hit rate</dt><dd key={hitRate(state.metrics)} className="count-change">{hitRate(state.metrics)}</dd></div>
     </dl>
     <details><summary>Why keep stale data?</summary>
       <p>Longer lifetimes reduce database reads but can prolong stale results. This local model stores individual titles for 30 seconds by default. Job Board caches list URLs for 300 seconds and scans matching keys after job writes. The arrows describe logical steps led by the application. Redis never queries PostgreSQL directly.</p>

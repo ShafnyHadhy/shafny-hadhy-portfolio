@@ -44,9 +44,18 @@ test('applications enforce one per seeker per job, owner edits persist until res
 
 test('cold and warm paths count only actual events',()=>{
   const first=transition(initialCache(),'read','jobs:1',10)
-  expect(first.path).toEqual(['Client','Application','Redis','PostgreSQL','Redis','Application','Client'])
+  expect(first.path).toEqual([
+    ['Client','Application','Request'], ['Application','Redis','Lookup'], ['Redis','Application','Miss'],
+    ['Application','PostgreSQL','Query'], ['PostgreSQL','Application','Record'],
+    ['Application','Redis','Populate'], ['Application','Client','Response'],
+  ])
   const hit=transition(first,'read','jobs:1',5)
-  expect(hit.path).toEqual(['Client','Application','Redis','Application','Client'])
+  expect(hit.path).toEqual([
+    ['Client','Application','Request'], ['Application','Redis','Lookup'],
+    ['Redis','Application','Cached value'], ['Application','Client','Response'],
+  ])
+  expect(hit.metrics.reads).toBe(first.metrics.reads)
+  expect(hit.metrics.writes).toBe(first.metrics.writes)
   expect(hit.metrics).toEqual({requests:2,hits:1,misses:1,reads:1,writes:1,invalidations:0,expirations:0})
   expect(hitRate(hit.metrics)).toBe('50%')
   expect(hit.entries['jobs:1']?.expires).toBe(10)
@@ -68,6 +77,7 @@ test('stale reads persist until eviction, clear preserves database and reset rep
   expect(entryState(stale,'jobs:1')).toBe('Stale')
   expect(transition(stale,'read','jobs:1',30).event).toBe('Hit')
   const evicted=transition(stale,'invalidate','jobs:1',1)
+  expect(entryState(evicted,'jobs:1')).toBe('Invalidated')
   expect(transition(evicted,'invalidate','jobs:1',1).metrics.invalidations).toBe(1)
   const fresh=transition(evicted,'read','jobs:1',10)
   expect(fresh.entries['jobs:1']?.value).toBe(stale.db['jobs:1'])

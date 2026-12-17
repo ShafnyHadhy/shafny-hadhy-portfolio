@@ -195,6 +195,10 @@ html:not(.dark) .light-icon, .dark .dark-icon { opacity: 0; transform: rotate(-9
   }
   .destinations:has([aria-current])::after { opacity: 1; }
   .destinations a[aria-current]::after { display: none; }
+  /* Direct Lab loads have a known destination before the shared marker is measured. */
+  .destinations[data-lab=true]::after { transition:none; }
+  .destinations[data-lab=true]:not([style*="--marker-x"])::after { opacity:0; }
+  .destinations[data-lab=true]:not([style*="--marker-x"]) a[aria-current]::after { display:block; }
 }
 .text-link { position: relative; }
 .text-link::after {

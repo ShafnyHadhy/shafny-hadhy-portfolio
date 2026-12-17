@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { api, cache, lab } from '../../src/content/lab'
 
-const dir='review/sprint-06'
+const dir='review/sprint-06.1'
 const desktop={width:1440,height:950}
 const mobile={width:390,height:844}
 async function visit(page:Page,path:string){
@@ -21,7 +21,7 @@ async function visit(page:Page,path:string){
 const act=(page:Page,name='Send request')=>page.getByRole('button',{name,exact:true}).click()
 async function shot(page:Page,file:string){
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
-  await page.waitForTimeout(1050)
+  await page.waitForTimeout(2500)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await page.screenshot({path:dir+'/'+file+'.png',fullPage:true})
 }
@@ -57,6 +57,11 @@ test('event states',async ({page})=>{
     await shot(page,'response-'+code)
   }
   await visit(page,cache.path)
+  await act(page)
+  await page.getByLabel('Time step').fill('15')
+  await act(page,'Advance time')
+  await shot(page,'ttl')
+  await act(page,'Reset')
   for(const [action,state] of [['Send request','miss'],['Send request','hit'],['Advance time','expired'],['Send request','refill'],['Update database','stale'],['Invalidate key','invalidated']]){
     await act(page,action)
     await shot(page,state)
@@ -65,19 +70,19 @@ test('event states',async ({page})=>{
 for(const scene of ['landing','success','failure','miss-hit','expiration','invalidation','mobile','reduced']){
   test('video '+scene,async ({browser,baseURL},info)=>{
     await mkdir(dir,{recursive:true})
-    const viewport=scene==='mobile'?mobile:['success','failure'].includes(scene)?{...desktop,height:1280}:desktop
+    const viewport=scene==='mobile'?mobile:['success','failure'].includes(scene)?{...desktop,height:1280}:{...desktop,height:1200}
     const context=await browser.newContext({baseURL,viewport,hasTouch:scene==='mobile',
       colorScheme:['failure','expiration','mobile'].includes(scene)?'dark':'light',
       reducedMotion:scene==='reduced'?'reduce':'no-preference',recordVideo:{dir:info.outputDir,size:viewport}})
     const page=await context.newPage()
     const video=page.video()
     if(!video) throw Error('Recording unavailable')
-    const pause=()=>page.waitForTimeout(1800)
+    const pause=()=>page.waitForTimeout(2600)
     const step=async (name?:string)=>{await act(page,name);await pause()}
     try {
       if(scene==='landing'){
         await visit(page,lab.path)
-        for(const preview of await page.locator('summary').all()){
+        for(const preview of await page.locator('.choice:nth-child(2) label').all()){
           await preview.evaluate(el=>el.scrollIntoView({block:'center'}))
           await pause()
           await preview.click()

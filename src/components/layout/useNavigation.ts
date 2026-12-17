@@ -51,5 +51,5 @@ export function useNavigation() {
   }, [path])
 
   const current = path === '/' ? active : path === '/projects' || path.startsWith('/projects/') ? 'work' : path === '/lab' || path.startsWith('/lab/') ? 'lab' : ''
-  return { active: ['experience', 'toolkit'].includes(current) ? 'about' : current, scrolled }
+  return { inLab: path === '/lab' || path.startsWith('/lab/'), active: ['experience', 'toolkit'].includes(current) ? 'about' : current, scrolled }
 }
