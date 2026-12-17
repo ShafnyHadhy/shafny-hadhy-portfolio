@@ -54,3 +54,17 @@ Use the protected preview while signed in. Record results per device. All physic
 - [ ] Collect [hosted medians](RC3.md#hosted-lighthouse-worksheet) and review observed usability.
 - [ ] Confirm live rollback eligibility, aliases, retention, integration tree and passing pre-merge checks. Obtain explicit production authorization before updating remote main. That update triggers production deployment.
 - [ ] Follow the [future release and rollback procedure](RC3.md) only after authorization.
+
+## RC4 preflight hold
+
+- [x] Owner confirmed both sets of 12 checks and authorized the specified candidate.
+- [ ] Confirm release from pinned 39f8b72 while preserving the later 6fe6975 branch tip.
+- [ ] Confirm the actual secondary alias in Vercel Domains. The supplied alias returned DEPLOYMENT_NOT_FOUND.
+- [ ] Confirm live rollback eligibility, repeat preflight and complete clean validation before any main update. All production steps remain open.
+
+## RC4.1 outcome superseding the hold
+
+- [x] Pinned parent approved, corrected domains checked, rollback confirmed by owner.
+- [x] Isolated validation and identical-tree merge completed. One main push. Production CI and Vercel succeeded.
+- [x] Verified live domains, smoke checks, asset hashes and 18 Lighthouse audits. See [limitations](RC4.md).
+- [ ] Recheck LinkedIn in a human browser and initial interaction on a slower phone. Preserve the previous Vite rollback target.

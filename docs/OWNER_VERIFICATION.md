@@ -61,3 +61,11 @@ The owner approved the RC2.1 fixes and one portfolio-v2 preview push only. Exist
 - [x] Owner confirmed all 12 of 12 hosted-preview acceptance checks passed on RC2.2 (39f8b72). This supersedes the earlier pending acceptance status. The confirmation covers the set collectively. No individual test log or device list was supplied.
 
 [Automated results and pending evidence](RC3.md) are recorded separately. Physical hardware, screen-reader output, manual contrast and hosted Lighthouse measurements remain unverified. Production authorization remains separate.
+
+## RC4 owner confirmation
+
+The owner confirmed 12/12 hosted-preview checks and 12/12 remaining owner checks complete and explicitly authorized production release of 39f8b72 subject to preflight. These are owner attestations. No new independent physical-device or hosted performance measurements are implied. See [RC4](RC4.md) for the release hold.
+
+## RC4.1 release confirmation
+
+Owner pinned 39f8b72, confirmed the actual secondary alias https://shafnyhadhy.vercel.app/ and confirmed Instant Rollback eligibility and manual restoration access. Both sets of 12 checks remain owner-attested. See [independent production evidence](RC4.md). Manually recheck LinkedIn following HTTP 999.
