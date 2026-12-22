@@ -87,6 +87,7 @@ export function Delivery() {
       <h3><GitBranch size={20} aria-hidden />From commit to Oracle Cloud</h3>
       <p className="support">Select a stage to inspect the release workflow. Deployment runs separately from API traffic.</p>
       <Steps stages={pipeline} name="deployment" />
+      <a className="text-link" href="/lab/pipeline-simulator">Try the CI/CD Pipeline Simulator</a>
       <p className="support">At revision ca76074, GitHub recorded a successful <a href="https://github.com/ShafnyHadhy/jobboard-api/actions/runs/49072772820">CI run</a> and <a href="https://github.com/ShafnyHadhy/jobboard-api/actions/runs/49072812894">deployment run</a>. A separate manual SSH check tests connectivity.</p>
     </div>
   )

@@ -33,11 +33,11 @@ test('keyboard comparisons use the real response and storage paths',async({page}
   await page.keyboard.press('ArrowRight')
   await expect(samples.first()).toContainText('401')
   await expect(samples.first()).not.toContainText('Write')
-  await expect(samples.last()).toContainText('1 database read')
+  await expect(samples.nth(1)).toContainText('1 database read')
   await page.getByRole('radio',{name:'Cold cache'}).focus()
   await page.keyboard.press('ArrowRight')
-  await expect(samples.last()).toContainText('0 database reads')
-  await expect(samples.last().locator('[data-to=PostgreSQL]')).toHaveAttribute('data-used','false')
+  await expect(samples.nth(1)).toContainText('0 database reads')
+  await expect(samples.nth(1).locator('[data-to=PostgreSQL]')).toHaveAttribute('data-used','false')
 })
 
 test('execution path mirrors the trace through early returns and resets',async({page})=>{

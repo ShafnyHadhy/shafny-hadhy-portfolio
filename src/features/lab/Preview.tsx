@@ -1,3 +1,5 @@
+import { CircleCheck, CircleDashed, CircleMinus, CircleX } from 'lucide-react'
+import { releaseAt, stages } from './pipeline'
 import { execute, initialStore, preset } from './api'
 import { initialCache, transition } from './cache'
 import { Network } from './Network'
@@ -37,6 +39,43 @@ export function Preview({caching}:{caching:boolean}){
     </div>
     <details><summary>{caching?'What changes on a hit?':'What if the token is missing?'}</summary>
       <p>{caching?'The application receives the cached value and skips PostgreSQL.':'Authentication returns 401 before the role check or insertion. Try the Missing token preset.'}</p>
+    </details>
+  </div>
+}
+
+const stageIcons = { Passed: CircleCheck, Failed: CircleX, Skipped: CircleMinus, Pending: CircleDashed }
+
+export function PipelinePreview() {
+  return <div className="specimen">
+    <div className="label">Release decision / Simulation</div>
+    <div className="compare" role="group" aria-label="Pipeline simulation">
+      {[0, 3].map(id => {
+        const { log, live, main, outcome, complete } = releaseAt(id, stages.length)
+        return <div className="choice" key={id}>
+          <label><input className="sr-only" type="radio" name="release" defaultChecked={!id}
+            aria-describedby={'release'+id}/>{id ? 'Newer commit' : 'Push to main'}</label>
+          <div className="sample" id={'release'+id}>
+            <ol className="sample-stages release-stages">
+              {stages.map((name, index) => {
+                const status = log[index]?.status ?? (complete ? 'Skipped' : 'Pending')
+                const Icon = stageIcons[status]
+                return <li key={name} data-status={status}>
+                  {name} <Icon size={15} aria-hidden="true" />
+                  <span className="sr-only">{status}</span>
+                </li>
+              })}
+            </ol>
+            <p className="release-result">
+              <strong data-tone={id?'Failed':'Success'}>{outcome}</strong>
+              <span>main {main}</span>
+              <span>OCI {live}</span>
+            </p>
+          </div>
+        </div>
+      })}
+    </div>
+    <details><summary>Why check main again?</summary>
+      <p>A newer push can arrive during validation. The runner stops before packaging if the checked commit no longer matches main.</p>
     </details>
   </div>
 }

@@ -42,7 +42,7 @@ export const research = {
 export const workExamples = {
   current: [
     ['Student document processing', 'I maintain OCR features that extract student portal data from documents using Claude and Mistral APIs.'],
-    ['Access to application data', 'I connect React and Next.js interfaces to Laravel and Node.js APIs, working with role-based access and MySQL records.'],
+    ['Production debugging and release checks', 'I investigated production issues across the web interface and backend APIs, tested fixes before release and shared review notes with the team.'],
   ],
   past: [
     ['Receipt entry', 'I built a Gemini API workflow that converts receipt images into structured transactions for finance and POS applications.'],

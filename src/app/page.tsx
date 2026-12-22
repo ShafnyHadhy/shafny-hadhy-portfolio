@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Download, MapPin, PanelsTopLeft, Server, Workflow, Cloud } from 'lucide-react'
 import { education, employment, location, profile } from '../content/profile'
 import { homeSEO, pageMetadata, person } from '../content/seo'
-import { api, cache } from '../content/lab'
+import { api, cache, pipeline } from '../content/lab'
 import { capabilities, introduction, research, workExamples } from '../content/home'
 import { Container, LinkButton, Section, SectionHeading, StatusIndicator } from '../components/ui'
 import { Toolkit } from '../features/home/Toolkit'
@@ -67,11 +67,11 @@ function EngineeringLab() {
     <Section id="lab" className="lab">
       <div>
         <SectionHeading index={2}>Engineering Lab</SectionHeading>
-        <p data-reveal>What happens between sending a request and getting a response?</p>
+        <p data-reveal>Trace a request, test a cache or follow a commit into production.</p>
         <p data-reveal className="support"><Link className="text-link" prefetch={false} href="/lab">Explore the Lab <ArrowRight size={16} aria-hidden /></Link></p>
       </div>
       <div>
-        {[api, cache].map(({name, path, meta}) => (
+        {[api, cache, pipeline].map(({name, path, meta}) => (
           <article key={name} data-reveal="experiment">
             <h3><Braces aria-hidden="true" />{name}</h3>
             <a className="label text-link" href={path} aria-label={'Open '+name}>Open <ArrowUpRight size={16} aria-hidden /></a>
