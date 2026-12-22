@@ -4,7 +4,7 @@ import js from '@eslint/js'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.agents', '.next', 'next-env.d.ts', 'playwright-report', 'test-results']),
+  globalIgnores(['dist', '.agents', '.next', 'review/', 'next-env.d.ts', 'playwright-report', 'test-results']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [nextVitals, nextTypescript],

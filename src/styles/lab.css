@@ -166,6 +166,13 @@
 .sample .network { background:none; padding:0; margin:0; border:none; }
 .sample svg { max-width:20rem; }
 .sample-stages span { color:var(--accent-ink); }
+.release-stages li { display:flex; align-items:center; gap:.4rem; }
+.release-stages [data-status=Passed] svg { color:var(--success); }
+.release-stages [data-status=Failed] { color:var(--error); }
+.release-stages [data-status=Skipped] { color:var(--muted); }
+.release-stages [data-status=Pending] svg { color:var(--warning); }
+.release-result { display:flex; flex-wrap:wrap; gap:.4rem .75rem; align-items:center; }
+.release-result span { border-inline-start:1px solid var(--interactive); padding-inline-start:.75rem; }
 @media(prefers-reduced-motion:no-preference){
   .route-map li div { animation:stage-now .16s backwards; animation-delay:inherit; }
   .route-map small { animation:stage-end .16s step-end backwards; animation-delay:inherit; }
