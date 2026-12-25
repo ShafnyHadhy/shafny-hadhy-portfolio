@@ -2,7 +2,6 @@
 .line-mask { display: block; overflow: clip; overflow-clip-margin: .085em; }
 .line-mask > span { display: block; }
 .line-mask i { display: inline-block; font-style: normal; transform-origin: bottom; }
-.word-mask { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 #contact em { font-style: normal; position: relative; }
 #contact em::after {
   content: '';
@@ -172,7 +171,6 @@
   0% { translate: -.3em -.55em; scale: .3; }
   65% { translate: 0 .04em; scale: 1.18; }
 }
-@keyframes intro-words { from { opacity: .55; } }
 @keyframes words { from { opacity: .22; filter: blur(3px); } }
 @keyframes counter { from { rotate: -12deg; translate: -.8em 0; opacity: .25; } }
 @keyframes iris { from { clip-path: inset(45% 50% 45% 50% round 8px); } to { clip-path: inset(0 round 8px); } }
@@ -195,17 +193,6 @@
 @media (prefers-reduced-motion: no-preference) {
   /* The positive lift rotation must not push the upper-right corner past the heading. */
   .line-mask > span { transform-origin: left top; }
-  .identity .label { animation: cut-title 540ms var(--ease); }
-  .identity .line-mask > span { animation: lift-line 720ms var(--ease) var(--beat, 40ms) backwards; }
-  .identity .line-mask:last-child { --beat: 145ms; }
-  .identity .line-mask i { animation: accent-stop 440ms var(--ease) calc(440ms + var(--beat, 40ms)) backwards; }
-  .identity .word-mask { animation: intro-words 490ms ease-out var(--beat, 270ms) backwards; }
-  .word-mask:nth-child(2) { --beat: 350ms; }
-  .word-mask:nth-child(3) { --beat: 430ms; }
-  .word-mask:nth-child(4) { --beat: 510ms; }
-  .identity .actions > * { animation: arrive 550ms var(--ease) 460ms backwards; }
-  .identity .actions > :last-child { animation-delay: 525ms; }
-  .identity .availability { --rise: 10px; animation: arrive 500ms var(--ease) 600ms backwards; }
 
   .explorer[data-entered]:not([data-interacted]) .slab {
     transform-box: fill-box;
@@ -238,9 +225,9 @@
 
   .home-content .section-title[data-entered] .line-mask > span { animation: lift-line 620ms var(--ease) 70ms backwards; }
   .section-title[data-entered] .section-index { animation: counter 460ms var(--ease); }
-  .home-content .section-title[data-entered] .section-index::after {
-    transform-origin: left;
-    animation: draw-rule 540ms var(--ease) backwards;
+  .home-content .ruled[data-entered]::before {
+    transform-origin: top;
+    animation: grow-rule 540ms var(--ease) backwards;
   }
   .home-content [data-entered]:is([data-reveal="support"],[data-reveal="story"]) h3 span {
     animation: cut-title 690ms var(--ease) var(--delay, 0ms) backwards;
@@ -296,3 +283,5 @@
   .copy-feedback:not(:empty) { animation: cut-title 390ms var(--ease); }
   #contact .lucide-check { stroke-dasharray: 24; animation: checkmark 380ms var(--ease); }
 }
+
+@keyframes grow-rule { from { scale: 1 0; } }

@@ -7,7 +7,7 @@ const symbols = [PanelsTopLeft, Braces, Database, Workflow, Cloud, GitPullReques
 export function Toolkit() {
   return (
     <Section id="toolkit">
-      <SectionHeading index={4}>Toolkit</SectionHeading>
+      <SectionHeading>Toolkit</SectionHeading>
       <div className="capability-grid">
         {areas.map(({ group, items, use, example, href }, index) => {
           const Icon = symbols[index]

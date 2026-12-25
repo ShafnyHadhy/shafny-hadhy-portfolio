@@ -2,14 +2,14 @@ import { expect, type Locator } from '@playwright/test'
 import { test } from './fixture'
 import { areas } from '../../src/content/home'
 
-test('single semantic headline, independent masks and navigation marker', async ({page}) => {
+test('single semantic headline, mechanical keys and navigation marker', async ({page}) => {
   await page.goto('/')
   const heading = page.locator('h1')
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-  await expect(heading).toHaveAccessibleName(/Shafny Hadhy\s*\/\s*Software Engineer\s+Building software\.\s*Connecting systems\./i)
-  await expect(heading.locator('.line-mask')).toHaveText(['Building software.', 'Connecting systems.'])
-  await expect(heading.locator('.line-mask > span').first()).toHaveCSS('animation-name', 'lift-line')
-  await expect(page.locator('.identity .word-mask')).toHaveCount(4)
+  await expect(heading).toHaveAccessibleName('Shafny Hadhy')
+  await expect(heading.locator('text')).toHaveText(['SHAFNY','HADHY'])
+  await expect(page.locator('.key .art').first()).toHaveCSS('animation-name', 'key-arrive')
+  await expect(page.locator('.intro p')).toHaveText('I build web apps and the APIs behind them.')
   const nav = page.locator('#destinations')
   for (const id of ['work', 'lab']) {
     await page.locator('nav a[href="/#' + id + '"]').click()
@@ -25,6 +25,8 @@ test('single semantic headline, independent masks and navigation marker', async 
 
 test('ambient pulses stop on pause, reduced motion and viewport exit', async ({page}) => {
   await page.goto('/')
+  await page.locator('.key.api').click()
+  await page.getByRole('button', {name: 'Open System Explorer'}).click()
   const drawing = page.locator('.drawing')
   await expect(drawing).toHaveAttribute('data-ambient', '')
   await expect(drawing).toHaveAttribute('data-pulsing', '', {timeout: 10500})
@@ -35,14 +37,16 @@ test('ambient pulses stop on pause, reduced motion and viewport exit', async ({p
   await expect(drawing).not.toHaveAttribute('data-ambient')
   await page.getByRole('button', {name:'Resume ambient pulses'}).press('Enter')
   await expect(drawing).toHaveAttribute('data-ambient', '')
-  await page.evaluate(() => scrollTo({top:document.body.scrollHeight,behavior:'instant'}))
+  await page.setViewportSize({width:390, height:320})
+  await page.locator('dialog').evaluate(el => el.scrollTop = el.scrollHeight)
   await expect(drawing).not.toHaveAttribute('data-ambient')
-  await page.evaluate(() => scrollTo({top:0,behavior:'instant'}))
+  await page.setViewportSize({width:1280,height:800})
+  await drawing.scrollIntoViewIfNeeded()
   await expect(drawing).toHaveAttribute('data-ambient', '')
   await page.emulateMedia({reducedMotion:'reduce'})
   await expect(drawing).not.toHaveAttribute('data-ambient')
   await expect(page.locator('.pulse-control')).toBeHidden()
-  await expect(page.locator('h1 .line-mask > span').first()).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('.key .art').first()).toHaveCSS('animation-name', 'none')
   await expect(page.locator('.preview img').first()).toHaveCSS('translate', 'none')
 })
 

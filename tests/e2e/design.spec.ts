@@ -27,7 +27,7 @@ test('system preference, manual persistence and stable theme geometry', async ({
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(html).toHaveCSS('color-scheme', 'light')
   await expect(page.locator('.theme-toggle .dark-icon')).toHaveCSS('opacity', '1')
-  await expect(page.locator('.explorer')).toHaveAttribute('data-entered', '')
+  await expect(page.locator('.keys img')).toHaveCount(3)
   await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
   const before = await geometry(page)
   await themeControl(page, 'dark').click()

@@ -3,10 +3,7 @@ import { toolkit } from './profile'
 
 export const homeOrder = [10, 1, 4, 11, 13, 12]
 
-export const introduction = {
-  headline: ['Building software', 'Connecting systems'],
-  summary: ['I build full-stack applications,', 'backend services and automated workflows', '— from the first request', 'to production deployment.'],
-}
+export const introduction = 'I build web apps and the APIs behind them.'
 
 export const capabilities = [
   ['Backend engineering', 'Job Board REST API', '/projects/job-board#engineering'],

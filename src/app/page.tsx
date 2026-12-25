@@ -1,46 +1,50 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Download, MapPin, PanelsTopLeft, Server, Workflow, Cloud } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Braces, Download, PanelsTopLeft, Server, Workflow, Cloud } from 'lucide-react'
 import { education, employment, location, profile } from '../content/profile'
 import { homeSEO, pageMetadata, person } from '../content/seo'
 import { api, cache, pipeline } from '../content/lab'
 import { capabilities, introduction, research, workExamples } from '../content/home'
-import { Container, LinkButton, Section, SectionHeading, StatusIndicator } from '../components/ui'
+import { Container, Section, SectionHeading, StatusIndicator } from '../components/ui'
 import { Toolkit } from '../features/home/Toolkit'
 import { HomeMotion } from '../features/home/HomeMotion'
-import { SystemExplorer } from '../features/home/SystemExplorer'
+import { MechanicalKeys } from '../features/home/MechanicalKeys'
 import { ProjectList } from '../features/projects/ProjectList'
 import { ContactEmail } from '../features/ContactEmail'
 import { Showcase } from '../features/Showcase'
 import '../styles/home.css'
 import '../styles/motion.css'
+import '../styles/mechanical.css'
 
 export const metadata = pageMetadata('/', homeSEO)
 const { contact, availability, portrait } = profile
 
 function Introduction() {
+  const [first, last] = profile.name.toUpperCase().split(' ')
   return (
-    <Container className="hero columns">
-      <div className="identity">
-        <h1 aria-label={`${profile.name} / ${profile.headline} ${introduction.headline.join('. ')}.`}>
-          <span className="label">{profile.name} <b>/</b> {profile.headline}</span>
-          {introduction.headline.map(line => <span className="line-mask" key={line}><span>{line}<i>.</i></span>{' '}</span>)}
-        </h1>
-        <p>{introduction.summary.map(group => <span className="word-mask" key={group}>{group} </span>)}</p>
-        <div className="actions">
-          <LinkButton prefetch={false} href="#work">Explore my work <ArrowDown size={17} aria-hidden="true" /></LinkButton>
-          {contact.social.filter(link => link.label === 'GitHub').map(link => (
-            <a key={link.label} className="action variant-outline" href={link.href}>
-              {link.label} <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          ))}
-        </div>
-        <div className="availability">
+    <Container className="hero mechanical">
+      <link rel="preload" href="/keys/name.woff" as="font" type="font/woff" crossOrigin="anonymous" />
+      <h1 aria-label={profile.name}>
+        <svg aria-hidden="true" viewBox="0 0 560 138">
+          <text y="132" textLength="555" lengthAdjust="spacingAndGlyphs">{first}</text>
+        </svg>{' '}
+        <svg aria-hidden="true" viewBox="0 0 472 138">
+          <text y="132" textLength="468" lengthAdjust="spacingAndGlyphs">{last}</text>
+        </svg>
+      </h1>
+      <MechanicalKeys location={location}>
+        <div className="intro">
+          <div className="title">{profile.headline}</div>
+          <p>{introduction}</p>
+          <div className="actions">
+            <a className="primary" href="#work">View my work</a>
+            {contact.social.filter(link => link.label === 'GitHub').map(link => (
+              <a key={link.label} className="plain" href={link.href}>{link.label}</a>
+            ))}
+          </div>
           {availability.available && <StatusIndicator>Available for new opportunities</StatusIndicator>}
-          <span className="place"><MapPin size={14} aria-hidden="true" />{location}</span>
         </div>
-      </div>
-      <SystemExplorer />
+      </MechanicalKeys>
     </Container>
   )
 }
@@ -66,7 +70,7 @@ function EngineeringLab() {
   return (
     <Section id="lab" className="lab">
       <div>
-        <SectionHeading index={2}>Engineering Lab</SectionHeading>
+        <SectionHeading>Engineering Lab</SectionHeading>
         <p data-reveal>Trace a request, test a cache or follow a commit into production.</p>
         <p data-reveal className="support"><Link className="text-link" prefetch={false} href="/lab">Explore the Lab <ArrowRight size={16} aria-hidden /></Link></p>
       </div>
@@ -86,7 +90,7 @@ function EngineeringLab() {
 function Experience() {
   return (
     <Section id="experience">
-      <SectionHeading index={3}>Professional experience</SectionHeading>
+      <SectionHeading>Professional experience</SectionHeading>
       <div className="career">
         {employment.map(job => (
           <article data-reveal="position" className="position" key={job.role}>
@@ -109,7 +113,7 @@ function Experience() {
 function About() {
   return (
     <Section id="about">
-      <SectionHeading index={5}>About me</SectionHeading>
+      <SectionHeading>About me</SectionHeading>
       <div className="about-grid">
         <div data-reveal="image" className="portrait-frame">
           <Image overrideSrc={portrait.src} sizes="240px" src={portrait.src} alt={portrait.alt} width={240} height={240} />
@@ -147,7 +151,7 @@ export default function Home() {
         <CapabilityStrip />
         <Section id="work">
           <div className="section-bar">
-            <SectionHeading index={1}>Selected engineering work</SectionHeading>
+            <SectionHeading>Selected engineering work</SectionHeading>
             <Link prefetch={false} className="text-link" href="/projects">Explore all projects <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
           <ProjectList home />
@@ -157,7 +161,7 @@ export default function Home() {
         <Toolkit />
         <About />
         <Section id="contact">
-          <SectionHeading index={6}>Contact</SectionHeading>
+          <SectionHeading>Contact</SectionHeading>
           <p data-reveal="closing" className="line-mask"><span>Let’s talk <em>software</em><i>.</i></span></p>
           <ContactEmail email={contact.email} />
           <div data-reveal="links" className="links">

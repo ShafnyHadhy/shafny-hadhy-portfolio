@@ -69,6 +69,8 @@ test('scroll reveals finish, do not shift layout or replay on return', async ({ 
 
 test('visitor input interrupts the introductory flow without changing their selection', async ({ page }) => {
   await page.goto('/')
+  await page.locator('.key.api').click()
+  await page.getByRole('button', {name: 'Open System Explorer'}).click()
   const explorer = page.locator('.explorer')
   await expect(explorer).toHaveAttribute('data-entered', '')
   await expect.poll(() => explorer.evaluate(el => el.getAnimations({subtree: true}).some(animation =>
