@@ -215,6 +215,12 @@ html:has(.mechanical dialog[open]) { overflow: hidden; }
 @keyframes veil { from { opacity: 0; } }
 .mechanical dialog[data-closing=true]::backdrop { animation: unveil .33s forwards; }
 @keyframes unveil { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mechanical dialog::backdrop,
+  .mechanical dialog[data-closing=true]::backdrop {
+    animation: none;
+  }
+}
 .mechanical:has(dialog[open]) .key { opacity: .18; }
 .mechanical:has(.spread[data-kind=api]) .key.api,
 .mechanical:has(.spread[data-kind=ship]) .key.ship,
