@@ -30,7 +30,7 @@ export function SystemExplorer() {
   }, [running, step])
 
   return (
-    <section className="explorer" aria-label="System Explorer" data-reveal="explorer"
+    <section className="explorer" aria-label="System Explorer" data-entered=""
       onPointerMove={event => {
         if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const bounds = event.currentTarget.getBoundingClientRect()

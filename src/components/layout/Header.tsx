@@ -26,8 +26,9 @@ export function Header({ resume }: { resume: string }) {
     const move = () => {
       const link = bar.querySelector<HTMLElement>('[aria-current]')
       if (!link) return
-      bar.style.setProperty('--marker-x', link.offsetLeft + 'px')
-      bar.style.setProperty('--marker-width', String(link.offsetWidth))
+      const { offsetLeft, offsetWidth } = link
+      bar.style.setProperty('--marker-x', offsetLeft + 'px')
+      bar.style.setProperty('--marker-width', String(offsetWidth))
     }
     move()
     const resize = new ResizeObserver(move)

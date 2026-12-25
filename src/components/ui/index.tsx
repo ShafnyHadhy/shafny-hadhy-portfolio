@@ -16,10 +16,10 @@ export function Section({ id, children, className = '' }: Block & { id: string }
   )
 }
 
-export function SectionHeading({ index, children }: { index: number; children: ReactNode }) {
+export function SectionHeading({ index, children }: { index?: number; children: ReactNode }) {
   return (
-    <h2 className="section-title">
-      <span aria-hidden="true" className="section-index">{String(index).padStart(2, '0')}</span>
+    <h2 className={index === undefined ? "section-title ruled" : "section-title"}>
+      {index !== undefined && <span aria-hidden="true" className="section-index">{String(index).padStart(2, '0')}</span>}
       <span className="line-mask"><span>{children}</span></span>
     </h2>
   )

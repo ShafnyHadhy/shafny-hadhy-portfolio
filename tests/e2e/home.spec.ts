@@ -11,12 +11,16 @@ test('the engineering introduction has no portrait in either theme at every brea
     await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe(mode)
     await page.reload()
     await expect(page.locator('html')).toHaveCSS('color-scheme', mode)
-    for (const width of [320,390,768,1024,1440,1920]) {
+    for (const width of [320,390,520,768,1024,1440,1920]) {
       await page.setViewportSize({ width, height: 844 })
-      await expect(hero.locator('img, picture, video, image, canvas')).toHaveCount(0)
-      await expect(hero.locator('h1')).toContainText('Building software.')
-      await expect(hero.getByRole('link', { name: 'Explore my work' })).toBeInViewport()
-      await expect(hero.locator('.stack-drawing')).toBeVisible()
+      await expect(hero.locator('picture, video, image, canvas')).toHaveCount(0)
+      expect(await hero.locator('img').evaluateAll((images: HTMLImageElement[]) => images.map(img => {
+        const source = new URL(img.currentSrc || img.src)
+        return source.pathname === '/_next/image' ? source.searchParams.get('url') : source.pathname
+      }))).toEqual(['/keys/a.webp','/keys/b.webp','/keys/c.webp'])
+      await expect(hero.locator('h1')).toHaveAccessibleName('Shafny Hadhy')
+      await expect(hero.getByRole('link', { name: 'View my work' })).toBeInViewport()
+      await expect(hero.locator('.key')).toHaveCount(3)
       expect(await hero.evaluate(el => [el, ...el.querySelectorAll('*')].some(node =>
         getComputedStyle(node).backgroundImage.includes('url(')))).toBe(false)
       await expect(page.locator('#about img')).toHaveAttribute('src', '/me-240.webp')
@@ -26,6 +30,9 @@ test('the engineering introduction has no portrait in either theme at every brea
 
 test('layer selection works by keyboard, drawing and label', async ({ page }) => {
   await page.goto('/')
+  await page.locator('.key.api').click()
+  await page.getByRole('button', {name: 'Open System Explorer'}).click()
+  await expect(page.locator('.stack-drawing')).toBeVisible()
   const layers = page.getByRole('group', { name: 'Engineering layers' })
   const inspector = page.locator('#inspector')
   await layers.getByText('Interface').focus()
@@ -49,6 +56,8 @@ test('layer selection works by keyboard, drawing and label', async ({ page }) =>
 
 test('one request traverses the stack and can be interrupted', async ({ page }) => {
   await page.goto('/')
+  await page.locator('.key.api').click()
+  await page.getByRole('button', {name: 'Open System Explorer'}).click()
   const run = page.getByRole('button', { name: 'Simulate request' })
   const inspector = page.locator('#inspector')
   await run.click()
@@ -67,6 +76,8 @@ test.describe('touch and reduced motion', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' })
   test('tap through the explorer and navigate to the active lab', async ({ page }) => {
     await page.goto('/')
+    await page.locator('.key.ui').tap()
+    await page.getByRole('button', {name: 'Open System Explorer'}).tap()
     for (const button of await page.locator('.layer-options button').all()) {
       expect(await button.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)
     }
@@ -76,6 +87,7 @@ test.describe('touch and reduced motion', () => {
     await expect(page.locator('#inspector')).toContainText('Interface → API → Data → API → Interface', { timeout: 800 })
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    await page.keyboard.press('Escape')
     await page.getByRole('button', { name: 'Open navigation' }).tap()
     await page.getByRole('link', { name: 'Lab', exact: true }).tap()
     await expect(page).toHaveURL('/lab')

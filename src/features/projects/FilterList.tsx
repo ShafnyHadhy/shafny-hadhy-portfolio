@@ -21,8 +21,8 @@ function positionKey(url: string) {
 
 // Server-render the default list. Restore only after the URL's actual filter is applied.
 export function FilterList({ home, entries }: { home: boolean; entries: Entry[] }) {
-  const search = useSyncExternalStore(subscribe, () => window.location.search, () => null)
-  const selected = readFilter(search ?? '')
+  const search = useSyncExternalStore(subscribe, () => window.location.search, () => '')
+  const selected = readFilter(search)
   const list = useRef<HTMLDivElement>(null)
   const initialized = useRef(false)
   const previous = useRef<Map<Element, DOMRect> | null>(null)
@@ -51,7 +51,7 @@ export function FilterList({ home, entries }: { home: boolean; entries: Entry[] 
   }, [url])
 
   useLayoutEffect(() => {
-    if (search === null || initialized.current || !list.current) return
+    if (search !== window.location.search || initialized.current || !list.current) return
     initialized.current = true
     const navigation = performance.getEntriesByType('navigation')[0]
     const back = navigation instanceof PerformanceNavigationTiming && navigation.type === 'back_forward'
